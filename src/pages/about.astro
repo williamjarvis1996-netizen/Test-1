@@ -229,8 +229,8 @@ const breadcrumbs = [
     font-family: var(--font-display);
     font-size: clamp(8rem, 22vw, 28rem);
     text-transform: uppercase;
-    color: var(--color-accent);
-    opacity: 0.08;
+    color: var(--color-fg);
+    opacity: 0.06;
     letter-spacing: -0.03em;
     white-space: nowrap;
   }
@@ -302,7 +302,7 @@ const breadcrumbs = [
   }
 
   .bio-label h2 {
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.18em;
     color: var(--color-fg-muted);
@@ -324,7 +324,7 @@ const breadcrumbs = [
   }
 
   .bio-subhead {
-    font-size: 0.5625rem;
+    font-size: 0.625rem;
     text-transform: uppercase;
     letter-spacing: 0.16em;
     color: var(--color-accent);
@@ -355,7 +355,7 @@ const breadcrumbs = [
   }
 
   .about-details {
-    padding: var(--space-lg) 0 var(--space-xl);
+    padding: var(--space-lg) 0 var(--space-lg);
     border-top: 1px solid var(--color-border);
   }
 
@@ -411,6 +411,20 @@ const breadcrumbs = [
     font-size: 0.8125rem;
     color: var(--color-fg);
     line-height: 1.5;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .recognition-list li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    flex-shrink: 0;
+    position: relative;
+    top: -1px;
   }
 
   .recognition-list li + li,
