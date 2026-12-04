@@ -174,8 +174,14 @@ const breadcrumbs = [
     transition: color 0.2s ease;
   }
 
-  .email-address:hover {
+  .email-address:hover,
+  .email-address:focus-visible {
     color: var(--color-accent);
+  }
+
+  .email-address:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 
   /* Tier 2: Socials */
