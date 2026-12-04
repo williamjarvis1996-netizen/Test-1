@@ -350,8 +350,14 @@ const breadcrumbs = [
     font-weight: 500;
   }
 
-  .recognition-link:hover {
+  .recognition-link:hover,
+  .recognition-link:focus-visible {
     color: var(--color-accent);
+  }
+
+  .recognition-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 
   .about-details {
@@ -438,8 +444,14 @@ const breadcrumbs = [
     transition: color 0.2s ease;
   }
 
-  .links-list a:hover {
+  .links-list a:hover,
+  .links-list a:focus-visible {
     color: var(--color-accent);
+  }
+
+  .links-list a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 
   .cta {
@@ -459,8 +471,14 @@ const breadcrumbs = [
     line-height: 1;
   }
 
-  .cta-link:hover {
+  .cta-link:hover,
+  .cta-link:focus-visible {
     color: var(--color-accent);
+  }
+
+  .cta-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 6px;
   }
 
   .cta-arrow {
@@ -468,7 +486,8 @@ const breadcrumbs = [
     font-size: 0.65em;
   }
 
-  .cta-link:hover .cta-arrow {
+  .cta-link:hover .cta-arrow,
+  .cta-link:focus-visible .cta-arrow {
     transform: translateX(12px);
   }
 
