@@ -182,8 +182,9 @@ const breadcrumbs = [
     min-height: 0;
   }
 
-  .project-card:hover .card-img {
-    background: #000;
+  .project-card:hover .card-img,
+  .project-card:focus-visible .card-img {
+    background: var(--color-fg);
   }
 
   .card-photo {
@@ -195,7 +196,8 @@ const breadcrumbs = [
     transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .project-card:hover .card-photo {
+  .project-card:hover .card-photo,
+  .project-card:focus-visible .card-photo {
     transform: scale(1.03);
   }
 
@@ -207,7 +209,8 @@ const breadcrumbs = [
     transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .project-card:hover .card-num {
+  .project-card:hover .card-num,
+  .project-card:focus-visible .card-num {
     opacity: 0;
     transform: scale(1.1);
   }
@@ -225,8 +228,15 @@ const breadcrumbs = [
     transition: opacity 0.4s ease;
   }
 
-  .project-card:hover .card-overlay {
+  .project-card:hover .card-overlay,
+  .project-card:focus-visible .card-overlay {
     opacity: 1;
+  }
+
+  .project-card:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 2px;
   }
 
   .overlay-role {

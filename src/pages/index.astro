@@ -355,9 +355,15 @@ const breadcrumbs = [
     line-height: 1.4;
   }
 
-  .strip-item:hover .strip-title {
+  .strip-item:hover .strip-title,
+  .strip-item:focus-visible .strip-title {
     opacity: 1;
     transform: translateY(0);
+  }
+
+  .strip-item:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 
 
@@ -494,8 +500,14 @@ const breadcrumbs = [
     line-height: 1.1;
   }
 
-  .cta-link:hover {
+  .cta-link:hover,
+  .cta-link:focus-visible {
     color: var(--color-accent);
+  }
+
+  .cta-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
   }
 
   .cta-arrow {
@@ -504,7 +516,8 @@ const breadcrumbs = [
     flex-shrink: 0;
   }
 
-  .cta-link:hover .cta-arrow {
+  .cta-link:hover .cta-arrow,
+  .cta-link:focus-visible .cta-arrow {
     transform: translateX(12px);
   }
 
