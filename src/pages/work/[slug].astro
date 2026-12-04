@@ -179,7 +179,7 @@ const breadcrumbs = [
   .detail-media {
     position: sticky;
     top: var(--header-height);
-    height: calc(100vh - var(--header-height));
+    max-height: calc(100vh - var(--header-height));
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -400,11 +400,15 @@ const breadcrumbs = [
     flex-direction: column;
     gap: 0.25rem;
     color: var(--color-fg);
-    transition: color 0.2s ease;
+    padding: var(--space-sm);
+    margin: calc(-1 * var(--space-sm));
+    border-radius: 4px;
+    transition: background 0.2s ease, color 0.2s ease;
   }
 
   .next-link:hover {
     color: var(--color-accent);
+    background: var(--color-bg-muted);
   }
 
   .next-label {

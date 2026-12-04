@@ -28,7 +28,7 @@
     --color-fg: #f5f5f5;
     --color-fg-muted: #999;
     --color-accent: #e84040;
-    --color-border: #2a2a2a;
+    --color-border: #333333;
     --color-marker: #555;
     color-scheme: dark;
   }
@@ -40,7 +40,7 @@
   --color-fg: #f5f5f5;
   --color-fg-muted: #999;
   --color-accent: #e84040;
-  --color-border: #2a2a2a;
+  --color-border: #333333;
   --color-marker: #555;
   color-scheme: dark;
 }

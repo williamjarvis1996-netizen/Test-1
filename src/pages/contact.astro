@@ -86,9 +86,9 @@ const breadcrumbs = [
 <style>
   .contact-page {
     min-height: calc(100vh - var(--header-height));
-    padding-top: var(--header-height);
+    padding-top: calc(var(--header-height) + var(--space-xl));
     display: flex;
-    align-items: center;
+    align-items: flex-start;
   }
 
   .contact-layout {
@@ -147,10 +147,11 @@ const breadcrumbs = [
     background: var(--color-accent);
     color: #ffffff;
     font-family: var(--font-display);
-    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    padding: 1rem 2.5rem;
+    padding: 0.875rem 2rem;
+    border-radius: 2px;
     transition: background 0.2s ease, transform 0.2s ease;
     align-self: flex-start;
   }
@@ -214,7 +215,7 @@ const breadcrumbs = [
   }
 
   .social-link:hover .social-arrow {
-    transform: translateX(3px);
+    transform: translateX(5px);
   }
 
   /* Tier 3: Location */
