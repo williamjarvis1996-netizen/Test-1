@@ -465,14 +465,19 @@ const breadcrumbs = [
     opacity: 1;
   }
 
-  .reveal {
+  .clients-list li.reveal {
     opacity: 0;
     transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
   }
 
-  .reveal.visible {
-    opacity: 1;
+  .clients-list li.reveal.visible {
+    opacity: 0.4;
     transform: translateY(0);
+  }
+
+  .clients-list li.reveal.visible:hover {
+    opacity: 1;
   }
 
   /* ---- CTA ---- */
