@@ -72,7 +72,7 @@ const breadcrumbs = [
                 {p.image ? (
                   <img
                     src={`/${getThumb(p.image) || p.image}`}
-                    alt={p.title}
+                    alt={p.label || p.title}
                     class="strip-photo"
                     loading={i < featured.length ? 'eager' : 'lazy'}
                     {...(getThumb(p.image) ? { 'data-gif': `/${p.image}` } : {})}
@@ -80,7 +80,7 @@ const breadcrumbs = [
                 ) : (
                   <span class="strip-num">{p.num}</span>
                 )}
-                <span class="strip-title"><span>{p.title}</span></span>
+                <span class="strip-title"><span>{p.label || p.title}</span></span>
               </div>
             </a>
           ))}
@@ -265,7 +265,7 @@ const breadcrumbs = [
   .name-line {
     display: block;
     font-family: var(--font-display);
-    font-size: clamp(4.5rem, 13vw, 15rem);
+    font-size: clamp(4.5rem, min(13vw, 17vh), 15rem);
     text-transform: uppercase;
     color: var(--color-fg);
     letter-spacing: -0.03em;
@@ -380,7 +380,7 @@ const breadcrumbs = [
   .disc-line {
     display: block;
     font-family: var(--font-display);
-    font-size: clamp(2rem, 6vw, 7rem);
+    font-size: clamp(2rem, min(6vw, 8vh), 7rem);
     text-transform: uppercase;
     color: var(--color-fg);
     letter-spacing: -0.02em;
@@ -450,13 +450,13 @@ const breadcrumbs = [
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: var(--color-fg);
-    opacity: 0.25;
+    opacity: 0.6;
     padding: 0.625rem var(--space-sm);
     transition: opacity 0.3s ease;
   }
 
   .clients-list li:hover {
-    opacity: 0.8;
+    opacity: 1;
   }
 
   .reveal {

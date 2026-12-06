@@ -116,7 +116,7 @@ const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
       "award": [
         "Winner, Cannes Corporate Media & TV Awards 2026",
         "Three Platinum and one Gold MUSE Award",
-        "Jury Award for Best Performance, Rob Knox International Film Festival 2025"
+        "Jury Award for Best Performance, Rob Knox London Film Festival 2025"
       ],
       "sameAs": [
         "https://www.imdb.com/name/nm15210832/",
@@ -261,6 +261,9 @@ const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
     border: none;
     cursor: pointer;
     padding: 4px;
+    min-width: 44px;
+    min-height: 44px;
+    margin-right: -10px;
     color: var(--color-fg-muted);
     transition: color 0.2s ease;
     display: flex;
@@ -289,6 +292,10 @@ const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
     border: none;
     cursor: pointer;
     padding: var(--space-xs);
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
     flex-direction: column;
     gap: 6px;
   }
@@ -328,20 +335,23 @@ const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
   .footer-coord {
     font-family: var(--font-mono);
     font-size: 0.5625rem;
-    color: var(--color-marker);
+    color: var(--color-fg-muted);
     letter-spacing: 0.04em;
   }
 
   .footer-links {
     display: flex;
     align-items: center;
-    gap: var(--space-sm);
+    gap: 0;
   }
 
   .footer-links a {
     color: var(--color-fg-muted);
     display: flex;
     align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     transition: color 0.2s ease;
   }
 

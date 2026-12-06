@@ -75,13 +75,13 @@ const breadcrumbs = [
 ];
 ---
 
-<Base title={`${project.title} | Will Jarvis`} description={project.metaDescription || project.description[0]} image={project.image} type="article" jsonLd={projectJsonLd} breadcrumbs={breadcrumbs} keywords={allKeywords}>
+<Base title={`${project.label && project.client ? `${project.title} | ${project.client}` : project.title} | Will Jarvis`} description={project.metaDescription || project.description[0]} image={project.image} type="article" jsonLd={projectJsonLd} breadcrumbs={breadcrumbs} keywords={allKeywords}>
   <article class="project-detail">
     <div class="detail-layout">
       <div class="detail-media">
         <div class="media-placeholder animate-in" style="--delay: 0.2s">
           {project.image ? (
-            <img src={`/${project.image}`} alt={project.title} class="media-photo" />
+            <img src={`/${project.image}`} alt={project.label || project.title} class="media-photo" />
           ) : (
             <span class="media-num">{project.num}</span>
           )}
@@ -241,6 +241,8 @@ const breadcrumbs = [
     color: var(--color-accent);
     transition: gap 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     align-self: flex-start;
+    min-height: 44px;
+    margin: -13px 0;
   }
 
   .back-btn:hover {

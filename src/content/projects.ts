@@ -6,6 +6,8 @@ export interface ProjectLink {
 export interface Project {
   slug: string;
   title: string;
+  /** Short client-led name for the home strip hover, alt text and browser tab. Falls back to title. */
+  label?: string;
   client?: string;
   category: 'branded' | 'film' | 'tv' | 'other';
   year: string;
@@ -32,7 +34,8 @@ export const categories = {
 export const projects: Project[] = [
   {
     slug: 'hamilton-in-the-midst-of-it',
-    title: 'Hamilton Watches Festive Campaign',
+    title: 'The Magic in the Mess',
+    label: 'Hamilton Watches Festive Campaign',
     client: 'Hamilton Watches',
     category: 'branded',
     year: 'Autumn 2026',
@@ -49,15 +52,16 @@ export const projects: Project[] = [
     keywords: ['Hamilton Watches', 'festive campaign', 'Christmas', 'branded content', 'watch film', 'slow motion', 'match-cut transitions', 'Hertfordshire', 'high-speed cameras', 'luxury watches', 'Bailey Smith', 'James Parsons', 'RD Content', 'Will Jarvis'],
     metaDescription: 'Festive branded campaign for Hamilton Watches. Three Christmas Eve storylines shot on high-speed cameras. Produced by Will Jarvis at RD Content.',
     description: [
-      'Festive campaign for Hamilton Watches built around the chaos of Christmas Eve. Three overlapping storylines, each anchored by a different watch, stitched together with match-cut transitions and shot on high-speed cameras for slow-motion hero moments.',
+      '"The Magic in the Mess": a festive campaign for Hamilton Watches built around the chaos of Christmas Eve. Three overlapping storylines, each anchored by a different watch, stitched together with match-cut transitions and shot on high-speed cameras for slow-motion hero moments.',
       'Producing at RD Content, Will led the project from concept through delivery, collaborating with director Bailey Smith and DOP James Parsons. He ran a three-day shoot at a manor house in Hertfordshire with two camera units plus a social unit operating simultaneously, managing talent, locations, and the client relationship across multiple approval rounds.',
-      'Delivered five films with full motion graphics, sound design, and colour grade. The top-down, locked-on-the-wrist visual language established here became the foundation for Hamilton\'s branded content direction.',
+      'Delivered five films with full motion graphics, sound design, and colour grade. The film builds on the top-down, locked-on-the-wrist visual language first introduced in "Power Up".',
     ],
     featured: true,
   },
   {
     slug: 'hamilton-power-up',
-    title: 'Hamilton Watches "Power Up"',
+    title: 'Power Up',
+    label: 'Hamilton Watches "Power Up"',
     client: 'Hamilton Watches',
     category: 'branded',
     year: 'Spring 2025',
@@ -85,7 +89,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'hamilton-into-the-wild',
-    title: 'Hamilton Watches "Into the Wild"',
+    title: 'Into the Wild',
+    label: 'Hamilton Watches "Into the Wild"',
     client: 'Hamilton Watches',
     category: 'branded',
     year: 'Winter 2025',
@@ -113,7 +118,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'booking-traveller-review-awards',
-    title: 'Booking.com',
+    title: 'Where Hospitality Begins',
+    label: 'Booking.com',
     client: 'Booking.com',
     category: 'branded',
     year: 'Autumn 2025',
@@ -178,7 +184,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'fora-at-five',
-    title: 'Fora Travel',
+    title: 'Fora at Five',
+    label: 'Fora Travel',
     client: 'Fora Travel',
     category: 'branded',
     year: 'Summer 2026',
@@ -238,15 +245,15 @@ export const projects: Project[] = [
       { url: 'https://www.imdb.com/title/tt28815002/', label: 'View on IMDb' },
       { url: 'https://www.amazon.co.uk/Silence-Stacks-New-Voices-Rise-ebook/dp/B0G2M56CNY/', label: 'Read the Script' },
     ],
-    keywords: ['Aortic', 'short film', 'Macauley Keeper', 'Niamh Marie Smith', 'Rob Knox Film Festival', 'Best Performance', 'drama', 'British film', 'London', 'screenwriter', 'London Library', 'Emerging Writers Programme', 'From the Silence of the Stacks'],
-    metaDescription: 'Award-winning short film written by Will Jarvis. Winner of Best Performance at the Rob Knox Film Festival 2025. Starring Macauley Keeper.',
+    keywords: ['Aortic', 'short film', 'Macauley Keeper', 'Niamh Marie Smith', 'Rob Knox London Film Festival', 'Best Performance', 'drama', 'British film', 'London', 'screenwriter', 'London Library', 'Emerging Writers Programme', 'From the Silence of the Stacks'],
+    metaDescription: 'Award-winning short film written by Will Jarvis. Winner of Best Performance at the Rob Knox London Film Festival 2025. Starring Macauley Keeper.',
     description: [
       'Short film about a man who retreats to a hospital broom closet to leave a voice note to an old friend. A story about self-acceptance, the weight of time, and the courage to keep moving forwards.',
       'Will wrote the screenplay and co-produced, bringing it to director Niamh Marie Smith. Shot in November 2023 with Macauley Keeper in the lead role as Jack.',
-      'World premiere at Picturehouse Central. Macauley Keeper won the Jury Award for Best Performance at the Rob Knox International Film Festival 2025. The screenplay is published in From the Silence of the Stacks, New Voices Rise, the London Library Emerging Writers Programme anthology.',
+      'World premiere at Picturehouse Central. Macauley Keeper won the Jury Award for Best Performance at the Rob Knox London Film Festival 2025. The screenplay is published in From the Silence of the Stacks, New Voices Rise, the London Library Emerging Writers Programme anthology.',
     ],
     awards: [
-      'Jury Award for Best Performance (Macauley Keeper) at the Rob Knox International Film Festival 2025',
+      'Jury Award for Best Performance (Macauley Keeper) at the Rob Knox London Film Festival 2025',
       'Screenplay published in From the Silence of the Stacks, New Voices Rise (London Library)',
     ],
   },
