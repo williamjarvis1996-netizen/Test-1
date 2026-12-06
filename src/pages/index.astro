@@ -538,8 +538,7 @@ const breadcrumbs = [
   /* ---- Responsive ---- */
   @media (max-width: 767px) {
     .hero {
-      min-height: 75vh;
-      min-height: 75dvh;
+      min-height: auto;
     }
 
     .cross {
@@ -554,18 +553,15 @@ const breadcrumbs = [
     .cross-br { display: none; }
 
     .hero-content {
-      min-height: calc(75vh - var(--header-height));
-      min-height: calc(75dvh - var(--header-height));
-      padding-top: 0;
+      min-height: auto;
+      padding-top: var(--space-lg);
       padding-bottom: 0;
       gap: var(--space-sm);
       justify-content: flex-start;
     }
 
     .hero-content::before {
-      content: '';
-      flex: 1;
-      min-height: var(--space-lg);
+      display: none;
     }
 
     .hero-name {
@@ -582,10 +578,7 @@ const breadcrumbs = [
       align-items: flex-start;
       padding: 0 var(--space-sm);
       padding-bottom: var(--space-sm);
-      gap: 0;
-      flex: 1;
-      min-height: 0;
-      justify-content: space-between;
+      gap: var(--space-md);
     }
 
     .hero-discipline {

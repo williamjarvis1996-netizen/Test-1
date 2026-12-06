@@ -449,6 +449,12 @@ const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
       const open = links.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
     });
+    links.querySelectorAll('.nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        links.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
   }
 
   const themeBtn = document.querySelector('.theme-toggle');
