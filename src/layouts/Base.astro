@@ -147,6 +147,7 @@ const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
     </script>
   </head>
   <body>
+    <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
       <nav class="container nav">
         <a href="/" class="nav-logo">WJ</a>
@@ -168,7 +169,7 @@ const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
       </nav>
     </header>
 
-    <main>
+    <main id="main">
       <slot />
     </main>
 
@@ -311,6 +312,14 @@ const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
     transition: transform 0.3s ease;
   }
 
+  .nav-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
+  }
+
   .site-footer {
     border-top: 1px solid var(--color-border);
     padding: var(--space-sm) 0;
@@ -420,6 +429,7 @@ const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
     toggle.addEventListener('click', () => {
       const open = links.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
   }
 
