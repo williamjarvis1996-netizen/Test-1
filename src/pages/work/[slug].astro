@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { projects, categories, getVideo, getThumb, getYouTubeId } from '../../content/projects';
+import { projects, categories, getVideo, getThumb, getYouTubeId, filmMeta } from '../../content/projects';
 import type { Project } from '../../content/projects';
 
 export function getStaticPaths() {
@@ -53,7 +53,20 @@ const projectJsonLd: Record<string, unknown> = {
   "name": project.title,
   "description": project.description.join(' '),
   "genre": categoryToGenre[project.category] || project.category,
-  "url": `${siteUrl}/work/${project.slug}`,
+  "url": `${siteUrl}/work/${project.slug}/`,
+  ...(project.label && { "alternateName": project.label }),
+  ...(films.length > 0 && {
+    "video": films.filter((f) => filmMeta[f.id]).map((f) => ({
+      "@type": "VideoObject",
+      "name": f.name === project.title ? project.title : `${project.title}: ${f.name}`,
+      "description": project.metaDescription || project.description[0],
+      "thumbnailUrl": `https://i.ytimg.com/vi/${f.id}/hqdefault.jpg`,
+      "uploadDate": filmMeta[f.id].uploaded,
+      "duration": filmMeta[f.id].duration,
+      "embedUrl": `https://www.youtube-nocookie.com/embed/${f.id}`,
+      "contentUrl": f.url,
+    })),
+  }),
   ...(project.image && { "image": `${siteUrl}/${getThumb(project.image) || project.image}` }),
   "creator": {
     "@type": "Person",
@@ -81,11 +94,11 @@ const projectJsonLd: Record<string, unknown> = {
 const breadcrumbs = [
   { name: 'Home', url: siteUrl },
   { name: 'Work', url: `${siteUrl}/work` },
-  { name: project.title, url: `${siteUrl}/work/${project.slug}` },
+  { name: project.title, url: `${siteUrl}/work/${project.slug}/` },
 ];
 ---
 
-<Base title={`${project.label && project.client ? `${project.title} | ${project.client}` : project.title} | Will Jarvis`} description={project.metaDescription || project.description[0]} image={project.image} type="article" jsonLd={projectJsonLd} breadcrumbs={breadcrumbs} keywords={allKeywords}>
+<Base title={project.seoTitle || `${project.title} | Will Jarvis`} description={project.metaDescription || project.description[0]} image={project.image} type="article" jsonLd={projectJsonLd} breadcrumbs={breadcrumbs} keywords={allKeywords}>
   <article class="project-detail">
     <div class="detail-layout">
       <div class="detail-media">

@@ -31,7 +31,7 @@ const workListJsonLd: Record<string, unknown> = {
     "itemListElement": projects.map((p, i) => ({
       "@type": "ListItem",
       "position": i + 1,
-      "url": `${siteUrl}/work/${p.slug}`,
+      "url": `${siteUrl}/work/${p.slug}/`,
       "name": p.title,
     })),
   },
@@ -43,7 +43,7 @@ const breadcrumbs = [
 ];
 ---
 
-<Base title="Work | Will Jarvis" description="Selected work by Will Jarvis: branded content for Hamilton Watches, Booking.com, Chelsea FC and Manchester City, plus short film, TV development and theatre." keywords={['Will Jarvis', 'William Jarvis', 'Creative Producer', 'Branded Content Producer', 'Commercial Producer London', 'Hamilton Watches', 'Chelsea FC', 'Manchester City', 'Booking.com', 'Fora', 'Formula 1', 'Film Producer London']} jsonLd={workListJsonLd} breadcrumbs={breadcrumbs}>
+<Base title="Selected Work | Will Jarvis, Creative Producer" description="Selected work by Will Jarvis: branded content for Hamilton Watches, Booking.com, Chelsea FC and Manchester City, plus short film, TV development and theatre." keywords={['Will Jarvis', 'William Jarvis', 'Creative Producer', 'Branded Content Producer', 'Commercial Producer London', 'Hamilton Watches', 'Chelsea FC', 'Manchester City', 'Booking.com', 'Fora', 'Formula 1', 'Film Producer London']} jsonLd={workListJsonLd} breadcrumbs={breadcrumbs}>
   <section class="work-page">
     <div class="work-header">
       <div class="container">

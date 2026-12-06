@@ -8,6 +8,8 @@ export interface Project {
   title: string;
   /** Short client-led name for the home strip hover, alt text and browser tab. Falls back to title. */
   label?: string;
+  /** Full browser-tab and search-result title. */
+  seoTitle?: string;
   client?: string;
   category: 'branded' | 'film' | 'tv' | 'other';
   year: string;
@@ -34,6 +36,7 @@ export const categories = {
 export const projects: Project[] = [
   {
     slug: 'hamilton-in-the-midst-of-it',
+    seoTitle: 'The Magic in the Mess | Hamilton Watches film | Will Jarvis',
     title: 'The Magic in the Mess',
     label: 'Hamilton Watches Festive Campaign',
     client: 'Hamilton Watches',
@@ -60,6 +63,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'hamilton-power-up',
+    seoTitle: 'Power Up | Hamilton Watches launch film | Will Jarvis',
     title: 'Power Up',
     label: 'Hamilton Watches "Power Up"',
     client: 'Hamilton Watches',
@@ -89,6 +93,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'hamilton-into-the-wild',
+    seoTitle: 'Into the Wild | Hamilton Watches series | Will Jarvis',
     title: 'Into the Wild',
     label: 'Hamilton Watches "Into the Wild"',
     client: 'Hamilton Watches',
@@ -118,6 +123,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'booking-traveller-review-awards',
+    seoTitle: 'Where Hospitality Begins | Booking.com | Will Jarvis',
     title: 'Where Hospitality Begins',
     label: 'Booking.com',
     client: 'Booking.com',
@@ -157,6 +163,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'chelsea-damac',
+    seoTitle: 'Chelsea FC x DAMAC Properties branded films | Will Jarvis',
     title: 'Chelsea FC',
     client: 'Chelsea FC / DAMAC Properties',
     category: 'branded',
@@ -184,6 +191,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'fora-at-five',
+    seoTitle: 'Fora at Five | Fora Travel brand film | Will Jarvis',
     title: 'Fora at Five',
     label: 'Fora Travel',
     client: 'Fora Travel',
@@ -217,6 +225,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'mcfc-ohana',
+    seoTitle: 'Manchester City Yas Residences launch film | Will Jarvis',
     title: 'Manchester City FC',
     client: 'Manchester City FC',
     category: 'branded',
@@ -235,6 +244,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'aortic',
+    seoTitle: 'Aortic | Short film written by Will Jarvis',
     title: 'Aortic',
     category: 'film',
     year: 'Summer 2024',
@@ -259,6 +269,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'steaks',
+    seoTitle: 'Steaks | Comedy short | Will Jarvis, Script Editor',
     title: 'Steaks',
     category: 'film',
     year: 'Autumn 2025',
@@ -275,6 +286,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'dinner-diamonds-and-death',
+    seoTitle: 'Dinner, Diamonds and Death | Short film directed by Will Jarvis',
     title: 'Dinner, Diamonds and Death',
     category: 'film',
     year: 'Winter 2026',
@@ -306,6 +318,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'break-a-leg',
+    seoTitle: 'Break A Leg | TV series co-created by Will Jarvis',
     title: 'Break A Leg',
     category: 'tv',
     year: 'Summer 2026',
@@ -323,6 +336,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'brain-drain',
+    seoTitle: 'Brain Drain | TV comedy co-created by Will Jarvis',
     title: 'Brain Drain',
     category: 'tv',
     year: 'Spring 2023',
@@ -340,6 +354,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'the-clockwork-arms',
+    seoTitle: 'The Clockwork Arms | Play written and directed by Will Jarvis',
     title: 'The Clockwork Arms',
     category: 'other',
     year: 'Autumn 2019',
@@ -356,6 +371,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'the-emoji-project',
+    seoTitle: 'The Emoji Project | Camden Fringe | Will Jarvis',
     title: 'The Emoji Project',
     category: 'other',
     year: 'Summer 2021',
@@ -372,6 +388,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'chuggington',
+    seoTitle: 'Chuggington | Ludorum | Will Jarvis',
     title: 'Chuggington',
     client: 'Ludorum',
     category: 'other',
@@ -396,6 +413,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'vidi-guides',
+    seoTitle: 'Vidi Guides | GPS audio tours | Will Jarvis',
     title: 'Vidi Guides',
     category: 'other',
     year: '2020-2024',
@@ -424,6 +442,22 @@ export function getVideo(image?: string): string | null {
   if (!image || !image.endsWith('.gif')) return null;
   return 'video/' + image.replace('images/', '').replace('.gif', '.mp4');
 }
+
+/** Upload date and length of each embedded film, read from YouTube on 6 Dec 2026. Used for video search markup. */
+export const filmMeta: Record<string, { uploaded: string; duration: string }> = {
+  I3nuBTHuRHA: { uploaded: '2026-11-23', duration: 'PT44S' },
+  aKi2dFwtTxo: { uploaded: '2025-09-09', duration: 'PT30S' },
+  Rl0pLkaWXs4: { uploaded: '2026-01-29', duration: 'PT30S' },
+  EWpCx7rLcSk: { uploaded: '2026-01-29', duration: 'PT30S' },
+  dhcNE25wCg4: { uploaded: '2026-01-29', duration: 'PT31S' },
+  A6IfbTf06PU: { uploaded: '2026-02-04', duration: 'PT2M15S' },
+  RVkZrQ3n7Jw: { uploaded: '2026-04-09', duration: 'PT1M46S' },
+  '5o_azlXU-xc': { uploaded: '2026-06-14', duration: 'PT1M4S' },
+  'SgZhpGc-M1Y': { uploaded: '2026-07-05', duration: 'PT46S' },
+  DmxP4WeiiHs: { uploaded: '2026-07-15', duration: 'PT58S' },
+  DxAVfx8Igeo: { uploaded: '2026-08-10', duration: 'PT1M48S' },
+  'WKEuRSS-1Mw': { uploaded: '2026-02-13', duration: 'PT1M43S' },
+};
 
 /** YouTube video id from a watch URL, or null for any other link. */
 export function getYouTubeId(url: string): string | null {
