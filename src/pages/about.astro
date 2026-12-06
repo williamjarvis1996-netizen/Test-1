@@ -93,10 +93,8 @@ const breadcrumbs = [
 
   <section class="about-bio">
     <div class="container">
+      <h2 class="bio-heading animate-in" style="--delay: 0.4s">Biography</h2>
       <div class="bio-layout">
-        <div class="bio-label animate-in" style="--delay: 0.4s">
-          <h2>Biography</h2>
-        </div>
         <div class="bio-text animate-in" style="--delay: 0.45s">
           <div class="bio-block">
             <h3 class="bio-subhead">Production</h3>
@@ -151,44 +149,40 @@ const breadcrumbs = [
             </p>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="about-details">
-    <div class="container">
-      <div class="details-grid">
-        <div class="detail-col animate-in" style="--delay: 0.5s">
-          <h2>Education</h2>
-          <div class="detail-item">
-            <strong>Royal Central School of Speech & Drama</strong>
-            <span>MA Writing for Stage & Broadcast Media, High Merit</span>
+        <aside class="bio-sidebar">
+          <div class="detail-col animate-in" style="--delay: 0.5s">
+            <h2>Education</h2>
+            <div class="detail-item">
+              <strong>Royal Central School of Speech & Drama</strong>
+              <span>MA Writing for Stage & Broadcast Media, High Merit</span>
+            </div>
+            <div class="detail-item">
+              <strong>University of Exeter</strong>
+              <span>BA English Literature & Drama, 2:1</span>
+              <span>1st Class Honours in English Research Dissertation</span>
+            </div>
           </div>
-          <div class="detail-item">
-            <strong>University of Exeter</strong>
-            <span>BA English Literature & Drama, 2:1</span>
-            <span>1st Class Honours in English Research Dissertation</span>
+
+          <div class="detail-col animate-in" style="--delay: 0.55s">
+            <h2>Recognition</h2>
+            <ul class="recognition-list">
+              <li>MUSE Awards 2026: three Platinum, one Gold (Booking.com Traveller Review Awards)</li>
+              <li>Cannes Corporate Media & TV Awards 2026 (Hamilton Power Up, Booking.com TRA)</li>
+              <li>Jury Award for Best Performance, Rob Knox London Film Festival 2025 (Aortic)</li>
+              <li><a href="https://www.londonlibrary.co.uk/explore-library/emerging-writers-programme" target="_blank" rel="noopener" class="recognition-link">London Library Emerging Writers Programme 2025</a></li>
+            </ul>
           </div>
-        </div>
 
-        <div class="detail-col animate-in" style="--delay: 0.55s">
-          <h2>Recognition</h2>
-          <ul class="recognition-list">
-            <li>MUSE Awards 2026: three Platinum, one Gold (Booking.com Traveller Review Awards)</li>
-            <li>Cannes Corporate Media & TV Awards 2026 (Hamilton Power Up, Booking.com TRA)</li>
-            <li>Jury Award for Best Performance, Rob Knox London Film Festival 2025 (Aortic)</li>
-            <li><a href="https://www.londonlibrary.co.uk/explore-library/emerging-writers-programme" target="_blank" rel="noopener" class="recognition-link">London Library Emerging Writers Programme 2025</a></li>
-          </ul>
-        </div>
-
-        <div class="detail-col animate-in" style="--delay: 0.6s">
-          <h2>Links</h2>
-          <ul class="links-list">
-            <li><a href="https://www.imdb.com/name/nm15210832/" target="_blank" rel="noopener">IMDb &rarr;</a></li>
-            <li><a href="https://www.linkedin.com/in/will-t-jarvis/" target="_blank" rel="noopener">LinkedIn &rarr;</a></li>
-            <li><a href="https://www.instagram.com/willjarvis.1996/" target="_blank" rel="noopener">Instagram &rarr;</a></li>
-          </ul>
-        </div>
+          <div class="detail-col animate-in" style="--delay: 0.6s">
+            <h2>Links</h2>
+            <ul class="links-list">
+              <li><a href="https://www.imdb.com/name/nm15210832/" target="_blank" rel="noopener">IMDb &rarr;</a></li>
+              <li><a href="https://www.linkedin.com/in/will-t-jarvis/" target="_blank" rel="noopener">LinkedIn &rarr;</a></li>
+              <li><a href="https://www.instagram.com/willjarvis.1996/" target="_blank" rel="noopener">Instagram &rarr;</a></li>
+            </ul>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
@@ -287,7 +281,6 @@ const breadcrumbs = [
     font-size: 1rem;
     line-height: 1.7;
     color: var(--color-fg-muted);
-    max-width: 420px;
   }
 
   .about-bio {
@@ -295,26 +288,35 @@ const breadcrumbs = [
     border-top: 1px solid var(--color-border);
   }
 
-  .bio-layout {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: var(--space-lg);
-  }
-
-  .bio-label h2 {
+  .bio-heading {
     font-size: 0.6875rem;
     text-transform: uppercase;
     letter-spacing: 0.18em;
     color: var(--color-fg-muted);
     font-weight: 600;
     font-family: var(--font-body);
+    margin-bottom: var(--space-sm);
+  }
+
+  .bio-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: var(--space-lg);
+    align-items: start;
   }
 
   .bio-text {
-    max-width: 640px;
     display: flex;
     flex-direction: column;
     gap: var(--space-md);
+  }
+
+  .bio-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-md));
   }
 
   .bio-block {
@@ -358,17 +360,6 @@ const breadcrumbs = [
   .recognition-link:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
-  }
-
-  .about-details {
-    padding: var(--space-lg) 0 var(--space-lg);
-    border-top: 1px solid var(--color-border);
-  }
-
-  .details-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-lg);
   }
 
   .detail-col h2 {
@@ -459,6 +450,12 @@ const breadcrumbs = [
     border-top: 1px solid var(--color-border);
   }
 
+  .cta .container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
   .cta-link {
     display: inline-flex;
     align-items: center;
@@ -493,7 +490,7 @@ const breadcrumbs = [
 
   @media (max-width: 1023px) {
     .bio-layout {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 280px;
       gap: var(--space-md);
     }
   }
@@ -521,8 +518,12 @@ const breadcrumbs = [
       min-height: auto;
     }
 
-    .details-grid {
+    .bio-layout {
       grid-template-columns: 1fr;
+    }
+
+    .bio-sidebar {
+      position: static;
     }
   }
 </style>

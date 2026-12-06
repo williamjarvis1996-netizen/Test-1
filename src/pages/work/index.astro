@@ -47,10 +47,15 @@ const breadcrumbs = [
   <section class="work-page">
     <div class="work-header">
       <div class="container">
-        <h1 class="work-tag animate-in" style="--delay: 0.1s">Selected Work</h1>
-        <p class="work-intro animate-in" style="--delay: 0.2s">
-          Branded content, short film, scripted television, theatre, immersive and digital media.
-        </p>
+        <div class="work-header-row">
+          <div>
+            <h1 class="work-tag animate-in" style="--delay: 0.1s">Selected Work</h1>
+            <p class="work-intro animate-in" style="--delay: 0.2s">
+              Branded content, short film, scripted television, theatre, immersive and digital media.
+            </p>
+          </div>
+          <span class="work-count animate-in" style="--delay: 0.25s">{String(projects.length).padStart(2, '0')} Projects</span>
+        </div>
       </div>
     </div>
 
@@ -96,7 +101,7 @@ const breadcrumbs = [
   }
 
   .work-header {
-    padding: var(--space-xl) 0 var(--space-lg);
+    padding: var(--space-lg) 0 var(--space-md);
   }
 
   .work-tag {
@@ -109,12 +114,28 @@ const breadcrumbs = [
     font-weight: 400;
   }
 
+  .work-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-md);
+  }
+
   .work-intro {
     font-size: 1rem;
     color: var(--color-fg-muted);
     max-width: 480px;
     line-height: 1.6;
-    margin-bottom: var(--space-md);
+  }
+
+  .work-count {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-fg-muted);
+    white-space: nowrap;
+    padding-bottom: 0.25rem;
   }
 
   .cat-section + .cat-section {
@@ -302,6 +323,16 @@ const breadcrumbs = [
   @media (max-width: 639px) {
     .work-header {
       padding: var(--space-md) 0 var(--space-sm);
+    }
+
+    .work-header-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+
+    .work-count {
+      padding-bottom: 0;
     }
 
     .project-grid {
