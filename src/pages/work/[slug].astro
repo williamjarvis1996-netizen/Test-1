@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { projects, categories } from '../../content/projects';
+import { projects, categories, getVideo, getThumb, getYouTubeId } from '../../content/projects';
 import type { Project } from '../../content/projects';
 
 export function getStaticPaths() {
@@ -27,6 +27,16 @@ const sorted = [...projects].sort((a, b) => yearScore(b.year) - yearScore(a.year
 const idx = sorted.findIndex((p) => p.slug === project.slug);
 const next = sorted[(idx + 1) % sorted.length];
 
+const films = (project.links || [])
+  .map((link) => ({ ...link, id: getYouTubeId(link.url) }))
+  .filter((link) => link.id)
+  .map((link) => ({
+    id: link.id as string,
+    url: link.url,
+    name: link.label.replace(/^Watch\s*/i, '').trim() || project.title,
+  }));
+const otherLinks = (project.links || []).filter((link) => !getYouTubeId(link.url));
+
 const categoryToGenre: Record<string, string> = {
   branded: 'Branded Content',
   film: 'Short Film',
@@ -44,7 +54,7 @@ const projectJsonLd: Record<string, unknown> = {
   "description": project.description.join(' '),
   "genre": categoryToGenre[project.category] || project.category,
   "url": `${siteUrl}/work/${project.slug}`,
-  ...(project.image && { "image": `${siteUrl}/${project.image}` }),
+  ...(project.image && { "image": `${siteUrl}/${getThumb(project.image) || project.image}` }),
   "creator": {
     "@type": "Person",
     "@id": `${siteUrl}/#person`,
@@ -80,7 +90,9 @@ const breadcrumbs = [
     <div class="detail-layout">
       <div class="detail-media">
         <div class="media-placeholder animate-in" style="--delay: 0.2s">
-          {project.image ? (
+          {getVideo(project.image) ? (
+            <video class="media-photo" src={`/${getVideo(project.image)}`} poster={`/${getThumb(project.image!)}`} aria-label={project.label || project.title} muted loop playsinline preload="metadata" data-loop></video>
+          ) : project.image ? (
             <img src={`/${project.image}`} alt={project.label || project.title} class="media-photo" />
           ) : (
             <span class="media-num">{project.num}</span>
@@ -130,9 +142,26 @@ const breadcrumbs = [
           ))}
         </div>
 
-        {project.links && project.links.length > 0 && (
+        {films.length > 0 && (
+          <div class="detail-films animate-in" style="--delay: 0.45s">
+            {films.map((film) => (
+              <figure class="film">
+                <button class="film-player" type="button" data-yt={film.id} aria-label={`Play ${film.name}`}>
+                  <img src={`https://i.ytimg.com/vi/${film.id}/hqdefault.jpg`} alt="" loading="lazy" class="film-poster" />
+                  <span class="film-play" aria-hidden="true">&#9654;</span>
+                </button>
+                <figcaption class="film-caption">
+                  <span>{film.name}</span>
+                  <a href={film.url} target="_blank" rel="noopener">YouTube &nearr;</a>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+
+        {otherLinks.length > 0 && (
           <div class="detail-links animate-in" style="--delay: 0.45s">
-            {project.links.map((link) => (
+            {otherLinks.map((link) => (
               <a href={link.url} target="_blank" rel="noopener" class="video-link">
                 <span class="video-icon">&#9654;</span>
                 <span>{link.label}</span>
@@ -311,6 +340,99 @@ const breadcrumbs = [
     gap: var(--space-sm);
   }
 
+  .detail-films {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    padding-top: var(--space-xs);
+  }
+
+  .film {
+    margin: 0;
+  }
+
+  .film-player {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: 0;
+    background: #000;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .film-player :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .film-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  }
+
+  .film-player:hover .film-poster {
+    transform: scale(1.03);
+    opacity: 0.85;
+  }
+
+  .film-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 64px;
+    height: 64px;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-accent);
+    color: #fff;
+    font-size: 1rem;
+    padding-left: 3px;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .film-player:hover .film-play {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+
+  .film-player:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .film-caption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding-top: 0.625rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-fg);
+  }
+
+  .film-caption a {
+    color: var(--color-fg-muted);
+    white-space: nowrap;
+  }
+
+  .film-caption a:hover {
+    color: var(--color-accent);
+  }
+
   .video-link {
     display: inline-flex;
     align-items: center;
@@ -450,3 +572,19 @@ const breadcrumbs = [
     }
   }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.film-player[data-yt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1&rel=0`;
+      frame.title = btn.getAttribute('aria-label') || 'Film';
+      frame.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      const holder = document.createElement('div');
+      holder.className = 'film-player';
+      holder.appendChild(frame);
+      btn.replaceWith(holder);
+    });
+  });
+</script>

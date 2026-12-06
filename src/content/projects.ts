@@ -419,6 +419,18 @@ export const projects: Project[] = [
   },
 ];
 
+/** Looping clip for a project. `image` keeps its .gif name as the identifier; the file served is the MP4. */
+export function getVideo(image?: string): string | null {
+  if (!image || !image.endsWith('.gif')) return null;
+  return 'video/' + image.replace('images/', '').replace('.gif', '.mp4');
+}
+
+/** YouTube video id from a watch URL, or null for any other link. */
+export function getYouTubeId(url: string): string | null {
+  const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/);
+  return m ? m[1] : null;
+}
+
 export function getThumb(image: string): string | null {
   if (!image.endsWith('.gif')) return null;
   return 'images/thumbs/' + image.replace('images/', '').replace('.gif', '.webp');

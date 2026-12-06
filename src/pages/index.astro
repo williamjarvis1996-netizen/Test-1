@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { projects, getThumb } from '../content/projects';
+import { projects, getThumb, getVideo } from '../content/projects';
 
 const carouselOrder = [
   'hamilton-in-the-midst-of-it',
@@ -69,13 +69,24 @@ const breadcrumbs = [
           {[...featured, ...featured].map((p, i) => (
             <a href={`/work/${p.slug}`} class="strip-item">
               <div class="strip-img">
-                {p.image ? (
+                {getVideo(p.image) ? (
+                  <video
+                    class="strip-photo"
+                    src={`/${getVideo(p.image)}`}
+                    poster={`/${getThumb(p.image!)}`}
+                    aria-label={p.label || p.title}
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    data-loop
+                  ></video>
+                ) : p.image ? (
                   <img
-                    src={`/${getThumb(p.image) || p.image}`}
+                    src={`/${p.image}`}
                     alt={p.label || p.title}
                     class="strip-photo"
                     loading={i < featured.length ? 'eager' : 'lazy'}
-                    {...(getThumb(p.image) ? { 'data-gif': `/${p.image}` } : {})}
                   />
                 ) : (
                   <span class="strip-num">{p.num}</span>

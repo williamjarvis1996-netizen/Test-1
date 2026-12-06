@@ -439,9 +439,16 @@ const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
     });
   }
 
-  document.querySelectorAll<HTMLImageElement>('img[data-gif]').forEach((img) => {
-    const gif = new Image();
-    gif.src = img.dataset.gif!;
-    gif.onload = () => { img.src = gif.src; };
-  });
+  // Looping clips: play only while on screen; stay on the poster if the visitor prefers reduced motion.
+  const loops = document.querySelectorAll<HTMLVideoElement>('video[data-loop]');
+  if (loops.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const v = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting) v.play().catch(() => {});
+        else v.pause();
+      });
+    }, { rootMargin: '100px' });
+    loops.forEach((v) => io.observe(v));
+  }
 </script>

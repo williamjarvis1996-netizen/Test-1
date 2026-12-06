@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { projects, categories } from '../../content/projects';
+import { projects, categories, getVideo, getThumb } from '../../content/projects';
 
 const seasonVal: Record<string, number> = { Spring: 0, Summer: 1, Autumn: 2, Winter: 3 };
 function yearScore(y: string): number {
@@ -65,7 +65,9 @@ const breadcrumbs = [
             {group.items.map((project) => (
               <a href={`/work/${project.slug}`} class={`project-card ${project.wide ? 'card-wide' : ''}`}>
                 <div class="card-img">
-                  {project.image ? (
+                  {getVideo(project.image) ? (
+                    <video class="card-photo" src={`/${getVideo(project.image)}`} poster={`/${getThumb(project.image!)}`} aria-label={project.label || project.title} muted loop playsinline preload="none" data-loop></video>
+                  ) : project.image ? (
                     <img src={`/${project.image}`} alt={project.label || project.title} class="card-photo" loading="lazy" />
                   ) : (
                     <span class="card-num">{project.num}</span>
