@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found | Will Jarvis" description="That page does not exist." noindex>
+  <section class="notfound">
+    <div class="container">
+      <p class="nf-label">404</p>
+      <h1>Nothing on this reel</h1>
+      <p class="nf-text">That page has moved or never existed.</p>
+      <div class="nf-links">
+        <a href="/work" class="nf-btn">See the work &rarr;</a>
+        <a href="/" class="nf-link">Back home</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .notfound {
+    min-height: calc(100vh - 8rem);
+    min-height: calc(100dvh - 8rem);
+    display: flex;
+    align-items: center;
+    padding-top: var(--header-height);
+  }
+
+  .nf-label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-accent);
+    margin-bottom: var(--space-sm);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin: 0 0 var(--space-sm);
+  }
+
+  .nf-text {
+    color: var(--color-fg-muted);
+    margin-bottom: var(--space-md);
+  }
+
+  .nf-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  .nf-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 1.5rem;
+    background: var(--color-accent);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .nf-link {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-fg-muted);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .nf-link:hover {
+    color: var(--color-accent);
+  }
+</style>
