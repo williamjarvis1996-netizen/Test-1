@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+
+const siteUrl = 'https://willjarvis.co';
+const updated = '7 December 2026';
+
+const breadcrumbs = [
+  { name: 'Home', url: siteUrl },
+  { name: 'Privacy', url: `${siteUrl}/privacy` },
+];
+---
+
+<Base
+  title="Privacy | Will Jarvis"
+  description="Privacy policy for Workstation, a private personal dashboard built and used by Will Jarvis."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="privacy-page">
+    <div class="privacy-layout">
+      <p class="privacy-tag animate-in" style="--delay: 0.1s">Privacy</p>
+      <h1 class="privacy-headline animate-in" style="--delay: 0.2s">Workstation</h1>
+      <p class="privacy-updated animate-in" style="--delay: 0.25s">Last updated {updated}</p>
+
+      <div class="privacy-body animate-in" style="--delay: 0.3s">
+        <p class="privacy-lead">
+          This page covers <strong>Workstation</strong>, a private personal dashboard built
+          and used by Will Jarvis. It is not a product, it has no other users, and nothing
+          on it is offered publicly.
+        </p>
+
+        <h2>What it accesses</h2>
+        <p>
+          With explicit consent, given through Google's standard sign-in screen, Workstation
+          reads Will Jarvis's own Google Calendar events. It requests read access only, and
+          never creates, changes or deletes a calendar entry.
+        </p>
+        <p>
+          It does not access anyone else's calendar. Where an event he has been invited to
+          includes other people, their names appear only on his own private dashboard,
+          exactly as they already appear in his own calendar.
+        </p>
+
+        <h2>What it does with that data</h2>
+        <p>
+          One purpose only: showing his own schedule on his own dashboard. Calendar data is
+          never sold, shared, published or passed to any third party. It is not used for
+          advertising, for profiling, or for training any model, and it is not combined with
+          data about anyone else.
+        </p>
+
+        <h2>Where it is stored, and for how long</h2>
+        <p>
+          A copy of the coming fortnight's events is held in a private code repository and
+          served from a private website behind Cloudflare Access, which requires Will Jarvis
+          to sign in. Credentials are stored as encrypted secrets by GitHub and Cloudflare,
+          and are never written into the site or exposed to a browser.
+        </p>
+        <p>
+          That copy only ever holds a rolling two-week window and is overwritten each time
+          the dashboard refreshes. Nothing is archived.
+        </p>
+
+        <h2>Withdrawing access</h2>
+        <p>
+          Access can be removed at any time from
+          <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google account permissions</a>,
+          which immediately and permanently stops the app reading any calendar.
+        </p>
+
+        <h2>Contact</h2>
+        <p><a href="mailto:williamjarvis1996@gmail.com">williamjarvis1996@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .privacy-page {
+    min-height: calc(100vh - var(--header-height));
+    padding-top: var(--header-height);
+  }
+
+  .privacy-layout {
+    width: 100%;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .privacy-tag {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--color-accent);
+    margin-bottom: var(--space-sm);
+  }
+
+  /* The global h1 floors at 3rem, and "WORKSTATION" is 382px wide at that size, which
+     overflows a 390px phone. Overridden per page, the same way .intro-headline is. */
+  .privacy-headline {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 6vw, 3rem);
+    line-height: 1.05;
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+
+  .privacy-updated {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-fg-muted);
+    margin-top: var(--space-sm);
+  }
+
+  .privacy-body {
+    margin-top: var(--space-xl);
+  }
+
+  .privacy-lead {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  .privacy-body h2 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-fg-muted);
+    margin: var(--space-lg) 0 var(--space-sm);
+  }
+
+  .privacy-body p {
+    line-height: 1.7;
+    margin-bottom: var(--space-sm);
+    color: var(--color-fg);
+  }
+
+  .privacy-body a {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 640px) {
+    .privacy-layout {
+      padding: var(--space-lg) var(--space-md);
+    }
+  }
+</style>
