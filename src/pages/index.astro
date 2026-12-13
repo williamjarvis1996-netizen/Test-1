@@ -529,6 +529,12 @@ const breadcrumbs = [
   }
 
   /* ---- Responsive ---- */
+  /* On upright tablets the text block is short, so the lower crosses would land on the ©2026 line. */
+  @media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+    .cross-tl, .cross-tr { top: 14%; }
+    .cross-bl, .cross-br { bottom: 14%; }
+  }
+
   @media (max-width: 767px) {
     .hero {
       min-height: 75vh;
@@ -615,6 +621,8 @@ const breadcrumbs = [
     .clients-list {
       justify-content: flex-start;
       gap: 0;
+      /* Cancels the first name's side padding so the list lines up with its label. */
+      margin-left: -0.5rem;
     }
 
     .clients-list li {

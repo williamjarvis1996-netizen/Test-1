@@ -358,7 +358,9 @@ const breadcrumbs = [
 
   .recognition-link {
     color: var(--color-fg);
-    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--color-border);
+    text-underline-offset: 3px;
   }
 
   .recognition-link:hover {
@@ -497,6 +499,11 @@ const breadcrumbs = [
 
     .about-hero {
       min-height: auto;
+    }
+
+    /* Too wide for a phone: only slivers of the letters showed around the photo. */
+    .hero-name-bg {
+      display: none;
     }
 
     .details-grid {

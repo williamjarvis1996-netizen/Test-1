@@ -18,6 +18,12 @@ const grouped = categoryOrder.map(cat => ({
     .sort((a, b) => yearScore(b.year) - yearScore(a.year)),
 })).filter(g => g.items.length > 0);
 
+// In the two-column layout, a last card with no neighbour takes the whole row.
+// shortcut: only checks the last card, upgrade if a section ever has an odd run of standard cards before a wide one.
+function isLone(items: typeof projects, i: number): boolean {
+  return !items[i].wide && i === items.length - 1 && items.filter((p) => !p.wide).length % 2 === 1;
+}
+
 const siteUrl = 'https://willjarvis.co';
 const workListJsonLd: Record<string, unknown> = {
   "@context": "https://schema.org",
@@ -62,8 +68,8 @@ const breadcrumbs = [
             <span class="cat-count">{String(group.items.length).padStart(2, '0')} Projects</span>
           </div>
           <div class="project-grid">
-            {group.items.map((project) => (
-              <a href={`/work/${project.slug}`} class={`project-card ${project.wide ? 'card-wide' : ''}`}>
+            {group.items.map((project, i) => (
+              <a href={`/work/${project.slug}`} class={`project-card ${project.wide ? 'card-wide' : ''} ${isLone(group.items, i) ? 'card-lone' : ''}`}>
                 <div class="card-img">
                   {getVideo(project.image) ? (
                     <video class="card-photo" src={`/${getVideo(project.image)}`} poster={`/${getThumb(project.image!)}`} aria-label={project.label || project.title} muted loop playsinline preload="none" data-loop></video>
@@ -280,17 +286,31 @@ const breadcrumbs = [
     letter-spacing: 0.02em;
   }
 
+  /* Cards this narrow can't hold a long client name, title and date on one line. */
+  @media (max-width: 1279px) {
+    .card-caption {
+      flex-direction: column;
+      gap: 0.125rem;
+    }
+
+    .caption-year {
+      margin-left: 0;
+    }
+  }
+
   @media (max-width: 1023px) {
     .project-grid {
       grid-template-columns: repeat(2, 1fr);
     }
 
-    .card-wide {
+    .card-wide,
+    .card-lone {
       grid-column: span 2;
     }
 
     /* The wide card fills the whole row here, so no neighbour sets its height. */
-    .card-wide .card-img {
+    .card-wide .card-img,
+    .card-lone .card-img {
       aspect-ratio: 16 / 9;
       flex: none;
     }
@@ -316,8 +336,6 @@ const breadcrumbs = [
 
     .card-caption {
       padding: 0.5rem 0 1rem;
-      flex-direction: column;
-      gap: 0.125rem;
     }
 
     .caption-client {
@@ -330,7 +348,6 @@ const breadcrumbs = [
 
     .caption-year {
       font-size: 0.6875rem;
-      margin-left: 0;
     }
   }
 </style>

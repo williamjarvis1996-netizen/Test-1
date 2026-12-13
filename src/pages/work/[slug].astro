@@ -225,6 +225,7 @@ const breadcrumbs = [
     overflow-y: auto;
     display: flex;
     flex-direction: column;
+    justify-content: safe center;
     gap: 2px;
     background: var(--color-bg-muted);
   }
@@ -242,11 +243,20 @@ const breadcrumbs = [
     min-height: 40vh;
   }
 
+  /* The frame is shown whole, at its own shape, so titles in the footage are never cropped. */
+  .media-placeholder:has(.media-photo) {
+    min-height: 0;
+  }
+
   .media-photo {
-    position: absolute;
-    inset: 0;
+    display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+  }
+
+  /* Holds the space until the clip's own size is known. */
+  video.media-photo {
+    aspect-ratio: 16 / 9;
     object-fit: cover;
   }
 
@@ -560,12 +570,6 @@ const breadcrumbs = [
   }
 
   @media (max-width: 1023px) {
-    .detail-content {
-      padding: var(--space-md) var(--space-md) var(--space-lg);
-    }
-  }
-
-  @media (max-width: 767px) {
     .detail-layout {
       grid-template-columns: 1fr;
     }
@@ -576,6 +580,12 @@ const breadcrumbs = [
       height: auto;
     }
 
+    .detail-content {
+      padding: var(--space-md) var(--space-md) var(--space-lg);
+    }
+  }
+
+  @media (max-width: 767px) {
     .media-placeholder {
       min-height: 40vh;
     }
