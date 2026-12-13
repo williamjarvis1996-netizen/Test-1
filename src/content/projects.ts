@@ -326,7 +326,7 @@ export const projects: Project[] = [
     num: '11',
     image: 'images/break-a-leg.gif',
     keywords: ['Break A Leg', 'dark comedy', 'thriller', 'TV series', 'TV development', 'Netflix', 'ITV', 'Hager Moss', 'GGG', 'Gary Got Got', 'SERIENCAMP', 'Soho', 'London', 'screenwriter', 'pilot script'],
-    metaDescription: 'Dark comedy thriller TV series created by Will Jarvis. 6 x 30 min. In development with Netflix, ITV, and Hager Moss.',
+    metaDescription: 'Dark comedy thriller TV series co-created by Will Jarvis. 6 x 30 min. In development with Netflix, ITV, and Hager Moss.',
     description: [
       '6 x 30 minute dark comedy thriller. When a struggling acting student takes a job chopping up corpses, her talent dramatically improves. The series follows Riley across Soho, Tower Hamlets, and Docklands as she rises through drama school while sinking deeper into her aunt\'s criminal operation.',
       'Will co-created the series with Moritz Matzmorr and Naala Vanslembrouck as part of the writing collective GGG (Gary Got Got). He adapted it from a German-language project into an English-language original, wrote the full pilot script, outlined all six episodes, and built the pitch deck.',
@@ -344,7 +344,7 @@ export const projects: Project[] = [
     num: '12',
     image: 'images/brain-drain.webp',
     keywords: ['Brain Drain', 'apocalyptic comedy', 'adventure comedy', 'TV series', 'TV development', 'Fandango Productions', 'GGG', 'Gary Got Got', 'Blackpool', 'political satire', 'screenwriter', 'optioned'],
-    metaDescription: 'Apocalyptic adventure comedy TV series created by Will Jarvis. 6 x 25 min. Optioned by Fandango Productions.',
+    metaDescription: 'Apocalyptic adventure comedy TV series co-created by Will Jarvis. 6 x 25 min. Optioned by Fandango Productions.',
     description: [
       '6 x 25 minute apocalyptic adventure comedy. Three government interns must navigate incompetent politicians and brain-controlling fungi to save the undead, and possibly the world. Set in a decrepit Home Office branch on the Blackpool seaside where disaster moves faster than government ever could.',
       'Will created the series with Moritz Matzmorr and Naala Vanslembrouck as part of GGG (Gary Got Got). He built the world from scratch, blending political satire, workplace absurdism, and surreal institutional logic described in development as "Terry Gilliam\'s Brazil vibes."',
