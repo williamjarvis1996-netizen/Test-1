@@ -288,6 +288,12 @@ const breadcrumbs = [
     .card-wide {
       grid-column: span 2;
     }
+
+    /* The wide card fills the whole row here, so no neighbour sets its height. */
+    .card-wide .card-img {
+      aspect-ratio: 16 / 9;
+      flex: none;
+    }
   }
 
   @media (max-width: 639px) {

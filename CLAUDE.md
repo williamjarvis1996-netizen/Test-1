@@ -82,7 +82,7 @@ Projects still needing images: DDD, Break A Leg, Brain Drain, Clockwork Arms, Re
 - The strip carousel duplicates all items in the track for seamless infinite scrolling via CSS `translateX(-50%)`.
 - Nav links turn red on hover using `color: var(--color-accent)`.
 - The site has both light and dark theme support via `prefers-color-scheme` and `data-theme` attributes.
-- Deploy workflow triggers on push to `main` or the feature branch.
+- Deploy workflow triggers on push to `main` only. `main` is the default branch.
 
 ## Cleanup Opportunities
 

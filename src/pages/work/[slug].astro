@@ -596,6 +596,8 @@ const breadcrumbs = [
       frame.allowFullscreen = true;
       const holder = document.createElement('div');
       holder.className = 'film-player';
+      // Astro's scoped styles only match elements carrying its data-astro-cid attribute, which a JS-made element lacks.
+      for (const attr of btn.attributes) if (attr.name.startsWith('data-astro-cid')) holder.setAttribute(attr.name, '');
       holder.appendChild(frame);
       btn.replaceWith(holder);
     });
