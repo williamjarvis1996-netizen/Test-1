@@ -23,7 +23,7 @@ src/
     about.astro                   # About page
     contact.astro                 # Contact page
     work/index.astro              # Work listing page (filterable by category)
-    work/[slug].astro             # Individual project detail pages
+    work/[slug].astro             # Individual project detail pages (full-width clip hero; small or odd-shaped media listed in `framed` sit in a frame)
   styles/global.css               # CSS custom properties, resets, typography
 public/
   images/                         # Project photos (.webp), portrait, favicon
@@ -56,8 +56,9 @@ public/
 1. **Hero**: Full-viewport with "Will Jarvis" right-aligned, decorative cross marks
 2. **Image strip carousel**: Horizontally scrolling project thumbnails (380px wide, 16:9 aspect ratio). CSS animation with duplicated items for infinite scroll. Supports drag-to-scroll and wheel-to-scroll.
 3. **Discipline text**: "Creative Producer & Scriptwriter" right-aligned below the strip
-4. **Clients bar**: "Brands I've collaborated with" label above a flex-wrapped list of 14 brand names, styled as uppercase grey text that brightens on hover. Scroll-triggered reveal animation.
-5. **CTA**: "Let's make something" link
+4. **Selected work**: five large project cards (first one full width), from the top of `carouselOrder`, linking to all work
+5. **Clients bar**: "Brands I've collaborated with" label above a flex-wrapped list of 14 brand names, styled as uppercase grey text that brightens on hover. Scroll-triggered reveal animation.
+6. **CTA**: "Let's make something" link
 
 ## Project Categories
 

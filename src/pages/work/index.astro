@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { projects, categories, getVideo, getThumb } from '../../content/projects';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects, categories } from '../../content/projects';
 
 const seasonVal: Record<string, number> = { Spring: 0, Summer: 1, Autumn: 2, Winter: 3 };
 function yearScore(y: string): number {
@@ -18,7 +19,7 @@ const grouped = categoryOrder.map(cat => ({
     .sort((a, b) => yearScore(b.year) - yearScore(a.year)),
 })).filter(g => g.items.length > 0);
 
-// In the two-column layout, a last card with no neighbour takes the whole row.
+// A last card with no neighbour takes the whole row.
 // shortcut: only checks the last card, upgrade if a section ever has an odd run of standard cards before a wide one.
 function isLone(items: typeof projects, i: number): boolean {
   return !items[i].wide && i === items.length - 1 && items.filter((p) => !p.wide).length % 2 === 1;
@@ -51,47 +52,28 @@ const breadcrumbs = [
 
 <Base title="Selected Work | Will Jarvis, Creative Producer" description="Selected work by Will Jarvis: branded content for Hamilton Watches, Booking.com, Chelsea FC and Manchester City, plus short film, TV development and theatre." keywords={['Will Jarvis', 'William Jarvis', 'Creative Producer', 'Branded Content Producer', 'Commercial Producer London', 'Hamilton Watches', 'Chelsea FC', 'Manchester City', 'Booking.com', 'Fora', 'Formula 1', 'Film Producer London']} jsonLd={workListJsonLd} breadcrumbs={breadcrumbs}>
   <section class="work-page">
-    <div class="work-header">
-      <div class="container">
-        <h1 class="work-tag animate-in" style="--delay: 0.1s">Selected Work</h1>
-        <p class="work-intro animate-in" style="--delay: 0.2s">
+    <div class="container">
+      <header class="work-header">
+        <h1 class="animate-in" style="--delay: 0.1s">Selected work</h1>
+        <p class="work-intro">
           Branded content, short film, scripted television, theatre, immersive and digital media.
         </p>
-      </div>
-    </div>
+        <nav class="work-jump" aria-label="Kinds of work">
+          {grouped.map((group) => (
+            <a href={`#${group.key}`}>{group.label} <span>{group.items.length}</span></a>
+          ))}
+        </nav>
+      </header>
 
-    <div class="container">
       {grouped.map((group) => (
-        <div class="cat-section">
-          <div class="cat-header animate-in" style="--delay: 0.15s">
-            <span class="cat-label">{group.label}</span>
-            <span class="cat-count">{String(group.items.length).padStart(2, '0')} Projects</span>
-          </div>
+        <section class="cat-section" id={group.key} aria-labelledby={`${group.key}-title`}>
+          <h2 class="cat-label" id={`${group.key}-title`}>{group.label}</h2>
           <div class="project-grid">
             {group.items.map((project, i) => (
-              <a href={`/work/${project.slug}`} class={`project-card ${project.wide ? 'card-wide' : ''} ${isLone(group.items, i) ? 'card-lone' : ''}`}>
-                <div class="card-img">
-                  {getVideo(project.image) ? (
-                    <video class="card-photo" src={`/${getVideo(project.image)}`} poster={`/${getThumb(project.image!)}`} aria-label={project.label || project.title} muted loop playsinline preload="none" data-loop></video>
-                  ) : project.image ? (
-                    <img src={`/${project.image}`} alt={project.label || project.title} class="card-photo" loading="lazy" />
-                  ) : (
-                    <span class="card-num">{project.num}</span>
-                  )}
-                  <div class="card-overlay">
-                    <span class="overlay-role">{project.role}</span>
-                    <span class="overlay-arrow">&rarr;</span>
-                  </div>
-                </div>
-                <div class="card-caption">
-                  <span class="caption-client">{project.client || group.label}</span>
-                  <span class="caption-title">{project.title}</span>
-                  <span class="caption-year">{project.year}</span>
-                </div>
-              </a>
+              <ProjectCard project={project} full={Boolean(project.wide) || isLone(group.items, i)} />
             ))}
           </div>
-        </div>
+        </section>
       ))}
     </div>
   </section>
@@ -100,268 +82,63 @@ const breadcrumbs = [
 <style>
   .work-page {
     min-height: 100vh;
-    padding-top: var(--header-height);
+    padding: var(--header-height) 0 var(--space-lg);
   }
 
   .work-header {
-    padding: var(--space-xl) 0 var(--space-lg);
-  }
-
-  .work-tag {
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 4vw, 2rem);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--color-accent);
-    margin-bottom: var(--space-sm);
-    font-weight: 400;
+    padding: var(--space-lg) 0 0;
   }
 
   .work-intro {
-    font-size: 1rem;
+    font-size: 1.0625rem;
     color: var(--color-fg-muted);
-    max-width: 480px;
+    max-width: 30rem;
     line-height: 1.6;
+    margin-top: var(--space-sm);
   }
 
-  .cat-section + .cat-section {
-    margin-top: var(--space-lg);
-  }
-
-  .cat-header {
+  .work-jump {
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 var(--space-md);
+    margin-top: var(--space-sm);
+  }
+
+  .work-jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .work-jump span {
+    color: var(--color-fg-muted);
+    font-weight: 400;
+  }
+
+  .cat-section {
+    padding-top: var(--space-lg);
+    /* Jump links land with the heading clear of the fixed header. */
+    scroll-margin-top: calc(var(--header-height) - var(--space-md));
+  }
+
+  .cat-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    color: var(--color-fg-muted);
     padding-bottom: var(--space-xs);
     border-bottom: 1px solid var(--color-border);
     margin-bottom: var(--space-md);
   }
 
-  .cat-label {
-    font-size: 0.625rem;
-    text-transform: uppercase;
-    letter-spacing: 0.18em;
-    color: var(--color-fg-muted);
-    font-weight: 600;
-    font-family: var(--font-body);
-    line-height: 1;
-  }
-
-  .cat-count {
-    font-size: 0.5rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-fg-muted);
-    font-weight: 500;
-  }
-
-  .project-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-md);
-  }
-
-  .card-wide {
-    grid-column: span 2;
-  }
-
-  .project-card {
-    display: flex;
-    flex-direction: column;
-    color: var(--color-fg);
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .card-img {
-    aspect-ratio: 4 / 3;
-    background: var(--color-bg-muted);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-    transition: background 0.5s ease;
-  }
-
-  .card-wide .card-img {
-    aspect-ratio: auto;
-    flex: 1;
-    min-height: 0;
-  }
-
-  .project-card:hover .card-img {
-    background: #000;
-  }
-
-  .card-photo {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .project-card:hover .card-photo {
-    transform: scale(1.03);
-  }
-
-  .card-num {
-    font-family: var(--font-display);
-    font-size: clamp(3rem, 6vw, 5rem);
-    color: var(--color-border);
-    letter-spacing: 0.02em;
-    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .project-card:hover .card-num {
-    opacity: 0;
-    transform: scale(1.1);
-  }
-
-  .card-overlay {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    opacity: 0;
-    background: rgba(0, 0, 0, 0.55);
-    transition: opacity 0.4s ease;
-  }
-
-  .project-card:hover .card-overlay {
-    opacity: 1;
-  }
-
-  .overlay-role {
-    font-size: 0.6875rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: #ffffff;
-    font-weight: 600;
-  }
-
-  .overlay-arrow {
-    font-size: 1.25rem;
-    color: #ffffff;
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .project-card:hover .overlay-arrow {
-    transform: translateX(4px);
-  }
-
-  .card-caption {
-    padding: 0.75rem 0;
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-xs);
-  }
-
-  .caption-client {
-    font-size: 0.625rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-accent);
-    font-weight: 600;
-    flex-shrink: 0;
-  }
-
-  .caption-title {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--color-fg);
-    letter-spacing: 0.01em;
-    min-width: 0;
-  }
-
-  .caption-year {
-    font-size: 0.75rem;
-    color: var(--color-fg-muted);
-    margin-left: auto;
-    flex-shrink: 0;
-    letter-spacing: 0.02em;
-  }
-
-  /* Cards this narrow can't hold a long client name, title and date on one line. */
-  @media (max-width: 1279px) {
-    .card-caption {
-      flex-direction: column;
-      gap: 0.125rem;
-    }
-
-    .caption-year {
-      margin-left: 0;
-    }
-  }
-
-  @media (max-width: 1023px) {
-    .project-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .card-wide,
-    .card-lone {
-      grid-column: span 2;
-    }
-
-    /* The wide card fills the whole row here, so no neighbour sets its height. */
-    .card-wide .card-img,
-    .card-lone .card-img {
-      aspect-ratio: 16 / 9;
-      flex: none;
-    }
-  }
-
   @media (max-width: 639px) {
     .work-header {
-      padding: var(--space-md) 0 var(--space-sm);
-    }
-
-    .project-grid {
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-xs);
-    }
-
-    .card-wide {
-      grid-column: span 2;
-    }
-
-    .card-img {
-      aspect-ratio: 1 / 1;
-    }
-
-    .card-caption {
-      padding: 0.5rem 0 1rem;
-    }
-
-    .caption-client {
-      font-size: 0.5625rem;
-    }
-
-    .caption-title {
-      font-size: 0.8125rem;
-    }
-
-    .caption-year {
-      font-size: 0.6875rem;
+      padding-top: var(--space-md);
     }
   }
 </style>
-
-<script>
-  document.querySelectorAll<HTMLElement>('.project-card').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(800px) rotateY(${x * 6}deg) rotateX(${y * -6}deg)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
-</script>

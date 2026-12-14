@@ -96,166 +96,147 @@ const breadcrumbs = [
   { name: 'Work', url: `${siteUrl}/work` },
   { name: project.title, url: `${siteUrl}/work/${project.slug}/` },
 ];
+
+const video = getVideo(project.image);
+const poster = project.image ? `/${getThumb(project.image) || project.image}` : undefined;
+const name = project.label || project.title;
+
+// These clips and stills are too small, or the wrong shape, to fill the screen, so they sit in a frame.
+// shortcut: a hand-kept list, remove a slug when its clip is re-cut at 1280 wide.
+const framed = !project.image || ['break-a-leg', 'chuggington', 'vidi-guides', 'dinner-diamonds-and-death', 'the-clockwork-arms'].includes(project.slug);
+
+const credits = [
+  ...(project.client ? [{ key: 'Client', value: project.client }] : []),
+  { key: 'Role', value: project.role },
+  { key: 'When', value: project.year },
+  { key: 'What', value: categories[project.category] },
+  ...(project.details || []),
+];
+
+const nextVideo = getVideo(next.image);
+const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undefined;
 ---
 
 <Base title={project.seoTitle || `${project.title} | Will Jarvis`} description={project.metaDescription || project.description[0]} image={project.image} type="article" jsonLd={projectJsonLd} breadcrumbs={breadcrumbs} keywords={allKeywords}>
-  <article class="project-detail">
-    <div class="detail-layout">
-      <div class="detail-media">
-        <div class="media-placeholder animate-in" style="--delay: 0.2s">
-          {getVideo(project.image) ? (
-            <video class="media-photo" src={`/${getVideo(project.image)}`} poster={`/${getThumb(project.image!)}`} aria-label={project.label || project.title} muted loop playsinline preload="metadata" data-loop></video>
-          ) : project.image ? (
-            <img src={`/${project.image}`} alt={project.label || project.title} class="media-photo" />
-          ) : (
-            <span class="media-num">{project.num}</span>
-          )}
-        </div>
-        {project.description.length > 1 && !project.image && (
-          <div class="media-placeholder secondary animate-in" style="--delay: 0.4s">
-            <span class="media-label">Production Still</span>
+  <article class="project">
+    <header class:list={['hero', framed ? 'hero-framed' : 'hero-full']}>
+      {framed && poster && <img class="hero-backdrop" src={poster} alt="" aria-hidden="true" />}
+      <div class="hero-media">
+        {video ? (
+          <video class="media" src={`/${video}`} poster={poster} aria-label={name} muted loop playsinline preload="metadata" data-loop></video>
+        ) : project.image ? (
+          <img class="media" src={`/${project.image}`} alt={name} />
+        ) : (
+          <span class="media-num">{project.num}</span>
+        )}
+      </div>
+      <div class="hero-text container">
+        <a href="/work" class="back-btn">&larr; All work</a>
+        <p class="hero-client">{project.client || categories[project.category]}</p>
+        <h1 class="animate-in" style="--delay: 0.15s">{project.title}</h1>
+        {films.length > 0 && (
+          <a href="#film" class="btn">
+            <span class="btn-icon" aria-hidden="true">&#9654;</span>
+            <span>{films.length > 1 ? 'Watch the films' : 'Watch the film'}</span>
+          </a>
+        )}
+      </div>
+    </header>
+
+    <div class="project-body container">
+      <div class="story">
+        {project.description.map((p) => (
+          <p>{p}</p>
+        ))}
+        {otherLinks.length > 0 && (
+          <div class="story-links">
+            {otherLinks.map((link) => (
+              <a href={link.url} target="_blank" rel="noopener" class="btn btn-quiet">{link.label} &nearr;</a>
+            ))}
           </div>
         )}
       </div>
 
-      <div class="detail-content">
-        <a href="/work" class="back-btn animate-in" style="--delay: 0.1s">
-          <span class="back-arrow">&larr;</span>
-          <span>Back</span>
-        </a>
-
-        <header class="detail-header animate-in" style="--delay: 0.2s">
-          <h1>{project.title}</h1>
-        </header>
-
-        <div class="detail-meta animate-in" style="--delay: 0.3s">
-          {project.client && (
-            <div class="meta-row">
-              <span class="meta-key">Client</span>
-              <span class="meta-value">{project.client}</span>
+      <aside class="credits">
+        <dl>
+          {credits.map((c) => (
+            <div class="credit">
+              <dt>{c.key}</dt>
+              <dd>{c.value}</dd>
             </div>
-          )}
-          <div class="meta-row">
-            <span class="meta-key">Role</span>
-            <span class="meta-value">{project.role}</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-key">When</span>
-            <span class="meta-value">{project.year}</span>
-          </div>
-          <div class="meta-row">
-            <span class="meta-key">What</span>
-            <span class="meta-value">{categories[project.category]}</span>
-          </div>
-        </div>
-
-        <div class="detail-body animate-in" style="--delay: 0.4s">
-          {project.description.map((p) => (
-            <p>{p}</p>
           ))}
-        </div>
-
-        {films.length > 0 && (
-          <div class="detail-films animate-in" style="--delay: 0.45s">
-            {films.map((film) => (
-              <figure class="film">
-                <button class="film-player" type="button" data-yt={film.id} aria-label={`Play ${film.name}`}>
-                  <img src={`https://i.ytimg.com/vi/${film.id}/hqdefault.jpg`} alt="" loading="lazy" class="film-poster" />
-                  <span class="film-play" aria-hidden="true">&#9654;</span>
-                </button>
-                <figcaption class="film-caption">
-                  <span>{film.name}</span>
-                  <a href={film.url} target="_blank" rel="noopener">YouTube &nearr;</a>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        )}
-
-        {otherLinks.length > 0 && (
-          <div class="detail-links animate-in" style="--delay: 0.45s">
-            {otherLinks.map((link) => (
-              <a href={link.url} target="_blank" rel="noopener" class="video-link">
-                <span class="video-icon">&#9654;</span>
-                <span>{link.label}</span>
-              </a>
-            ))}
-          </div>
-        )}
+        </dl>
 
         {project.awards && project.awards.length > 0 && (
-          <div class="detail-awards animate-in" style="--delay: 0.5s">
-            <div class="awards-header">
-              <h2>Recognition</h2>
-              <span class="awards-count">{project.awards.length} {project.awards.length === 1 ? 'Award' : 'Awards'}</span>
-            </div>
+          <div class="awards">
+            <h2>Recognition</h2>
             <ul>
-              {project.awards.map((award) => <li><span class="award-marker">&#9670;</span>{award}</li>)}
+              {project.awards.map((award) => <li><span class="award-marker" aria-hidden="true">&#9670;</span>{award}</li>)}
             </ul>
           </div>
         )}
-
-        <nav class="detail-next animate-in" style="--delay: 0.55s">
-          <a href={`/work/${next.slug}`} class="next-link">
-            <span class="next-label">Next</span>
-            <span class="next-title">{next.title} &rarr;</span>
-          </a>
-        </nav>
-      </div>
+      </aside>
     </div>
+
+    {films.length > 0 && (
+      <section id="film" class="films container" aria-label={films.length > 1 ? 'Films' : 'Film'}>
+        {films.map((film) => (
+          <figure class="film">
+            <button class="film-player" type="button" data-yt={film.id} aria-label={`Play ${film.name}`}>
+              {/* Not every film has the large poster; YouTube sends a tiny grey one instead, so fall back. */}
+              <img src={`https://i.ytimg.com/vi/${film.id}/maxresdefault.jpg`} data-fallback={`https://i.ytimg.com/vi/${film.id}/hqdefault.jpg`} onload="if(this.naturalWidth<200&&this.dataset.fallback){this.src=this.dataset.fallback;delete this.dataset.fallback}" alt="" loading="lazy" class="film-poster" />
+              <span class="film-play" aria-hidden="true">&#9654;</span>
+            </button>
+            <figcaption class="film-caption">
+              <span>{film.name}</span>
+              <a href={film.url} target="_blank" rel="noopener">YouTube &nearr;</a>
+            </figcaption>
+          </figure>
+        ))}
+      </section>
+    )}
+
+    <a href={`/work/${next.slug}`} class="next">
+      {nextVideo ? (
+        <video class="next-media" src={`/${nextVideo}`} poster={nextPoster} muted loop playsinline preload="none" data-loop aria-hidden="true"></video>
+      ) : nextPoster ? (
+        <img class="next-media" src={nextPoster} alt="" loading="lazy" />
+      ) : null}
+      <span class="next-text container">
+        <span class="next-label">Next project</span>
+        <span class="next-title">{next.title}</span>
+      </span>
+    </a>
   </article>
 </Base>
 
 <style>
-  .project-detail {
+  .project {
     padding-top: var(--header-height);
-    min-height: 100vh;
   }
 
-  .detail-layout {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: calc(100vh - var(--header-height));
-  }
-
-  .detail-media {
-    position: sticky;
-    top: var(--header-height);
-    height: calc(100vh - var(--header-height));
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: safe center;
-    gap: 2px;
-    background: var(--color-bg-muted);
-  }
-
-  .media-placeholder {
-    min-height: 60vh;
-    background: var(--color-bg-muted);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  /* The opening is always dark, like a screen, whatever the site theme. */
+  .hero {
     position: relative;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
   }
 
-  .media-placeholder.secondary {
-    min-height: 40vh;
+  .hero-media {
+    position: relative;
+    display: flex;
+    justify-content: center;
   }
 
-  /* The frame is shown whole, at its own shape, so titles in the footage are never cropped. */
-  .media-placeholder:has(.media-photo) {
-    min-height: 0;
-  }
-
-  .media-photo {
+  .media {
     display: block;
     width: 100%;
     height: auto;
   }
 
   /* Holds the space until the clip's own size is known. */
-  video.media-photo {
+  video.media {
     aspect-ratio: 16 / 9;
     object-fit: cover;
   }
@@ -263,115 +244,250 @@ const breadcrumbs = [
   .media-num {
     font-family: var(--font-display);
     font-size: clamp(5rem, 10vw, 10rem);
-    color: var(--color-border);
-    letter-spacing: 0.02em;
+    padding: var(--space-lg) 0;
+    color: #333;
   }
 
-  .media-label {
-    font-size: 0.625rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--color-marker);
-    font-weight: 500;
-  }
-
-  .detail-content {
-    padding: var(--space-lg) var(--space-lg) var(--space-xl);
+  .hero-text {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--space-md);
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-md);
   }
 
   .back-btn {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #fff;
+    opacity: 0.8;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-accent);
-    transition: gap 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    align-self: flex-start;
-    min-height: 44px;
-    margin: -13px 0;
+    margin: -12px 0;
   }
 
   .back-btn:hover {
-    color: var(--color-accent);
-    gap: 0.75rem;
+    color: #fff;
+    opacity: 1;
   }
 
-  .back-arrow {
-    font-size: 1rem;
-    line-height: 1;
+  .hero-client {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
   }
 
-  .detail-header h1 {
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
+  .hero h1 {
+    font-size: clamp(2.25rem, 7vw, 6.5rem);
+    line-height: 0.92;
+    max-width: 18ch;
     margin: 0;
   }
 
-  .detail-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .meta-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    padding: 0.625rem 0;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .meta-key {
-    font-size: 0.5625rem;
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 44px;
+    padding: 0 1.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--color-fg-muted);
-    font-weight: 600;
-    flex-shrink: 0;
+    letter-spacing: 0.1em;
+    color: #fff;
+    background: var(--color-accent);
+    transition: background 0.2s ease;
   }
 
-  .meta-value {
-    font-size: 0.8125rem;
-    color: var(--color-fg);
-    font-weight: 500;
-    letter-spacing: 0.01em;
+  .btn:hover {
+    color: #fff;
+    background: #a51f1f;
   }
 
-  .detail-body p {
-    font-size: 0.9375rem;
-    line-height: 1.8;
+  .btn-icon {
+    font-size: 0.5625rem;
+  }
+
+  .btn-quiet {
+    margin-top: 0;
     color: var(--color-fg);
+    background: none;
+    border: 1px solid var(--color-border);
+  }
+
+  .btn-quiet:hover {
+    color: var(--color-accent);
+    background: none;
+    border-color: var(--color-accent);
+  }
+
+  /* Framed: a soft, darkened copy of the picture fills the band behind it. */
+  .hero-backdrop {
+    position: absolute;
+    inset: -10%;
+    width: 120%;
+    height: 120%;
+    max-width: none;
+    object-fit: cover;
+    filter: blur(48px) brightness(0.45) saturate(1.2);
+  }
+
+  .hero-framed .hero-media {
+    padding: var(--space-md) var(--space-sm) 0;
+    /* Leaves room for the title on the first screen. */
+    --frame-h: max(12rem, calc(100svh - var(--header-height) - 19rem));
+  }
+
+  .hero-framed .media {
+    width: auto;
+    max-width: min(100%, 880px);
+    max-height: var(--frame-h);
+  }
+
+  .hero-framed video.media {
+    width: min(100%, 880px, calc(var(--frame-h) * 16 / 9));
+    max-height: none;
+  }
+
+  @media (min-width: 768px) {
+    .hero-full {
+      height: min(56.25vw, calc(100svh - var(--header-height)));
+      min-height: 24rem;
+    }
+
+    .hero-full .hero-media {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-full .media {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+
+    /* Darkens the foot of the picture so the title reads over any footage. */
+    .hero-full::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.35) 40%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .hero-full .hero-text {
+      position: absolute;
+      inset: auto 0 0 0;
+      z-index: 1;
+    }
+  }
+
+  .project-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    gap: var(--space-lg);
+    align-items: start;
+    padding-top: var(--space-lg);
+    padding-bottom: var(--space-lg);
+  }
+
+  .story {
+    max-width: 42rem;
+  }
+
+  .story p {
+    font-size: 1.0625rem;
+    line-height: 1.75;
     margin-bottom: var(--space-sm);
   }
 
-  .detail-body p:last-child {
-    margin-bottom: 0;
+  .story p:first-child {
+    font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-bottom: var(--space-md);
   }
 
-  .detail-links {
-    padding-top: var(--space-xs);
+  .story-links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-sm);
+    gap: var(--space-xs);
+    padding-top: var(--space-sm);
   }
 
-  .detail-films {
+  .credits dl {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .credit {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .credit dt,
+  .awards h2 {
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-fg-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .credit dd {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .awards {
+    padding-top: var(--space-md);
+  }
+
+  .awards ul {
+    list-style: none;
+  }
+
+  .awards li {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    padding: 0.5rem 0;
     display: flex;
-    flex-direction: column;
+    align-items: baseline;
+    gap: 0.625rem;
+  }
+
+  .award-marker {
+    color: var(--color-accent);
+    font-size: 0.5rem;
+    flex-shrink: 0;
+    position: relative;
+    top: -2px;
+  }
+
+  .films {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
     gap: var(--space-md);
-    padding-top: var(--space-xs);
+    padding-bottom: var(--space-lg);
+    scroll-margin-top: calc(var(--header-height) + var(--space-sm));
   }
 
   .film {
     margin: 0;
+  }
+
+  /* A lone film is sized to fit on screen with its caption. */
+  .film:only-child {
+    max-width: calc((100svh - var(--header-height) - 7rem) * 16 / 9);
   }
 
   .film-player {
@@ -412,15 +528,15 @@ const breadcrumbs = [
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 64px;
-    height: 64px;
+    width: 72px;
+    height: 72px;
     transform: translate(-50%, -50%);
     display: flex;
     align-items: center;
     justify-content: center;
     background: var(--color-accent);
     color: #fff;
-    font-size: 1rem;
+    font-size: 1.125rem;
     padding-left: 3px;
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -429,22 +545,14 @@ const breadcrumbs = [
     transform: translate(-50%, -50%) scale(1.08);
   }
 
-  .film-player:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
-  }
-
   .film-caption {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: var(--space-sm);
     padding-top: 0.625rem;
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-fg);
   }
 
   .film-caption a {
@@ -456,142 +564,63 @@ const breadcrumbs = [
     color: var(--color-accent);
   }
 
-  .video-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.625rem;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: #ffffff;
-    background: var(--color-accent);
-    padding: 0.75rem 1.5rem;
-    transition: background 0.2s ease;
-  }
-
-  .video-link:hover {
-    background: #a51f1f;
-  }
-
-  .video-icon {
-    font-size: 0.5rem;
-    line-height: 1;
+  .next {
     position: relative;
-    top: 0.5px;
+    display: block;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
   }
 
-  .detail-awards {
-    border-top: 1px solid var(--color-border);
-    padding-top: var(--space-sm);
+  .next:hover {
+    color: #fff;
   }
 
-  .awards-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin-bottom: var(--space-xs);
+  .next-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.45;
+    transition: opacity 0.4s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .detail-awards h2 {
-    font-size: 0.5625rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--color-fg-muted);
-    font-weight: 600;
-    font-family: var(--font-body);
+  .next:hover .next-media {
+    opacity: 0.7;
+    transform: scale(1.03);
   }
 
-  .awards-count {
-    font-size: 0.5625rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-accent);
-    font-weight: 700;
-  }
-
-  .detail-awards ul {
-    list-style: none;
-  }
-
-  .detail-awards li {
-    font-size: 0.8125rem;
-    color: var(--color-fg);
-    padding: 0.5rem 0;
-    line-height: 1.5;
-    display: flex;
-    align-items: baseline;
-    gap: 0.625rem;
-  }
-
-  .detail-awards li + li {
-    border-top: 1px solid var(--color-border);
-  }
-
-  .award-marker {
-    color: var(--color-accent);
-    font-size: 0.5rem;
-    flex-shrink: 0;
+  .next-text {
     position: relative;
-    top: -1px;
-  }
-
-  .detail-next {
-    margin-top: auto;
-    border-top: 1px solid var(--color-border);
-    padding-top: var(--space-md);
-  }
-
-  .next-link {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
-    color: var(--color-fg);
-    transition: color 0.2s ease;
-  }
-
-  .next-link:hover {
-    color: var(--color-accent);
+    gap: 0.5rem;
+    padding-top: clamp(5rem, 14vw, 11rem);
+    padding-bottom: clamp(1.5rem, 4vw, 3rem);
   }
 
   .next-label {
-    font-size: 0.5625rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--color-fg-muted);
+    font-size: 0.75rem;
     font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
   }
 
   .next-title {
     font-family: var(--font-display);
-    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-size: clamp(2rem, 6vw, 5.5rem);
+    line-height: 0.95;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
-  @media (max-width: 1023px) {
-    .detail-layout {
+  @media (max-width: 899px) {
+    .project-body {
       grid-template-columns: 1fr;
-    }
-
-    .detail-media {
-      position: relative;
-      top: 0;
-      height: auto;
-    }
-
-    .detail-content {
-      padding: var(--space-md) var(--space-md) var(--space-lg);
-    }
-  }
-
-  @media (max-width: 767px) {
-    .media-placeholder {
-      min-height: 40vh;
-    }
-
-    .detail-content {
-      padding: var(--space-md) var(--space-sm) var(--space-lg);
+      gap: var(--space-md);
+      padding-top: var(--space-md);
     }
   }
 </style>

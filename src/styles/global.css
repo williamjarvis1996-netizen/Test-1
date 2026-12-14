@@ -124,6 +124,20 @@ h3 {
   }
 }
 
+/* Project cards, on Home and Work */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem var(--space-md);
+}
+
+@media (max-width: 639px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+}
+
 .animate-in {
   opacity: 0;
   transform: translateY(24px);

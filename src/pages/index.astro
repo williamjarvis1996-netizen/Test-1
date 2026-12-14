@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import { projects, getThumb, getVideo } from '../content/projects';
 
 const carouselOrder = [
@@ -108,6 +109,20 @@ const breadcrumbs = [
           <span class="disc-line">Producer <span class="amp">&amp;</span></span>
           <span class="disc-line">Scriptwriter</span>
         </h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="container">
+      <div class="featured-head">
+        <h2>Selected work</h2>
+        <a href="/work">All {projects.length} projects &rarr;</a>
+      </div>
+      <div class="project-grid">
+        {featured.slice(0, 5).map((p, i) => (
+          <ProjectCard project={p} full={i === 0} />
+        ))}
       </div>
     </div>
   </section>
@@ -425,6 +440,33 @@ const breadcrumbs = [
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--color-fg-muted);
+  }
+
+  /* ---- Featured work ---- */
+  .featured {
+    padding: var(--space-lg) 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .featured-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+  }
+
+  .featured-head h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    text-transform: uppercase;
+  }
+
+  .featured-head a {
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
   }
 
   /* ---- Clients ---- */
