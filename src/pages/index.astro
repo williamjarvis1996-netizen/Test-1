@@ -90,7 +90,7 @@ const breadcrumbs = [
       <div class="hero-bottom">
         <div class="hero-foot animate-in" style="--delay: 0.7s">
           <span class="foot-rule"></span>
-          <span class="foot-copy">&copy;2026</span>
+          <span class="foot-copy">&copy;<span id="hero-year"></span></span>
         </div>
         <h2 class="hero-discipline animate-in" style="--delay: 0.5s">
           <span class="disc-line">Creative</span>
@@ -465,8 +465,12 @@ const breadcrumbs = [
   }
 
   .reveal.visible {
-    opacity: 1;
     transform: translateY(0);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .clients-list li.visible {
+    opacity: 0.25;
   }
 
   /* ---- CTA ---- */
@@ -646,6 +650,9 @@ const breadcrumbs = [
 </style>
 
 <script>
+  const heroYear = document.getElementById('hero-year');
+  if (heroYear) heroYear.textContent = String(new Date().getFullYear());
+
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver(
     (entries) => {

@@ -144,6 +144,7 @@ const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
     </script>
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <header class="site-header">
       <nav class="container nav">
         <a href="/" class="nav-logo">WJ</a>
@@ -165,7 +166,7 @@ const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
       </nav>
     </header>
 
-    <main>
+    <main id="main-content">
       <slot />
     </main>
 
@@ -174,6 +175,9 @@ const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
         <div class="footer-left">
           <p class="footer-text">&copy; {new Date().getFullYear()} Will Jarvis</p>
           <span class="footer-coord" aria-hidden="true">51.5074° N // 0.1278° W</span>
+        </div>
+        <div class="footer-meta">
+          <a href="/privacy" class="footer-privacy-link">Privacy</a>
         </div>
         <div class="footer-links">
           <a href="https://www.imdb.com/name/nm15210832/" target="_blank" rel="noopener" aria-label="IMDb">
@@ -197,6 +201,26 @@ const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
 </style>
 
 <style>
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: var(--space-sm);
+    background: var(--color-accent);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    z-index: 200;
+    border-radius: 0 0 4px 4px;
+  }
+
+  .skip-link:focus {
+    top: 0;
+    color: #fff;
+  }
+
   .site-header {
     position: fixed;
     top: 0;
@@ -298,7 +322,15 @@ const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
     width: 22px;
     height: 1.5px;
     background: var(--color-fg);
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .nav-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(3.75px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-3.75px) rotate(-45deg);
   }
 
   .site-footer {
@@ -330,6 +362,24 @@ const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
     font-size: 0.5625rem;
     color: var(--color-marker);
     letter-spacing: 0.04em;
+  }
+
+  .footer-meta {
+    display: flex;
+    align-items: center;
+  }
+
+  .footer-privacy-link {
+    font-size: 0.625rem;
+    color: var(--color-fg-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .footer-privacy-link:hover {
+    color: var(--color-accent);
   }
 
   .footer-links {
@@ -407,6 +457,12 @@ const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
     toggle.addEventListener('click', () => {
       const open = links.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(open));
+    });
+    links.querySelectorAll('.nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        links.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
     });
   }
 
