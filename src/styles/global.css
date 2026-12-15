@@ -143,6 +143,45 @@ h3 {
   }
 }
 
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .theme-toggle,
+  .nav-toggle,
+  .back-to-top,
+  .hero-strip,
+  .hero-crosses {
+    display: none !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.75em;
+    color: #666;
+  }
+
+  a[href^="/"]::after {
+    content: " (willjarvis.co" attr(href) ")";
+  }
+
+  a.nav-link::after,
+  a.nav-logo::after,
+  a.cta-link::after,
+  a.next-link::after {
+    content: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

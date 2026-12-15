@@ -81,7 +81,7 @@ const breadcrumbs = [
       <div class="detail-media">
         <div class="media-placeholder animate-in" style="--delay: 0.2s">
           {project.image ? (
-            <img src={`/${project.image}`} alt={project.title} class="media-photo" />
+            <img src={`/${project.image}`} alt={`${project.title}${project.client ? ` for ${project.client}` : ''}`} class="media-photo" decoding="async" />
           ) : (
             <span class="media-num">{project.num}</span>
           )}
@@ -116,7 +116,7 @@ const breadcrumbs = [
           </div>
           <div class="meta-row">
             <span class="meta-key">When</span>
-            <span class="meta-value">{project.year}</span>
+            <time class="meta-value">{project.year}</time>
           </div>
           <div class="meta-row">
             <span class="meta-key">What</span>
@@ -133,7 +133,7 @@ const breadcrumbs = [
         {project.links && project.links.length > 0 && (
           <div class="detail-links animate-in" style="--delay: 0.45s">
             {project.links.map((link) => (
-              <a href={link.url} target="_blank" rel="noopener" class="video-link">
+              <a href={link.url} target="_blank" rel="noopener noreferrer" class="video-link">
                 <span class="video-icon">&#9654;</span>
                 <span>{link.label}</span>
               </a>

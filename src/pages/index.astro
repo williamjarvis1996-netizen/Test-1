@@ -75,6 +75,7 @@ const breadcrumbs = [
                     alt={p.title}
                     class="strip-photo"
                     loading={i < featured.length ? 'eager' : 'lazy'}
+                    decoding="async"
                     {...(getThumb(p.image) ? { 'data-gif': `/${p.image}` } : {})}
                   />
                 ) : (

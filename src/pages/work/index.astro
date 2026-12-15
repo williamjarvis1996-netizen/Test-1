@@ -63,10 +63,10 @@ const breadcrumbs = [
           </div>
           <div class="project-grid">
             {group.items.map((project) => (
-              <a href={`/work/${project.slug}`} class={`project-card ${project.wide ? 'card-wide' : ''}`}>
+              <a href={`/work/${project.slug}`} class={`project-card ${project.wide ? 'card-wide' : ''}`} aria-label={`${project.title}${project.client ? ` for ${project.client}` : ''}`}>
                 <div class="card-img">
                   {project.image ? (
-                    <img src={`/${project.image}`} alt={project.title} class="card-photo" loading="lazy" />
+                    <img src={`/${project.image}`} alt={`${project.title}${project.client ? ` for ${project.client}` : ''}`} class="card-photo" loading="lazy" decoding="async" />
                   ) : (
                     <span class="card-num">{project.num}</span>
                   )}
@@ -78,7 +78,7 @@ const breadcrumbs = [
                 <div class="card-caption">
                   <span class="caption-client">{project.client || group.label}</span>
                   <span class="caption-title">{project.title}</span>
-                  <span class="caption-year">{project.year}</span>
+                  <time class="caption-year">{project.year}</time>
                 </div>
               </a>
             ))}
