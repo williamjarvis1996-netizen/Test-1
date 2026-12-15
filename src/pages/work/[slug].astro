@@ -189,7 +189,7 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
             </button>
             <figcaption class="film-caption">
               <span>{film.name}</span>
-              <a href={film.url} target="_blank" rel="noopener">YouTube &nearr;</a>
+              <a href={film.url} target="_blank" rel="noopener noreferrer">YouTube &nearr;</a>
             </figcaption>
           </figure>
         ))}
@@ -307,7 +307,7 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
 
   .btn:hover {
     color: #fff;
-    background: #a51f1f;
+    background: var(--color-accent-hover);
   }
 
   .btn-icon {

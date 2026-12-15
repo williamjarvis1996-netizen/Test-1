@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 
 const siteUrl = 'https://willjarvis.co';
-const updated = '7 December 2026';
+const updated = '15 December 2026';
 
 const breadcrumbs = [
   { name: 'Home', url: siteUrl },
@@ -12,18 +12,28 @@ const breadcrumbs = [
 
 <Base
   title="Privacy | Will Jarvis"
-  description="Privacy policy for Workstation, a private personal dashboard built and used by Will Jarvis."
+  description="Privacy information for willjarvis.co and Workstation, covering analytics and data access."
   breadcrumbs={breadcrumbs}
 >
   <section class="privacy-page">
     <div class="privacy-layout">
       <p class="privacy-tag animate-in" style="--delay: 0.1s">Privacy</p>
-      <h1 class="privacy-headline animate-in" style="--delay: 0.2s">Workstation</h1>
+      <h1 class="privacy-headline animate-in" style="--delay: 0.2s">Privacy</h1>
       <p class="privacy-updated animate-in" style="--delay: 0.25s">Last updated {updated}</p>
 
       <div class="privacy-body animate-in" style="--delay: 0.3s">
+        <h2>This website</h2>
+        <p>
+          willjarvis.co uses Google Analytics to understand how visitors use the site,
+          such as which pages are visited and how long people stay. Google Analytics
+          collects anonymous usage data through cookies. No personal information is
+          collected, sold or shared. You can opt out of Google Analytics by installing
+          the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics opt-out browser add-on</a>.
+        </p>
+
+        <h2>Workstation</h2>
         <p class="privacy-lead">
-          This page covers <strong>Workstation</strong>, a private personal dashboard built
+          This section covers <strong>Workstation</strong>, a private personal dashboard built
           and used by Will Jarvis. It is not a product, it has no other users, and nothing
           on it is offered publicly.
         </p>
@@ -63,7 +73,7 @@ const breadcrumbs = [
         <h2>Withdrawing access</h2>
         <p>
           Access can be removed at any time from
-          <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google account permissions</a>,
+          <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google account permissions</a>,
           which immediately and permanently stops the app reading any calendar.
         </p>
 
@@ -95,8 +105,7 @@ const breadcrumbs = [
     margin-bottom: var(--space-sm);
   }
 
-  /* The global h1 floors at 3rem, and "WORKSTATION" is 382px wide at that size, which
-     overflows a 390px phone. Overridden per page, the same way .intro-headline is. */
+  /* Overridden so the uppercase heading fits on narrow screens. */
   .privacy-headline {
     font-family: var(--font-display);
     font-size: clamp(1.75rem, 6vw, 3rem);

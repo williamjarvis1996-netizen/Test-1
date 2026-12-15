@@ -250,7 +250,6 @@ function isActive(href: string): boolean {
     transition: background 0.3s ease, border-color 0.3s ease;
   }
 
-
   .nav {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -358,14 +357,6 @@ function isActive(href: string): boolean {
     transform: translateY(-3.75px) rotate(-45deg);
   }
 
-  .nav-toggle[aria-expanded="true"] span:first-child {
-    transform: translateY(3.75px) rotate(45deg);
-  }
-
-  .nav-toggle[aria-expanded="true"] span:last-child {
-    transform: translateY(-3.75px) rotate(-45deg);
-  }
-
   .site-footer {
     border-top: 1px solid var(--color-border);
     padding: var(--space-sm) 0;
@@ -418,7 +409,6 @@ function isActive(href: string): boolean {
   .footer-links {
     display: flex;
     align-items: center;
-    gap: 0;
   }
 
   .footer-links a {

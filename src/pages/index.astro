@@ -103,7 +103,7 @@ const breadcrumbs = [
       <div class="hero-bottom">
         <div class="hero-foot animate-in" style="--delay: 0.7s">
           <span class="foot-rule"></span>
-          <span class="foot-copy">&copy;<span id="hero-year"></span></span>
+          <span class="foot-copy">&copy;{new Date().getFullYear()}</span>
         </div>
         <h2 class="hero-discipline animate-in" style="--delay: 0.5s">
           <span class="disc-line">Creative</span>
@@ -712,9 +712,6 @@ const breadcrumbs = [
 </style>
 
 <script>
-  const heroYear = document.getElementById('hero-year');
-  if (heroYear) heroYear.textContent = String(new Date().getFullYear());
-
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver(
     (entries) => {
