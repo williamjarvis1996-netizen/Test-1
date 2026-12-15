@@ -151,7 +151,7 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
         {otherLinks.length > 0 && (
           <div class="story-links">
             {otherLinks.map((link) => (
-              <a href={link.url} target="_blank" rel="noopener" class="btn btn-quiet">{link.label} &nearr;</a>
+              <a href={link.url} target="_blank" rel="noopener noreferrer" class="btn btn-quiet">{link.label} &nearr;</a>
             ))}
           </div>
         )}
