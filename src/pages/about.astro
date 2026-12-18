@@ -180,7 +180,7 @@ const breadcrumbs = [
 
         <div class="detail-col animate-in" style="--delay: 0.55s">
           <h2>Recognition</h2>
-          <ul class="recognition-list">
+          <ul class="recognition-list" role="list">
             <li>Cannes Corporate Media & TV Awards 2026: Gold (Hamilton Power Up), Silver (Booking.com Traveller Review Awards)</li>
             <li>EVCOM London Live and Film Awards 2026: Gold (Booking.com Traveller Review Awards)</li>
             <li>MUSE Creative Awards 2026: three Platinum, one Gold (Booking.com Traveller Review Awards)</li>
@@ -194,7 +194,7 @@ const breadcrumbs = [
 
         <div class="detail-col animate-in" style="--delay: 0.6s">
           <h2>Links</h2>
-          <ul class="links-list">
+          <ul class="links-list" role="list">
             <li><a href="https://www.imdb.com/name/nm15210832/" target="_blank" rel="me noopener noreferrer">IMDb &rarr;</a></li>
             <li><a href="https://www.linkedin.com/in/will-t-jarvis/" target="_blank" rel="me noopener noreferrer">LinkedIn &rarr;</a></li>
             <li><a href="https://www.instagram.com/willjarvis.1996/" target="_blank" rel="me noopener noreferrer">Instagram &rarr;</a></li>
@@ -448,6 +448,9 @@ const breadcrumbs = [
     color: var(--color-fg);
     font-weight: 500;
     transition: color 0.2s ease;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 
   .links-list a:hover {

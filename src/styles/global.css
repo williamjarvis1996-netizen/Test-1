@@ -176,7 +176,8 @@ h3 {
   .hero-strip,
   .hero-crosses,
   .cta-arrow,
-  .next {
+  .next,
+  .clients {
     display: none !important;
   }
 

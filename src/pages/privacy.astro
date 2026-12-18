@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 
 const siteUrl = 'https://willjarvis.co';
 const updated = '15 December 2026';
+const updatedIso = '2026-12-15';
 
 const breadcrumbs = [
   { name: 'Home', url: siteUrl },
@@ -19,7 +20,7 @@ const breadcrumbs = [
     <div class="privacy-layout">
       <p class="privacy-tag animate-in" style="--delay: 0.1s">Policy</p>
       <h1 class="privacy-headline animate-in" style="--delay: 0.2s">Privacy</h1>
-      <p class="privacy-updated animate-in" style="--delay: 0.25s">Last updated {updated}</p>
+      <p class="privacy-updated animate-in" style="--delay: 0.25s">Last updated <time datetime={updatedIso}>{updated}</time></p>
 
       <div class="privacy-body animate-in" style="--delay: 0.3s">
         <h2>This website</h2>

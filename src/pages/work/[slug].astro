@@ -125,7 +125,7 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
         {video ? (
           <video class="media" src={`/${video}`} poster={poster} aria-label={name} muted loop playsinline preload="metadata" data-loop></video>
         ) : project.image ? (
-          <img class="media" src={`/${project.image}`} alt={name} loading="eager" fetchpriority="high" />
+          <img class="media" src={`/${project.image}`} alt={name} loading="eager" decoding="async" fetchpriority="high" />
         ) : (
           <span class="media-num">{project.num}</span>
         )}
@@ -162,7 +162,7 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
           {credits.map((c) => (
             <div class="credit">
               <dt>{c.key}</dt>
-              <dd>{c.value}</dd>
+              <dd>{c.key === 'When' ? <time>{c.value}</time> : c.value}</dd>
             </div>
           ))}
         </dl>
@@ -170,7 +170,7 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
         {project.awards && project.awards.length > 0 && (
           <div class="awards">
             <h2>Recognition</h2>
-            <ul>
+            <ul role="list">
               {project.awards.map((award) => <li><span class="award-marker" aria-hidden="true">&#9670;</span>{award}</li>)}
             </ul>
           </div>
@@ -184,7 +184,7 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
           <figure class="film">
             <button class="film-player" type="button" data-yt={film.id} aria-label={`Play ${film.name}`}>
               {/* Not every film has the large poster; YouTube sends a tiny grey one instead, so fall back. */}
-              <img src={`https://i.ytimg.com/vi/${film.id}/maxresdefault.jpg`} data-fallback={`https://i.ytimg.com/vi/${film.id}/hqdefault.jpg`} alt="" loading="lazy" class="film-poster" />
+              <img src={`https://i.ytimg.com/vi/${film.id}/maxresdefault.jpg`} data-fallback={`https://i.ytimg.com/vi/${film.id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" class="film-poster" />
               <span class="film-play" aria-hidden="true">&#9654;</span>
             </button>
             <figcaption class="film-caption">

@@ -120,7 +120,7 @@ const breadcrumbs = [
     <div class="container">
       <div class="featured-head">
         <h2>Selected work</h2>
-        <a href="/work">All {projects.length} projects &rarr;</a>
+        <a href="/work" class="featured-all">All {projects.length} projects &rarr;</a>
       </div>
       <div class="project-grid">
         {featured.slice(0, 5).map((p, i) => (
@@ -473,10 +473,13 @@ const breadcrumbs = [
     text-transform: uppercase;
   }
 
-  .featured-head a {
+  .featured-all {
     font-size: 0.875rem;
     font-weight: 600;
     white-space: nowrap;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 
   /* ---- Clients ---- */
