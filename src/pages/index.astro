@@ -68,7 +68,7 @@ const breadcrumbs = [
       <div class="hero-strip" role="region" aria-label="Project highlights">
         <div class="strip-track">
           {[...featured, ...featured].map((p, i) => (
-            <a href={`/work/${p.slug}`} class="strip-item">
+            <a href={`/work/${p.slug}`} class="strip-item" aria-hidden={i >= featured.length ? 'true' : undefined} tabindex={i >= featured.length ? -1 : undefined}>
               <div class="strip-img">
                 {getVideo(p.image) ? (
                   <video
@@ -730,32 +730,35 @@ const breadcrumbs = [
   );
   reveals.forEach((el) => observer.observe(el));
 
-  // Scramble text effect on hero name
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  document.querySelectorAll<HTMLElement>('[data-scramble]').forEach((el) => {
-    const target = el.dataset.scramble!;
-    const delay = parseFloat(getComputedStyle(el).animationDelay) * 1000;
-    let frame = 0;
-    const duration = 20;
+  // Scramble text effect on hero name (skipped for reduced-motion users)
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion) {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    document.querySelectorAll<HTMLElement>('[data-scramble]').forEach((el) => {
+      const target = el.dataset.scramble!;
+      const delay = parseFloat(getComputedStyle(el).animationDelay) * 1000;
+      let frame = 0;
+      const duration = 20;
 
-    setTimeout(() => {
-      const interval = setInterval(() => {
-        el.textContent = target
-          .split('')
-          .map((ch, i) =>
-            i < (frame / duration) * target.length
-              ? target[i]
-              : chars[Math.floor(Math.random() * chars.length)]
-          )
-          .join('');
-        frame++;
-        if (frame > duration) {
-          el.textContent = target;
-          clearInterval(interval);
-        }
-      }, 30);
-    }, delay);
-  });
+      setTimeout(() => {
+        const interval = setInterval(() => {
+          el.textContent = target
+            .split('')
+            .map((ch, i) =>
+              i < (frame / duration) * target.length
+                ? target[i]
+                : chars[Math.floor(Math.random() * chars.length)]
+            )
+            .join('');
+          frame++;
+          if (frame > duration) {
+            el.textContent = target;
+            clearInterval(interval);
+          }
+        }, 30);
+      }, delay);
+    });
+  }
 
   // Magnetic tilt on strip items
   document.querySelectorAll<HTMLElement>('.strip-item').forEach((card) => {
