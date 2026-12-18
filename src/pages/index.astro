@@ -145,6 +145,7 @@ const breadcrumbs = [
     </div>
   </section>
 
+  <noscript><style>.reveal { opacity: 0.25 !important; transform: none !important; }</style></noscript>
   <section class="clients">
     <div class="container">
       <h2 class="clients-label">Brands I've worked with</h2>
@@ -301,6 +302,12 @@ const breadcrumbs = [
   /* ---- Image strip ---- */
   .hero-strip {
     overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  .hero-strip:active {
+    cursor: grabbing;
   }
 
   .strip-track {
