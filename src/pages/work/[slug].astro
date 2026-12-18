@@ -125,7 +125,7 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
         {video ? (
           <video class="media" src={`/${video}`} poster={poster} aria-label={name} muted loop playsinline preload="metadata" data-loop></video>
         ) : project.image ? (
-          <img class="media" src={`/${project.image}`} alt={name} />
+          <img class="media" src={`/${project.image}`} alt={name} fetchpriority="high" />
         ) : (
           <span class="media-num">{project.num}</span>
         )}

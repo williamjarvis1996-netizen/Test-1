@@ -65,7 +65,7 @@ const breadcrumbs = [
         <span class="name-line animate-in" style="--delay: 0.35s" data-scramble="Jarvis">Jarvis</span>
       </h1>
 
-      <div class="hero-strip">
+      <div class="hero-strip" role="region" aria-label="Project highlights">
         <div class="strip-track">
           {[...featured, ...featured].map((p, i) => (
             <a href={`/work/${p.slug}`} class="strip-item">

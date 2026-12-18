@@ -426,6 +426,19 @@ const breadcrumbs = [
     line-height: 1.5;
   }
 
+  .recognition-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .recognition-list li::before {
+    content: '\25C6';
+    color: var(--color-accent);
+    font-size: 0.4375rem;
+    flex-shrink: 0;
+  }
+
   .recognition-list li + li,
   .links-list li + li {
     border-top: 1px solid var(--color-border);
