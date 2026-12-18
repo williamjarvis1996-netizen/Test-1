@@ -174,7 +174,9 @@ h3 {
   .nav-toggle,
   .back-to-top,
   .hero-strip,
-  .hero-crosses {
+  .hero-crosses,
+  .cta-arrow,
+  .next {
     display: none !important;
   }
 

@@ -5,10 +5,10 @@ import Base from '../layouts/Base.astro';
 <Base title="Page not found | Will Jarvis" description="That page does not exist." noindex>
   <section class="notfound">
     <div class="container">
-      <p class="nf-label">404</p>
-      <h1>Nothing on this reel</h1>
-      <p class="nf-text">That page has moved or never existed.</p>
-      <div class="nf-links">
+      <p class="nf-label animate-in" style="--delay: 0.1s">404</p>
+      <h1 class="animate-in" style="--delay: 0.2s">Nothing on this reel</h1>
+      <p class="nf-text animate-in" style="--delay: 0.3s">That page has moved or never existed.</p>
+      <div class="nf-links animate-in" style="--delay: 0.4s">
         <a href="/work" class="nf-btn">See the work &rarr;</a>
         <a href="/" class="nf-link">Back home</a>
       </div>
@@ -85,5 +85,15 @@ import Base from '../layouts/Base.astro';
 
   .nf-link:hover {
     color: var(--color-accent);
+  }
+
+  .nf-btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  .nf-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 </style>

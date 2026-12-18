@@ -637,6 +637,8 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
 
   document.querySelectorAll<HTMLButtonElement>('.film-player[data-yt]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (btn.dataset.loading) return;
+      btn.dataset.loading = 'true';
       const frame = document.createElement('iframe');
       frame.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1&rel=0`;
       frame.title = btn.getAttribute('aria-label') || 'Film';

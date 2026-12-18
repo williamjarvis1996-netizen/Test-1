@@ -81,6 +81,7 @@ const breadcrumbs = [
                     playsinline
                     preload="none"
                     data-loop
+                    draggable="false"
                   ></video>
                 ) : p.image ? (
                   <img
@@ -89,6 +90,7 @@ const breadcrumbs = [
                     class="strip-photo"
                     loading={i < featured.length ? 'eager' : 'lazy'}
                     decoding="async"
+                    draggable="false"
                   />
                 ) : (
                   <span class="strip-num">{p.num}</span>
@@ -103,7 +105,7 @@ const breadcrumbs = [
       <div class="hero-bottom">
         <div class="hero-foot animate-in" style="--delay: 0.7s">
           <span class="foot-rule"></span>
-          <span class="foot-copy">&copy;{new Date().getFullYear()}</span>
+          <span class="foot-copy">&copy; {new Date().getFullYear()}</span>
         </div>
         <h2 class="hero-discipline animate-in" style="--delay: 0.5s">
           <span class="disc-line">Creative</span>
@@ -785,7 +787,7 @@ const breadcrumbs = [
   const track = document.querySelector<HTMLElement>('.strip-track');
   if (strip && track) {
     const autoSpeed = 0.7;
-    let paused = false;
+    let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let offset = 0;
     let velocity = 0;
     let resumeTimer: ReturnType<typeof setTimeout>;
