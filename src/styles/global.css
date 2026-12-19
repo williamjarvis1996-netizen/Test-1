@@ -177,6 +177,7 @@ h3 {
   .hero-crosses,
   .cta-arrow,
   .next,
+  .films,
   .clients {
     display: none !important;
   }
@@ -203,7 +204,7 @@ h3 {
   a.nav-link::after,
   a.nav-logo::after,
   a.cta-link::after,
-  a.next-link::after {
+  a.next::after {
     content: none;
   }
 }

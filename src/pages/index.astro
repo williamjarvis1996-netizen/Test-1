@@ -774,18 +774,20 @@ const breadcrumbs = [
     });
   }
 
-  // Magnetic tilt on strip items
-  document.querySelectorAll<HTMLElement>('.strip-item').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(600px) rotateY(${x * 8}deg) rotateX(${y * -8}deg)`;
+  // Magnetic tilt on strip items (skipped for reduced-motion)
+  if (!prefersReducedMotion) {
+    document.querySelectorAll<HTMLElement>('.strip-item').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(600px) rotateY(${x * 8}deg) rotateX(${y * -8}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
     });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
+  }
 
   // Auto-scroll carousel using CSS transform (works on iOS Safari)
   const strip = document.querySelector<HTMLElement>('.hero-strip');
@@ -847,12 +849,14 @@ const breadcrumbs = [
     strip.addEventListener('touchcancel', () => { velocity = 0; endDrag(); }, { passive: true });
 
     let mouseDown = false;
+    let mouseDragged = false;
     let lastMouseX = 0;
     let lastMouseTime = 0;
 
     strip.addEventListener('mousedown', (e) => {
       if (e.button !== 0) return;
       mouseDown = true;
+      mouseDragged = false;
       isDragging = true;
       paused = true;
       velocity = 0;
@@ -864,6 +868,7 @@ const breadcrumbs = [
 
     window.addEventListener('mousemove', (e) => {
       if (!mouseDown) return;
+      mouseDragged = true;
       const now = Date.now();
       const dt = now - lastMouseTime || 1;
       const dx = lastMouseX - e.clientX;
@@ -880,6 +885,10 @@ const breadcrumbs = [
       mouseDown = false;
       isDragging = false;
       clearTimeout(resumeTimer);
+    });
+
+    strip.addEventListener('click', (e) => {
+      if (mouseDragged) e.preventDefault();
     });
 
     strip.addEventListener('wheel', (e) => {

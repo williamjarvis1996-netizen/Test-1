@@ -200,7 +200,7 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
       {nextVideo ? (
         <video class="next-media" src={`/${nextVideo}`} poster={nextPoster} muted loop playsinline preload="none" data-loop aria-hidden="true"></video>
       ) : nextPoster ? (
-        <img class="next-media" src={nextPoster} alt="" loading="lazy" />
+        <img class="next-media" src={nextPoster} alt="" loading="lazy" decoding="async" />
       ) : null}
       <span class="next-text container">
         <span class="next-label">Next project</span>
@@ -627,12 +627,14 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
 
 <script>
   document.querySelectorAll<HTMLImageElement>('.film-poster[data-fallback]').forEach((img) => {
-    img.addEventListener('load', () => {
+    function checkFallback() {
       if (img.naturalWidth < 200 && img.dataset.fallback) {
         img.src = img.dataset.fallback;
         delete img.dataset.fallback;
       }
-    });
+    }
+    img.addEventListener('load', checkFallback);
+    if (img.complete) checkFallback();
   });
 
   document.querySelectorAll<HTMLButtonElement>('.film-player[data-yt]').forEach((btn) => {
