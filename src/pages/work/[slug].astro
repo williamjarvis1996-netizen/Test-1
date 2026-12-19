@@ -558,6 +558,9 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
   .film-caption a {
     color: var(--color-fg-muted);
     white-space: nowrap;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 
   .film-caption a:hover {

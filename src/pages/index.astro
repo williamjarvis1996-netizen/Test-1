@@ -88,6 +88,8 @@ const breadcrumbs = [
                     src={`/${p.image}`}
                     alt={p.label || p.title}
                     class="strip-photo"
+                    width="380"
+                    height="214"
                     loading={i < featured.length ? 'eager' : 'lazy'}
                     decoding="async"
                     draggable="false"
@@ -175,6 +177,7 @@ const breadcrumbs = [
 <style>
   .hero {
     min-height: 100vh;
+    min-height: 100dvh;
     position: relative;
     overflow: hidden;
     padding-top: var(--header-height);
@@ -275,6 +278,7 @@ const breadcrumbs = [
   /* ---- Main content flow ---- */
   .hero-content {
     min-height: calc(100vh - var(--header-height));
+    min-height: calc(100dvh - var(--header-height));
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -895,7 +899,11 @@ const breadcrumbs = [
       paused = true;
       velocity = 0;
       clearTimeout(resumeTimer);
-      offset += e.deltaX || e.deltaY;
+      let dx = e.deltaX;
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) { dx *= 40; dy *= 40; }
+      else if (e.deltaMode === 2) { dx *= 800; dy *= 800; }
+      offset += dx + dy * 2.5;
       wrapOffset();
       track!.style.transform = `translateX(${-offset}px)`;
       resumeTimer = setTimeout(() => { paused = false; }, 2000);

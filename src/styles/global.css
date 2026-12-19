@@ -204,7 +204,8 @@ h3 {
   a.nav-link::after,
   a.nav-logo::after,
   a.cta-link::after,
-  a.next::after {
+  a.next::after,
+  .footer-links a::after {
     content: none;
   }
 }

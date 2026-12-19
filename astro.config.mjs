@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
   integrations: [mdx(), sitemap({
-    filter: (page) => !page.includes('/404'),
+    filter: (page) => !page.includes('/404') && !page.includes('/ddd'),
     serialize: (item) => {
       item.lastmod = new Date().toISOString().split('T')[0];
       if (item.url === 'https://willjarvis.co/' || item.url === 'https://willjarvis.co/work/') {
