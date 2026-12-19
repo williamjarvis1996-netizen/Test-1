@@ -306,6 +306,8 @@ const breadcrumbs = [
     overflow: hidden;
     cursor: grab;
     touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   .hero-strip:active {
@@ -843,6 +845,42 @@ const breadcrumbs = [
 
     strip.addEventListener('touchend', endDrag, { passive: true });
     strip.addEventListener('touchcancel', () => { velocity = 0; endDrag(); }, { passive: true });
+
+    let mouseDown = false;
+    let lastMouseX = 0;
+    let lastMouseTime = 0;
+
+    strip.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      mouseDown = true;
+      isDragging = true;
+      paused = true;
+      velocity = 0;
+      clearTimeout(resumeTimer);
+      lastMouseX = e.clientX;
+      lastMouseTime = Date.now();
+      e.preventDefault();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!mouseDown) return;
+      const now = Date.now();
+      const dt = now - lastMouseTime || 1;
+      const dx = lastMouseX - e.clientX;
+      velocity = dx / dt * 16;
+      offset += dx;
+      wrapOffset();
+      track!.style.transform = `translateX(${-offset}px)`;
+      lastMouseX = e.clientX;
+      lastMouseTime = now;
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (!mouseDown) return;
+      mouseDown = false;
+      isDragging = false;
+      clearTimeout(resumeTimer);
+    });
 
     strip.addEventListener('wheel', (e) => {
       paused = true;
