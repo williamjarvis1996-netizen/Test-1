@@ -18,7 +18,7 @@ const name = project.label || project.title;
     {video ? (
       <video class="card-photo" src={`/${video}`} poster={`/${getThumb(project.image!)}`} aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" data-loop></video>
     ) : project.image ? (
-      <img src={`/${project.image}`} alt={name} class="card-photo" loading="lazy" decoding="async" />
+      <img src={`/${project.image}`} alt={name} class="card-photo" width="380" height="214" loading="lazy" decoding="async" />
     ) : (
       <span class="card-num">{project.num}</span>
     )}

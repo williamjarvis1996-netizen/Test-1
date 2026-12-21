@@ -556,6 +556,7 @@ function isActive(href: string): boolean {
       themeBtn!.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
     }
     updateThemeLabel();
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateThemeLabel);
 
     themeBtn.addEventListener('click', () => {
       const isDark =

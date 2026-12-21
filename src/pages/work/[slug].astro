@@ -308,6 +308,11 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
     background: var(--color-accent-hover);
   }
 
+  .btn:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
   .btn-icon {
     font-size: 0.5625rem;
   }
