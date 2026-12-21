@@ -51,7 +51,6 @@ const breadcrumbs = [
       <span class="label-rule"></span>
     </div>
 
-
     <div class="hero-crosses" aria-hidden="true">
       <span class="cross cross-tl"></span>
       <span class="cross cross-tr"></span>
@@ -132,23 +131,6 @@ const breadcrumbs = [
     </div>
   </section>
 
-  <section class="cta">
-    <div class="container">
-      <a href="/contact" class="cta-link animate-in" style="--delay: 0s">
-        <span>Get in touch</span>
-        <span class="cta-arrow">&rarr;</span>
-      </a>
-      <a href="/work" class="cta-link cta-secondary animate-in" style="--delay: 0.1s">
-        <span>Selected work</span>
-        <span class="cta-arrow">&rarr;</span>
-      </a>
-      <a href="/about" class="cta-link cta-secondary animate-in" style="--delay: 0.2s">
-        <span>A bit about me</span>
-        <span class="cta-arrow">&rarr;</span>
-      </a>
-    </div>
-  </section>
-
   <noscript><style>.reveal { opacity: 0.25 !important; transform: none !important; }</style></noscript>
   <section class="clients">
     <div class="container">
@@ -170,6 +152,19 @@ const breadcrumbs = [
         <li class="reveal">Cognizant</li>
         <li class="reveal">Ares Management</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <a href="/contact" class="cta-link animate-in" style="--delay: 0s">
+        <span>Get in touch</span>
+        <span class="cta-arrow">&rarr;</span>
+      </a>
+      <a href="/about" class="cta-link cta-secondary animate-in" style="--delay: 0.1s">
+        <span>A bit about me</span>
+        <span class="cta-arrow">&rarr;</span>
+      </a>
     </div>
   </section>
 </Base>
@@ -196,7 +191,6 @@ const breadcrumbs = [
     top: calc(var(--header-height) + var(--space-md));
     left: var(--space-md);
   }
-
 
   .label-text {
     font-size: 0.625rem;
@@ -329,6 +323,11 @@ const breadcrumbs = [
     flex: 0 0 380px;
     cursor: pointer;
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    outline-offset: 2px;
+  }
+
+  .strip-item:focus-visible {
+    outline: 2px solid var(--color-accent);
   }
 
   .strip-img {
@@ -401,7 +400,6 @@ const breadcrumbs = [
     opacity: 1;
     transform: translateY(0);
   }
-
 
   /* ---- Bottom row: foot + discipline ---- */
   .hero-bottom {
@@ -522,7 +520,6 @@ const breadcrumbs = [
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: var(--color-fg);
-    opacity: 0.6;
     padding: 0.625rem var(--space-sm);
     transition: opacity 0.3s ease;
   }
@@ -537,12 +534,9 @@ const breadcrumbs = [
   }
 
   .reveal.visible {
+    opacity: 0.35;
     transform: translateY(0);
     transition: opacity 0.4s ease, transform 0.4s ease;
-  }
-
-  .clients-list li.visible {
-    opacity: 0.25;
   }
 
   /* ---- CTA ---- */

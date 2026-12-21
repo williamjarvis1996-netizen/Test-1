@@ -469,3 +469,10 @@ export function getThumb(image: string): string | null {
   if (!image.endsWith('.gif')) return null;
   return 'images/thumbs/' + image.replace('images/', '').replace('.gif', '.webp');
 }
+
+const seasonVal: Record<string, number> = { Spring: 0, Summer: 1, Autumn: 2, Winter: 3 };
+export function yearScore(y: string): number {
+  if (y.includes('-')) return parseInt(y.split('-')[1]) * 10 + 9;
+  const [s, yr] = y.split(' ');
+  return parseInt(yr) * 10 + (seasonVal[s] ?? 0);
+}

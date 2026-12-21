@@ -1,14 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import { projects, categories } from '../../content/projects';
-
-const seasonVal: Record<string, number> = { Spring: 0, Summer: 1, Autumn: 2, Winter: 3 };
-function yearScore(y: string): number {
-  if (y.includes('-')) return parseInt(y.split('-')[1]) * 10 + 9;
-  const [s, yr] = y.split(' ');
-  return parseInt(yr) * 10 + (seasonVal[s] ?? 0);
-}
+import { projects, categories, yearScore } from '../../content/projects';
 
 const categoryOrder = ['branded', 'film', 'tv', 'other'] as const;
 const grouped = categoryOrder.map(cat => ({
@@ -111,6 +104,14 @@ const breadcrumbs = [
     min-height: 44px;
     font-size: 0.875rem;
     font-weight: 600;
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .work-jump a:hover {
+    text-decoration-color: var(--color-accent);
   }
 
   .work-jump span {

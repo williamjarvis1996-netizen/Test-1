@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { projects, categories, getVideo, getThumb, getYouTubeId, filmMeta } from '../../content/projects';
+import { projects, categories, getVideo, getThumb, getYouTubeId, filmMeta, yearScore } from '../../content/projects';
 import type { Project } from '../../content/projects';
 
 export function getStaticPaths() {
@@ -16,13 +16,6 @@ interface Props {
 
 const siteUrl = 'https://willjarvis.co';
 const { project } = Astro.props;
-
-const seasonVal: Record<string, number> = { Spring: 0, Summer: 1, Autumn: 2, Winter: 3 };
-function yearScore(y: string): number {
-  if (y.includes('-')) return parseInt(y.split('-')[1]) * 10 + 9;
-  const [s, yr] = y.split(' ');
-  return parseInt(yr) * 10 + (seasonVal[s] ?? 0);
-}
 const sorted = [...projects].sort((a, b) => yearScore(b.year) - yearScore(a.year));
 const idx = sorted.findIndex((p) => p.slug === project.slug);
 const next = sorted[(idx + 1) % sorted.length];
@@ -530,6 +523,7 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
     top: 50%;
     width: 72px;
     height: 72px;
+    border-radius: 50%;
     transform: translate(-50%, -50%);
     display: flex;
     align-items: center;
