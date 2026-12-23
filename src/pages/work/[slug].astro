@@ -177,7 +177,7 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
           <figure class="film">
             <button class="film-player" type="button" data-yt={film.id} aria-label={`Play ${film.name}`}>
               {/* Not every film has the large poster; YouTube sends a tiny grey one instead, so fall back. */}
-              <img src={`https://i.ytimg.com/vi/${film.id}/maxresdefault.jpg`} data-fallback={`https://i.ytimg.com/vi/${film.id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" class="film-poster" />
+              <img src={`https://i.ytimg.com/vi/${film.id}/maxresdefault.jpg`} data-fallback={`https://i.ytimg.com/vi/${film.id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" class="film-poster" style={filmMeta[film.id]?.posterZoom ? `--poster-zoom: ${filmMeta[film.id].posterZoom}` : undefined} />
               <span class="film-play" aria-hidden="true">&#9654;</span>
             </button>
             <figcaption class="film-caption">
@@ -519,11 +519,12 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transform: scale(var(--poster-zoom, 1));
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
   }
 
   .film-player:hover .film-poster {
-    transform: scale(1.03);
+    transform: scale(calc(var(--poster-zoom, 1) * 1.03));
     opacity: 0.85;
   }
 
