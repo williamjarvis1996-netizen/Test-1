@@ -114,6 +114,6 @@ Every project has an image. In `projects.ts` an `image` ending in `.gif` is only
 
 - Break A Leg: the page says Summer 2026, the text says presented January 2024. (Will confirmed "created", not co-created; Brain Drain's page title and description still say co-created while its text says created.)
 - Google Analytics sets cookies with no consent prompt. Will is undecided.
-- Better footage: a 68.8 MB master of the Vidi Guides film is in Will's Drive (`Vidi Guides`, a .mov beside `STEAKS.mp4`), too large for the Drive connector's 10 MB limit. Drive has nothing better for Dinner, Diamonds and Death (its `DDD.mp4` is the same 848x480 clip), Chuggington (GIFs only), Break A Leg or The Clockwork Arms.
+- Better footage: a 68.8 MB master of the Vidi Guides film is in Will's Drive (`Vidi Guides`, a .mov beside `STEAKS.mp4`), too large for the Drive connector's 10 MB limit. Will chose to skip it for now (23 December 2026); do not re-raise unless he asks. Drive has nothing better for Dinner, Diamonds and Death (its `DDD.mp4` is the same 848x480 clip), Chuggington (GIFs only), Break A Leg or The Clockwork Arms.
 
 Settled: the Chelsea film names are right as they are; Will wrote one of the Emoji Project plays.
