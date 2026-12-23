@@ -24,7 +24,7 @@ const siteUrl = 'https://willjarvis.co';
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
 
 function resolveOgImage(img?: string): string {
-  if (!img) return `${siteUrl}/images/portrait.webp`;
+  if (!img) return `${siteUrl}/images/share-card.png`;
   if (img.endsWith('.gif')) {
     const thumb = 'images/thumbs/' + img.replace('images/', '').replace('.gif', '.webp');
     return new URL(thumb, siteUrl + '/').href;
@@ -33,7 +33,7 @@ function resolveOgImage(img?: string): string {
 }
 const ogImage = resolveOgImage(image);
 const ogImageAlt = image ? title : 'Will Jarvis, Creative Producer and Scriptwriter';
-const ogImageIsPortrait = !image;
+const ogImageIsShareCard = !image;
 
 const breadcrumbJsonLd = breadcrumbs && breadcrumbs.length > 0 ? {
   "@context": "https://schema.org",
@@ -77,14 +77,15 @@ function isActive(href: string): boolean {
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={ogImageAlt} />
-    {/* Project images vary in size (380 to 1930px wide), so only the portrait's known size is declared. */}
-    {ogImageIsPortrait && <meta property="og:image:width" content="554" />}
-    {ogImageIsPortrait && <meta property="og:image:height" content="552" />}
+    {/* Project images vary in size (380 to 1930px wide), so only the share card's known size is declared. */}
+    {ogImageIsShareCard && <meta property="og:image:type" content="image/png" />}
+    {ogImageIsShareCard && <meta property="og:image:width" content="1200" />}
+    {ogImageIsShareCard && <meta property="og:image:height" content="630" />}
     <meta property="og:site_name" content="Will Jarvis" />
     <meta property="og:locale" content="en_GB" />
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content={ogImageIsPortrait ? "summary" : "summary_large_image"} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
