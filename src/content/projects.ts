@@ -318,7 +318,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'break-a-leg',
-    seoTitle: 'Break A Leg | TV series co-created by Will Jarvis',
+    seoTitle: 'Break A Leg | TV series created by Will Jarvis',
     title: 'Break A Leg',
     category: 'tv',
     year: 'Summer 2026',
@@ -326,10 +326,10 @@ export const projects: Project[] = [
     num: '11',
     image: 'images/break-a-leg.gif',
     keywords: ['Break A Leg', 'dark comedy', 'thriller', 'TV series', 'TV development', 'Netflix', 'ITV', 'Hager Moss', 'GGG', 'Gary Got Got', 'SERIENCAMP', 'Soho', 'London', 'screenwriter', 'pilot script'],
-    metaDescription: 'Dark comedy thriller TV series co-created by Will Jarvis. 6 x 30 min. In development with Netflix, ITV, and Hager Moss.',
+    metaDescription: 'Dark comedy thriller TV series created by Will Jarvis. 6 x 30 min. In development with Netflix, ITV, and Hager Moss.',
     description: [
       '6 x 30 minute dark comedy thriller. When a struggling acting student takes a job chopping up corpses, her talent dramatically improves. The series follows Riley across Soho, Tower Hamlets, and Docklands as she rises through drama school while sinking deeper into her aunt\'s criminal operation.',
-      'Will co-created the series with Moritz Matzmorr and Naala Vanslembrouck as part of the writing collective GGG (Gary Got Got). He adapted it from a German-language project into an English-language original, wrote the full pilot script, outlined all six episodes, and built the pitch deck.',
+      'Will created the series with Moritz Matzmorr and Naala Vanslembrouck as part of the writing collective GGG (Gary Got Got). He adapted it from a German-language project into an English-language original, wrote the full pilot script, outlined all six episodes, and built the pitch deck.',
       'Presented at SERIENCAMP UK in January 2024. Currently in development.',
     ],
     featured: true,
@@ -382,7 +382,7 @@ export const projects: Project[] = [
     metaDescription: 'Intergenerational anthology of new writing for Camden Fringe. Sold out its run. Created and produced by Will Jarvis.',
     description: [
       'Anthology of new writing for Camden Fringe under Distracted Rat Productions. An intergenerational collection of short plays, each written in response to a single emoji, with contributors ranging in age from 11 to 75.',
-      'Will created the format and produced the run, commissioning writers including sean wai keung, Tilney Brune, James Aldred, Jalice Corral, and Alastair Gibbons. He managed production across three nights at the Hen and Chickens Theatre in August 2021.',
+      'Will created the format, wrote one of the plays, and produced the run, commissioning writers including sean wai keung, Tilney Brune, James Aldred, Jalice Corral, and Alastair Gibbons. He managed production across three nights at the Hen and Chickens Theatre in August 2021.',
       'Sold out its run. Reviewers described it as making "you giggle and think in the same breath." Directed by Susie MacDonald, Gabriel Harris, and Annys Whyatt.',
     ],
   },
