@@ -96,11 +96,19 @@ Every project has an image. In `projects.ts` an `image` ending in `.gif` is only
 - Site uses root-relative paths (e.g. `/work/`, `/images/...`). No base path prefix needed. Internal page links end in a slash, matching the built URLs, so they do not redirect.
 - Clips are chosen by screen size with `<source media="(max-width: 599px)">`: phones get the small copies, larger screens the full clip. A new clip needs all three sizes (`video/`, `video/strip/`, `video/phone/`) plus posters in `images/thumbs/` and `images/strip/`.
 - Film players on project pages show a YouTube still (`maxresdefault`); per-film exceptions (`posterZoom`, `poster`) live in `filmMeta` in `projects.ts`.
-- Link previews: project pages use `images/share/<slug>.jpg` (still plus title in the site type; made by hand-run script, not at build time) and fall back to the project's still when that file is missing. Every other page uses `images/share-card.png`.
+- Link previews: project pages use `images/share/<slug>.jpg` (still plus title in the site type; made by `scripts/make-share-cards.mjs`, not at build time) and fall back to the project's still when that file is missing. Every other page uses `images/share-card.png`.
 - The strip carousel duplicates all items in the track for seamless infinite scrolling via CSS `translateX(-50%)`.
 - Nav links turn red on hover using `color: var(--color-accent)`.
 - The site has both light and dark theme support via `prefers-color-scheme` and `data-theme` attributes.
 - Deploy workflow triggers on push to `main` only. `main` is the default branch.
+
+## Adding a Project's Media
+
+1. Put the full-size clip in `public/video/<name>.mp4` and its poster still in `public/images/thumbs/<name>.webp` (or, for a project with no clip, a still in `public/images/<name>.webp`). Set `image` in `projects.ts` to `images/<name>.gif` for a clip, `images/<name>.webp` for a still.
+2. Run `./scripts/make-clip-sizes.sh` (needs ffmpeg). It makes any missing 640px and 960px clip copies and 760px strip posters, and leaves existing ones alone.
+3. Run `node scripts/make-share-cards.mjs <slug>` (needs Playwright and ffmpeg) for the link-preview card. Look at the result: stills that are title artwork, or that need a different frame, are listed at the top of that script.
+
+`scripts/generate-thumbs.sh` is from when clips were GIFs in `public/images/` and no longer matches the layout.
 
 ## Open Questions for Will (as of 23 December 2026)
 
