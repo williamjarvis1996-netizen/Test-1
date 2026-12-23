@@ -5,6 +5,9 @@
   --color-fg-muted: #666;
   --color-accent: #d62828;
   --color-accent-hover: #a51f1f;
+  /* Fill behind white text. Same in both themes: the lighter dark-mode accent is only 4:1 against white. */
+  --color-accent-solid: #d62828;
+  --color-accent-solid-hover: #a51f1f;
   --color-border: #ddd;
   --color-marker: #bbb;
 

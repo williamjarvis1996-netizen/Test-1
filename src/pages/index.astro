@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { projects, getThumb, getVideo } from '../content/projects';
+import { projects, getThumb, getStripVideo, getStripImage } from '../content/projects';
 
 const carouselOrder = [
   'hamilton-in-the-midst-of-it',
@@ -69,12 +69,13 @@ const breadcrumbs = [
           {[...featured, ...featured].map((p, i) => (
             <a href={`/work/${p.slug}/`} class="strip-item" aria-hidden={i >= featured.length ? 'true' : undefined} tabindex={i >= featured.length ? -1 : undefined}>
               <div class="strip-img">
-                {getVideo(p.image) ? (
+                {getStripVideo(p.image) ? (
                   <video
                     class="strip-photo"
-                    src={`/${getVideo(p.image)}`}
+                    src={`/${getStripVideo(p.image)}`}
                     poster={`/${getThumb(p.image!)}`}
-                    aria-label={p.label || p.title}
+                    aria-hidden="true"
+                    tabindex="-1"
                     muted
                     loop
                     playsinline
@@ -84,8 +85,8 @@ const breadcrumbs = [
                   ></video>
                 ) : p.image ? (
                   <img
-                    src={`/${p.image}`}
-                    alt={p.label || p.title}
+                    src={`/${getStripImage(p.image)}`}
+                    alt=""
                     class="strip-photo"
                     width="380"
                     height="214"
@@ -390,7 +391,7 @@ const breadcrumbs = [
   }
 
   .strip-title span {
-    background: var(--color-accent);
+    background: var(--color-accent-solid);
     padding: 0.35em 0.75em;
     line-height: 1.4;
   }

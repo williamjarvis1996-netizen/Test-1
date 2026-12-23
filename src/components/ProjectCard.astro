@@ -1,5 +1,5 @@
 ---
-import { categories, getVideo, getThumb } from '../content/projects';
+import { categories, getVideo, getStripVideo, getThumb } from '../content/projects';
 import type { Project } from '../content/projects';
 
 interface Props {
@@ -16,7 +16,11 @@ const name = project.label || project.title;
 <a href={`/work/${project.slug}/`} class:list={['project-card', { 'card-full': full }]}>
   <div class="card-img">
     {video ? (
-      <video class="card-photo" src={`/${video}`} poster={`/${getThumb(project.image!)}`} aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" data-loop></video>
+      <video class="card-photo" poster={`/${getThumb(project.image!)}`} aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" data-loop>
+        {/* Phones get the 640px copy: a card there is under 400px wide. */}
+        <source src={`/${getStripVideo(project.image)}`} media="(max-width: 599px)" type="video/mp4" />
+        <source src={`/${video}`} type="video/mp4" />
+      </video>
     ) : project.image ? (
       <img src={`/${project.image}`} alt={name} class="card-photo" width="380" height="214" loading="lazy" decoding="async" />
     ) : (

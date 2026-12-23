@@ -473,6 +473,17 @@ export function getThumb(image: string): string | null {
   return 'images/thumbs/' + image.replace('images/', '').replace('.gif', '.webp');
 }
 
+/** 640px copy of a project's clip, for the homepage strip where it plays in a 380px slot. */
+export function getStripVideo(image?: string): string | null {
+  const video = getVideo(image);
+  return video && video.replace('video/', 'video/strip/');
+}
+
+/** 760px copy of a project's still, for the homepage strip. Clips use getThumb as their poster instead. */
+export function getStripImage(image: string): string {
+  return 'images/strip/' + image.replace('images/', '');
+}
+
 const seasonVal: Record<string, number> = { Spring: 0, Summer: 1, Autumn: 2, Winter: 3 };
 export function yearScore(y: string): number {
   if (y.includes('-')) return parseInt(y.split('-')[1]) * 10 + 9;
