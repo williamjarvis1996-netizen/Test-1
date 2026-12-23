@@ -106,6 +106,8 @@ const credits = [
   ...(project.details || []),
 ];
 
+const hasAwards = !!project.awards && project.awards.length > 0;
+
 const nextVideo = getVideo(next.image);
 const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undefined;
 ---
@@ -136,7 +138,7 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
       </div>
     </header>
 
-    <div class="project-body container">
+    <div class:list={['project-body', 'container', { 'before-awards': hasAwards }]}>
       <div class="story">
         {project.description.map((p) => (
           <p>{p}</p>
@@ -159,17 +161,17 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
             </div>
           ))}
         </dl>
-
-        {project.awards && project.awards.length > 0 && (
-          <div class="awards">
-            <h2>Recognition</h2>
-            <ul role="list">
-              {project.awards.map((award) => <li><span class="award-marker" aria-hidden="true">&#9670;</span>{award}</li>)}
-            </ul>
-          </div>
-        )}
       </aside>
     </div>
+
+    {hasAwards && (
+      <section class="awards container" aria-labelledby="recognition">
+        <h2 id="recognition">Recognition</h2>
+        <ul role="list">
+          {project.awards!.map((award) => <li><span class="award-marker" aria-hidden="true">&#9670;</span>{award}</li>)}
+        </ul>
+      </section>
+    )}
 
     {films.length > 0 && (
       <section id="film" class="films container" aria-label={films.length > 1 ? 'Films' : 'Film'}>
@@ -451,12 +453,26 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
     line-height: 1.45;
   }
 
+  .project-body.before-awards {
+    padding-bottom: var(--space-md);
+  }
+
+  /* A full-width row: in the sidebar a long list ran far past the story and left a hole beside it. */
   .awards {
-    padding-top: var(--space-md);
+    padding-bottom: var(--space-lg);
+  }
+
+  .awards h2 {
+    margin-bottom: 0.75rem;
   }
 
   .awards ul {
     list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    column-gap: var(--space-md);
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-border);
   }
 
   .awards li {
