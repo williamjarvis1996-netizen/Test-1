@@ -67,7 +67,7 @@ const breadcrumbs = [
       <div class="hero-strip" role="region" aria-label="Project highlights">
         <div class="strip-track">
           {[...featured, ...featured].map((p, i) => (
-            <a href={`/work/${p.slug}`} class="strip-item" aria-hidden={i >= featured.length ? 'true' : undefined} tabindex={i >= featured.length ? -1 : undefined}>
+            <a href={`/work/${p.slug}/`} class="strip-item" aria-hidden={i >= featured.length ? 'true' : undefined} tabindex={i >= featured.length ? -1 : undefined}>
               <div class="strip-img">
                 {getVideo(p.image) ? (
                   <video
@@ -121,7 +121,7 @@ const breadcrumbs = [
     <div class="container">
       <div class="featured-head">
         <h2>Selected work</h2>
-        <a href="/work" class="featured-all">All {projects.length} projects &rarr;</a>
+        <a href="/work/" class="featured-all">All {projects.length} projects &rarr;</a>
       </div>
       <div class="project-grid">
         {featured.slice(0, 5).map((p, i) => (
@@ -157,11 +157,11 @@ const breadcrumbs = [
 
   <section class="cta">
     <div class="container">
-      <a href="/contact" class="cta-link animate-in" style="--delay: 0s">
+      <a href="/contact/" class="cta-link animate-in" style="--delay: 0s">
         <span>Get in touch</span>
         <span class="cta-arrow">&rarr;</span>
       </a>
-      <a href="/about" class="cta-link cta-secondary animate-in" style="--delay: 0.1s">
+      <a href="/about/" class="cta-link cta-secondary animate-in" style="--delay: 0.1s">
         <span>A bit about me</span>
         <span class="cta-arrow">&rarr;</span>
       </a>
@@ -701,10 +701,11 @@ const breadcrumbs = [
       display: block;
     }
 
+    /* Padding rather than margin between the two links, so each is a 44px tap target. */
     .cta-link {
       font-size: clamp(1.5rem, 7vw, 2rem);
       display: block;
-      margin-bottom: var(--space-xs);
+      padding-block: max(0.25rem, calc((2.75rem - 1.1em) / 2));
     }
 
     .cta-link > span,

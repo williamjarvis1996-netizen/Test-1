@@ -86,7 +86,7 @@ const projectJsonLd: Record<string, unknown> = {
 
 const breadcrumbs = [
   { name: 'Home', url: siteUrl },
-  { name: 'Work', url: `${siteUrl}/work` },
+  { name: 'Work', url: `${siteUrl}/work/` },
   { name: project.title, url: `${siteUrl}/work/${project.slug}/` },
 ];
 
@@ -126,7 +126,7 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
         )}
       </div>
       <div class="hero-text container">
-        <a href="/work" class="back-btn">&larr; All work</a>
+        <a href="/work/" class="back-btn">&larr; All work</a>
         <p class="hero-client">{project.client || categories[project.category]}</p>
         <h1 class="animate-in" style="--delay: 0.15s">{project.title}</h1>
         {films.length > 0 && (
@@ -191,7 +191,7 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
       </section>
     )}
 
-    <a href={`/work/${next.slug}`} class="next" aria-label={`Next project: ${next.title}`}>
+    <a href={`/work/${next.slug}/`} class="next" aria-label={`Next project: ${next.title}`}>
       {nextVideo ? (
         <video class="next-media" src={`/${nextVideo}`} poster={nextPoster} muted loop playsinline preload="none" data-loop aria-hidden="true"></video>
       ) : nextPoster ? (
