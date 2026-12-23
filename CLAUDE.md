@@ -8,7 +8,7 @@ Personal portfolio website for Will Jarvis, a Creative Producer and Scriptwriter
 
 - **Framework**: Astro 5.x (static site generation)
 - **Deployment**: GitHub Pages via Actions (`.github/workflows/deploy.yml`)
-- **Fonts**: Archivo Black (display/headings) + Inter (body), loaded from Google Fonts
+- **Fonts**: Archivo Black (display/headings) + Inter (body) + Space Mono (small technical labels), self-hosted in `public/fonts/`
 - **Domain**: willjarvis.co (custom domain via CNAME, root-relative paths)
 
 ## Project Structure

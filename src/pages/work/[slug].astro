@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { projects, categories, getVideo, getThumb, getYouTubeId, filmMeta, yearScore } from '../../content/projects';
+import { projects, categories, getVideo, getPhoneVideo, getStripVideo, getThumb, getYouTubeId, filmMeta, yearScore } from '../../content/projects';
 import type { Project } from '../../content/projects';
 
 export function getStaticPaths() {
@@ -118,7 +118,11 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
       {framed && poster && <img class="hero-backdrop" src={poster} alt="" aria-hidden="true" loading="eager" decoding="async" />}
       <div class="hero-media">
         {video ? (
-          <video class="media" src={`/${video}`} poster={poster} aria-label={name} muted loop playsinline preload="metadata" data-loop></video>
+          <video class="media" poster={poster} aria-label={name} muted loop playsinline preload="metadata" data-loop>
+            {/* Phones get the 960px copy, a fraction of the weight and as sharp at that width. */}
+            <source src={`/${getPhoneVideo(project.image)}`} media="(max-width: 599px)" type="video/mp4" />
+            <source src={`/${video}`} type="video/mp4" />
+          </video>
         ) : project.image ? (
           <img class="media" src={`/${project.image}`} alt={name} loading="eager" decoding="async" fetchpriority="high" />
         ) : (
@@ -193,7 +197,10 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
 
     <a href={`/work/${next.slug}/`} class="next" aria-label={`Next project: ${next.title}`}>
       {nextVideo ? (
-        <video class="next-media" src={`/${nextVideo}`} poster={nextPoster} muted loop playsinline preload="none" data-loop aria-hidden="true"></video>
+        <video class="next-media" poster={nextPoster} muted loop playsinline preload="none" data-loop aria-hidden="true">
+          <source src={`/${getStripVideo(next.image)}`} media="(max-width: 599px)" type="video/mp4" />
+          <source src={`/${nextVideo}`} type="video/mp4" />
+        </video>
       ) : nextPoster ? (
         <img class="next-media" src={nextPoster} alt="" loading="lazy" decoding="async" />
       ) : null}

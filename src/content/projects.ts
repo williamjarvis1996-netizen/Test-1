@@ -479,9 +479,15 @@ export function getStripVideo(image?: string): string | null {
   return video && video.replace('video/', 'video/strip/');
 }
 
-/** 760px copy of a project's still, for the homepage strip. Clips use getThumb as their poster instead. */
+/** 960px copy of a project's clip, for the project page hero on phones. */
+export function getPhoneVideo(image?: string): string | null {
+  const video = getVideo(image);
+  return video && video.replace('video/', 'video/phone/');
+}
+
+/** 760px copy of a project's still, or of its clip's poster, for the homepage strip. */
 export function getStripImage(image: string): string {
-  return 'images/strip/' + image.replace('images/', '');
+  return 'images/strip/' + image.replace('images/', '').replace('.gif', '.webp');
 }
 
 const seasonVal: Record<string, number> = { Spring: 0, Summer: 1, Autumn: 2, Winter: 3 };
