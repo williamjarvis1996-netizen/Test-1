@@ -227,7 +227,7 @@ export const projects: Project[] = [
     slug: 'mcfc-ohana',
     seoTitle: 'Manchester City Yas Residences launch film | Will Jarvis',
     title: 'Manchester City FC',
-    client: 'Manchester City FC',
+    client: 'Manchester City FC / Ohana',
     category: 'branded',
     year: 'Spring 2026',
     role: 'Lead Producer',
