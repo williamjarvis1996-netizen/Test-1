@@ -22,11 +22,20 @@ src/
     index.astro                   # Homepage: hero, image strip carousel, clients, CTA
     about.astro                   # About page
     contact.astro                 # Contact page
+    privacy.astro                 # Privacy page
+    404.astro                     # Not-found page
+    ddd.astro                     # Standalone colour grading deck for Dinner, Diamonds and Death (own styles and fonts, noindex)
     work/index.astro              # Work listing page (filterable by category)
     work/[slug].astro             # Individual project detail pages (full-width clip hero; small or odd-shaped media listed in `framed` sit in a frame)
   styles/global.css               # CSS custom properties, resets, typography
 public/
-  images/                         # Project photos (.webp), portrait, favicon
+  fonts/                          # Self-hosted woff2 files (latin and latin-ext subsets)
+  images/                         # Project stills (.webp), portrait, share-card.png (default link preview, 1200x630)
+    thumbs/                       # Poster still for each looping clip
+    strip/                        # 760px copies of stills and posters, for the homepage strip
+  video/                          # Looping project clips (.mp4), full size
+    strip/                        # 640px copies: homepage strip, and project cards on phones
+    phone/                        # 960px copies: project page hero on phones
 ```
 
 ## Design System
@@ -41,24 +50,26 @@ public/
 ### Colors
 - `--color-bg`: #ffffff (light), #0a0a0a (dark)
 - `--color-fg`: #0a0a0a (light), #f5f5f5 (dark)
-- `--color-accent`: #d62828 (red, used for hover states, ampersand, nav hover)
-- `--color-border`: rgba borders
-- `--color-bg-muted`: #f0f0f0 (light), #1a1a1a (dark)
+- `--color-accent`: #d62828 (light), #e84040 (dark). Red for hover states, ampersand, nav hover, labels
+- `--color-accent-solid`: #d62828 in both themes. Use this, not `--color-accent`, as a fill behind white text (the dark-mode accent is only 4:1 against white)
+- `--color-border`: #ddd (light), #2a2a2a (dark)
+- `--color-bg-muted`: #f2f2f2 (light), #161616 (dark)
 
 ### Typography
 - Display: `'Archivo Black', sans-serif` for headings, project numbers
 - Body: `'Inter', sans-serif` for everything else
-- Hero name: `clamp(4.5rem, 13vw, 15rem)`
-- Hero discipline: `clamp(2rem, 6vw, 7rem)` at `opacity: 0.7`
+- Mono: `'Space Mono', monospace` for small technical labels
+- Hero name: `clamp(4.5rem, min(13vw, 17vh), 15rem)`
+- Hero discipline: `clamp(2rem, min(6vw, 8vh), 7rem)`
 
 ## Homepage Sections
 
 1. **Hero**: Full-viewport with "Will Jarvis" right-aligned, decorative cross marks
-2. **Image strip carousel**: Horizontally scrolling project thumbnails (380px wide, 16:9 aspect ratio). CSS animation with duplicated items for infinite scroll. Supports drag-to-scroll and wheel-to-scroll.
+2. **Image strip carousel**: Horizontally scrolling project thumbnails (380px wide, 200px on phones, 16:9 aspect ratio), in `carouselOrder`. Most are looping clips, played from `video/strip/`. CSS animation with duplicated items for infinite scroll. Supports drag-to-scroll and wheel-to-scroll.
 3. **Discipline text**: "Creative Producer & Scriptwriter" right-aligned below the strip
 4. **Selected work**: five large project cards (first one full width), from the top of `carouselOrder`, linking to all work
-5. **Clients bar**: "Brands I've collaborated with" label above a flex-wrapped list of 14 brand names, styled as uppercase grey text that brightens on hover. Scroll-triggered reveal animation.
-6. **CTA**: "Let's make something" link
+5. **Clients bar**: "Brands I've worked with" label above a flex-wrapped list of 15 brand names, styled as uppercase grey text that brightens on hover. Scroll-triggered reveal animation.
+6. **CTA**: "Get in touch" and "A bit about me" links
 
 ## Project Categories
 
@@ -69,22 +80,30 @@ public/
 
 ## Current Client List
 
-Formula 1, Manchester City FC, Booking.com, Hamilton Watches, Fora Travel, DAMAC Properties, Walt Disney, Hilton Hotels, Lonely Planet, Netflix, Culture Trip, Amazon, Cognizant, Ares Management
+Formula 1, Manchester City FC, Chelsea FC, Booking.com, Hamilton Watches, Fora Travel, DAMAC Properties, Walt Disney, Hilton Hotels, Lonely Planet, Netflix, Culture Trip, Amazon, Cognizant, Ares Management
 
-## Projects (15 total)
+## Projects (16 total)
 
-Projects with images: Fora at Five, Chelsea x DAMAC, MCFC x Ohana, Booking Traveller Review Awards, Hamilton Into the Wild, Hamilton In the Midst of It, Hamilton Power Up, Aortic, The Emoji Project, Vidi Guides
+Every project has an image. In `projects.ts` an `image` ending in `.gif` is only an identifier: the file served is the MP4 of the same name in `public/video/`, with its poster in `public/images/thumbs/` (see `getVideo`, `getThumb`, `getStripVideo`, `getPhoneVideo`, `getStripImage`).
 
-Projects still needing images: DDD, Break A Leg, Brain Drain, Clockwork Arms, Remote Radioplays
+- Looping clip (13): The Magic in the Mess (slug `hamilton-in-the-midst-of-it`), Power Up, Into the Wild, Where Hospitality Begins (Booking.com), Chelsea FC, Fora at Five, Manchester City FC, Aortic, Steaks, Dinner, Diamonds and Death, Break A Leg, Chuggington, Vidi Guides
+- Still image (3): Brain Drain, The Clockwork Arms, The Emoji Project
+- Low-resolution source clips, shown in a frame rather than full width: Break A Leg, Chuggington, Vidi Guides, Dinner, Diamonds and Death (and The Clockwork Arms still). These need better footage from Will.
 
 ## Key Implementation Details
 
-- Site uses root-relative paths (e.g. `/work`, `/images/...`). No base path prefix needed.
+- Site uses root-relative paths (e.g. `/work/`, `/images/...`). No base path prefix needed. Internal page links end in a slash, matching the built URLs, so they do not redirect.
+- Clips are chosen by screen size with `<source media="(max-width: 599px)">`: phones get the small copies, larger screens the full clip. A new clip needs all three sizes (`video/`, `video/strip/`, `video/phone/`) plus posters in `images/thumbs/` and `images/strip/`.
+- Film players on project pages show a YouTube still (`maxresdefault`); per-film exceptions (`posterZoom`, `poster`) live in `filmMeta` in `projects.ts`.
+- Pages without their own image use `images/share-card.png` as the link preview.
 - The strip carousel duplicates all items in the track for seamless infinite scrolling via CSS `translateX(-50%)`.
 - Nav links turn red on hover using `color: var(--color-accent)`.
 - The site has both light and dark theme support via `prefers-color-scheme` and `data-theme` attributes.
 - Deploy workflow triggers on push to `main` only. `main` is the default branch.
 
-## Cleanup Opportunities
+## Open Questions for Will (as of 23 December 2026)
 
-- None currently outstanding.
+- Break A Leg: the page says Summer 2026, the text says presented January 2024; About says "created", the project page says co-created.
+- Chelsea FC: the write-up names "Matchday in the Sky" and two "Metaverse" films; the players are labelled "Blue Wave", "Cole Palmer in VR" and "Skydiving".
+- The Emoji Project: role says Writer / Creative Producer, the text only describes creating the format and producing.
+- Google Analytics sets cookies with no consent prompt.

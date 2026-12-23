@@ -446,11 +446,12 @@ export function getVideo(image?: string): string | null {
 /**
  * Upload date and length of each embedded film, read from YouTube on 6 Dec 2026. Used for video search markup.
  * posterZoom crops the black side bars YouTube bakes into the thumbnail of a film that is not 16:9.
+ * poster names the largest still YouTube holds for a film that has no maxresdefault.
  */
-export const filmMeta: Record<string, { uploaded: string; duration: string; posterZoom?: number }> = {
+export const filmMeta: Record<string, { uploaded: string; duration: string; posterZoom?: number; poster?: string }> = {
   I3nuBTHuRHA: { uploaded: '2026-11-23', duration: 'PT44S', posterZoom: 1.19 },
   aKi2dFwtTxo: { uploaded: '2025-09-09', duration: 'PT30S' },
-  Rl0pLkaWXs4: { uploaded: '2026-01-29', duration: 'PT30S' },
+  Rl0pLkaWXs4: { uploaded: '2026-01-29', duration: 'PT30S', poster: 'sddefault' },
   EWpCx7rLcSk: { uploaded: '2026-01-29', duration: 'PT30S' },
   dhcNE25wCg4: { uploaded: '2026-01-29', duration: 'PT31S' },
   A6IfbTf06PU: { uploaded: '2026-02-04', duration: 'PT2M15S' },
