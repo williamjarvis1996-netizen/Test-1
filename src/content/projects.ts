@@ -115,7 +115,7 @@ export const projects: Project[] = [
     keywords: ['Hamilton Watches', 'Khaki Field Bronze', 'Khaki Field King', 'Khaki Field Power Reserve', 'Into the Wild', 'Ron Mulvey', 'Angus Steele', 'Wales', 'branded content', 'watch film', 'outdoor', 'adventure', 'RD Content', 'Will Jarvis'],
     metaDescription: 'Three-part branded series for Hamilton Watches Khaki Field collection. Shot across rural Wales. Produced by Will Jarvis at RD Content.',
     description: [
-      'Three-part branded series for three different Hamilton Watches, leaning into the company\'s adventurous heritage and their identity as an outdoor tool built for rough terrain. Shot across rural Wales with a visual language rooted in natural light and rugged countryside.',
+      'Three-part branded series for three Hamilton Khaki Field watches, leaning into the brand\'s adventurous heritage and the Khaki Field\'s identity as an outdoor tool built for rough terrain. Shot across rural Wales with a visual language rooted in natural light and rugged countryside.',
       'Producing at RD Content, Will led the series alongside director Ron Mulvey, managing a three-day location shoot across remote Welsh countryside. He worked closely with DOP Angus Steele to shape a visual approach that matched the Khaki Field\'s character.',
       'Delivered as a three-film series to Hamilton with full post-production managed through to sign-off.',
     ],
@@ -136,7 +136,7 @@ export const projects: Project[] = [
     links: [
       { url: 'https://www.youtube.com/watch?v=A6IfbTf06PU', label: 'Watch Hero Film' },
       { url: 'https://www.youtube.com/watch?v=RVkZrQ3n7Jw', label: 'Watch Hoxton Spotlight' },
-      { url: 'https://awards.booking.com/en-gb/accommodations', label: 'Read More Here' },
+      { url: 'https://awards.booking.com/en-gb/accommodations', label: 'Booking.com awards site' },
     ],
     details: [
       { key: 'Campaign', value: 'Traveller Review Awards 2026 (14th Annual)' },
@@ -294,7 +294,7 @@ export const projects: Project[] = [
     num: '10',
     image: 'images/dinner-diamonds-and-death.gif',
     links: [
-      { url: 'https://www.instagram.com/dinnerdiamondsdeathfilm/', label: 'Follow Here' },
+      { url: 'https://www.instagram.com/dinnerdiamondsdeathfilm/', label: 'Follow on Instagram' },
       { url: 'https://www.imdb.com/title/tt38363653/', label: 'View on IMDb' },
     ],
     details: [
