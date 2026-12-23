@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import { projects, categories, getVideo, getPhoneVideo, getStripVideo, getThumb, getYouTubeId, filmMeta, yearScore } from '../../content/projects';
 import type { Project } from '../../content/projects';
@@ -91,6 +92,9 @@ const breadcrumbs = [
 ];
 
 const video = getVideo(project.image);
+// Link preview: the project's 1200x630 card where one has been made, otherwise its still.
+const shareCard = `images/share/${project.slug}.jpg`;
+const previewImage = existsSync(new URL(`../../../public/${shareCard}`, import.meta.url)) ? shareCard : project.image;
 const poster = project.image ? `/${getThumb(project.image) || project.image}` : undefined;
 const name = project.label || project.title;
 
@@ -112,7 +116,7 @@ const nextVideo = getVideo(next.image);
 const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undefined;
 ---
 
-<Base title={project.seoTitle || `${project.title} | Will Jarvis`} description={project.metaDescription || project.description[0]} image={project.image} type="article" jsonLd={projectJsonLd} breadcrumbs={breadcrumbs} keywords={allKeywords}>
+<Base title={project.seoTitle || `${project.title} | Will Jarvis`} description={project.metaDescription || project.description[0]} image={previewImage} type="article" jsonLd={projectJsonLd} breadcrumbs={breadcrumbs} keywords={allKeywords}>
   <article class="project">
     <header class:list={['hero', framed ? 'hero-framed' : 'hero-full']}>
       {framed && poster && <img class="hero-backdrop" src={poster} alt="" aria-hidden="true" loading="eager" decoding="async" />}

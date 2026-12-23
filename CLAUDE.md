@@ -33,9 +33,10 @@ public/
   images/                         # Project stills (.webp), portrait, share-card.png (default link preview, 1200x630)
     thumbs/                       # Poster still for each looping clip
     strip/                        # 760px copies of stills and posters, for the homepage strip
+    share/                        # 1200x630 JPG link-preview card per project, named by slug
   video/                          # Looping project clips (.mp4), full size
     strip/                        # 640px copies: homepage strip, and project cards on phones
-    phone/                        # 960px copies: project page hero on phones
+    phone/                        # 960px copies: project page hero on phones; half-width project cards on tablets, small laptops and standard-density screens
 ```
 
 ## Design System
@@ -95,7 +96,7 @@ Every project has an image. In `projects.ts` an `image` ending in `.gif` is only
 - Site uses root-relative paths (e.g. `/work/`, `/images/...`). No base path prefix needed. Internal page links end in a slash, matching the built URLs, so they do not redirect.
 - Clips are chosen by screen size with `<source media="(max-width: 599px)">`: phones get the small copies, larger screens the full clip. A new clip needs all three sizes (`video/`, `video/strip/`, `video/phone/`) plus posters in `images/thumbs/` and `images/strip/`.
 - Film players on project pages show a YouTube still (`maxresdefault`); per-film exceptions (`posterZoom`, `poster`) live in `filmMeta` in `projects.ts`.
-- Pages without their own image use `images/share-card.png` as the link preview.
+- Link previews: project pages use `images/share/<slug>.jpg` (still plus title in the site type; made by hand-run script, not at build time) and fall back to the project's still when that file is missing. Every other page uses `images/share-card.png`.
 - The strip carousel duplicates all items in the track for seamless infinite scrolling via CSS `translateX(-50%)`.
 - Nav links turn red on hover using `color: var(--color-accent)`.
 - The site has both light and dark theme support via `prefers-color-scheme` and `data-theme` attributes.
