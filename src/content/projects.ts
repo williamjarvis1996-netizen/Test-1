@@ -330,8 +330,8 @@ export const projects: Project[] = [
     keywords: ['Break A Leg', 'dark comedy', 'thriller', 'TV series', 'TV development', 'Netflix', 'ITV', 'Hager Moss', 'GGG', 'Gary Got Got', 'SERIENCAMP', 'Soho', 'London', 'screenwriter', 'pilot script'],
     metaDescription: 'Dark comedy thriller TV series created by Will Jarvis. 6 x 30 min. In development with Netflix, ITV, and Hager Moss.',
     description: [
-      'A struggling acting student takes a job chopping up corpses, and her acting dramatically improves. "Break A Leg" is a 6 x 30 minute dark comedy thriller that follows Riley across Soho, Tower Hamlets and Docklands as she rises through drama school and sinks deeper into her aunt\'s criminal operation.',
-      'I created the series with Moritz Matzmorr and Naala Vanslembrouck as part of the writing collective GGG (Gary Got Got). It started as a German-language project, which I adapted into an English-language original. I wrote the full pilot script, outlined all six episodes and built the pitch deck.',
+      'A struggling acting student takes a job chopping up corpses, and her acting dramatically improves. "Break A Leg" is a 6 x 30 minute dark comedy thriller.',
+      'It follows Riley across Soho, Tower Hamlets and Docklands as she rises through drama school and sinks deeper into her aunt\'s criminal operation. I created the series with Moritz Matzmorr and Naala Vanslembrouck as part of the writing collective GGG (Gary Got Got). It started as a German-language project, which I adapted into an English-language original. I wrote the full pilot script, outlined all six episodes and built the pitch deck.',
       'The series was presented at SERIENCAMP UK in January 2024 and is in development with Netflix, ITV and Hager Moss.',
     ],
     featured: true,
@@ -348,8 +348,8 @@ export const projects: Project[] = [
     keywords: ['Brain Drain', 'apocalyptic comedy', 'adventure comedy', 'TV series', 'TV development', 'Fandango Productions', 'GGG', 'Gary Got Got', 'Blackpool', 'political satire', 'screenwriter', 'optioned'],
     metaDescription: 'Apocalyptic adventure comedy TV series co-created by Will Jarvis. 6 x 25 min. Optioned by Fandango Productions.',
     description: [
-      'Three government interns must get past incompetent politicians and brain-controlling fungi to save the undead, and possibly the world. "Brain Drain" is a 6 x 25 minute apocalyptic adventure comedy set in a decrepit Home Office branch on the Blackpool seaside, where disaster moves faster than government ever could.',
-      'I co-created the series with Moritz Matzmorr and Naala Vanslembrouck as part of GGG (Gary Got Got). I built the world from scratch, mixing political satire, workplace absurdism and surreal institutional logic. In development it was described as having "Terry Gilliam\'s Brazil vibes."',
+      'Three government interns must get past incompetent politicians and brain-controlling fungi to save the undead, and possibly the world. "Brain Drain" is a 6 x 25 minute apocalyptic adventure comedy.',
+      'It is set in a decrepit Home Office branch on the Blackpool seaside, where disaster moves faster than government ever could. I co-created the series with Moritz Matzmorr and Naala Vanslembrouck as part of GGG (Gary Got Got). I built the world from scratch, mixing political satire, workplace absurdism and surreal institutional logic. In development it was described as having "Terry Gilliam\'s Brazil vibes."',
       'Fandango Productions optioned the series.',
     ],
     featured: true,
