@@ -321,7 +321,7 @@ export const projects: Project[] = [
     seoTitle: 'Break A Leg | TV series created by Will Jarvis',
     title: 'Break A Leg',
     category: 'tv',
-    year: 'Summer 2026',
+    year: '2024',
     role: 'Creator / Writer',
     num: '11',
     image: 'images/break-a-leg.gif',
