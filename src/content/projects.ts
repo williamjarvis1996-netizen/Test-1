@@ -151,7 +151,7 @@ export const projects: Project[] = [
     description: [
       'Booking.com\'s 14th annual Traveller Review Awards celebrated 1.81 million partners across 221 countries. For the hero film, "Where Hospitality Begins", the campaign turned to human storytelling, with real award-winning partners on screen in place of professional talent.',
       'I co-produced at RD Content and was 1st AD on set, running the schedule and the floor across several locations with real contributors. I also helped shape the campaign\'s channel strategy and deliverables.',
-      'We delivered a hero film, social content, a stills campaign and creative for Booking.com\'s own channels. The campaign has won eight awards, including Gold at the EVCOM London Live and Film Awards, Silver at the Cannes Corporate Media & TV Awards and four MUSE Creative Awards, three of them Platinum. It is also shortlisted for the Lens Awards 2027.',
+      'We delivered a hero film, social content, a stills campaign and creative for Booking.com\'s own channels. Partners downloaded more than 3 million award assets, and satisfaction among US partners rose from 78% to 92%. The campaign has won eight awards, including Gold at the EVCOM London Live and Film Awards, Silver at the Cannes Corporate Media & TV Awards and four MUSE Creative Awards, three of them Platinum. It is also shortlisted for the Lens Awards 2027.',
     ],
     awards: [
       'Gold at the EVCOM London Live and Film Awards 2026 (Best Films in a Digital Campaign)',
