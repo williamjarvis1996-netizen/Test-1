@@ -347,7 +347,7 @@ export const projects: Project[] = [
     metaDescription: 'Apocalyptic adventure comedy TV series co-created by Will Jarvis. 6 x 25 min. Optioned by Fandango Productions.',
     description: [
       '6 x 25 minute apocalyptic adventure comedy. Three government interns must navigate incompetent politicians and brain-controlling fungi to save the undead, and possibly the world. Set in a decrepit Home Office branch on the Blackpool seaside where disaster moves faster than government ever could.',
-      'Will created the series with Moritz Matzmorr and Naala Vanslembrouck as part of GGG (Gary Got Got). He built the world from scratch, blending political satire, workplace absurdism, and surreal institutional logic described in development as "Terry Gilliam\'s Brazil vibes."',
+      'Will co-created the series with Moritz Matzmorr and Naala Vanslembrouck as part of GGG (Gary Got Got). He built the world from scratch, blending political satire, workplace absurdism, and surreal institutional logic described in development as "Terry Gilliam\'s Brazil vibes."',
       'Optioned by Fandango Productions.',
     ],
     featured: true,
