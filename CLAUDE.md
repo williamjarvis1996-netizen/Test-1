@@ -34,6 +34,7 @@ public/
     thumbs/                       # Poster still for each looping clip
     strip/                        # 760px copies of stills and posters, for the homepage strip
     share/                        # 1200x630 JPG link-preview card per project, named by slug
+    brands/                       # Brand logos (SVG) for the homepage, from Wikimedia Commons
   video/                          # Looping project clips (.mp4), full size
     strip/                        # 640px copies: homepage strip, and project cards on phones
     phone/                        # 960px copies: project page hero on phones; half-width project cards on tablets, small laptops and standard-density screens
@@ -68,9 +69,9 @@ public/
 1. **Hero**: Full-viewport with "Will Jarvis" right-aligned, decorative cross marks
 2. **Image strip carousel**: Horizontally scrolling project thumbnails (380px wide, 200px on phones, 16:9 aspect ratio), in `carouselOrder`. Most are looping clips, played from `video/strip/`. CSS animation with duplicated items for infinite scroll. Supports drag-to-scroll and wheel-to-scroll.
 3. **Discipline text**: "Creative Producer & Scriptwriter" right-aligned below the strip
-4. **Selected work**: five large project cards (first one full width), from the top of `carouselOrder`, linking to all work
-5. **Clients bar**: "Brands I've worked with" label above a flex-wrapped list of 15 brand names, styled as uppercase grey text that brightens on hover. Scroll-triggered reveal animation.
-6. **CTA**: "Get in touch" and "A bit about me" links
+4. **CTA**: "Get in touch" and "A bit about me" links
+5. **Brands**: "Brands I've worked with" label above a centred, wrapping row of brand logos (the `brands` list at the top of `index.astro`; files in `public/images/brands/`). Logos are shown in one colour through the `--logo-filter` token; the two club crests are greyscale instead. A brand with no logo file is set as text: Fora Travel, Culture Trip and Ares Management still need logo files. Scroll-triggered reveal animation.
+6. **Selected work**: six small project cards (`compact`, three across; two across on tablets and phones), from the top of `carouselOrder`, linking to all work
 
 ## Project Categories
 

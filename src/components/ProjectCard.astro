@@ -6,22 +6,25 @@ interface Props {
   project: Project;
   /** Takes the whole row, in a wide cinema crop. */
   full?: boolean;
+  /** A small card (three across on Home): smaller caption, and never the full-size clip. */
+  compact?: boolean;
 }
 
-const { project, full = false } = Astro.props;
+const { project, full = false, compact = false } = Astro.props;
 const video = getVideo(project.image);
 const name = project.label || project.title;
 ---
 
-<a href={`/work/${project.slug}/`} class:list={['project-card', { 'card-full': full }]}>
+<a href={`/work/${project.slug}/`} class:list={['project-card', { 'card-full': full, 'card-compact': compact }]}>
   <div class="card-img">
     {video ? (
       <video class="card-photo" poster={`/${getThumb(project.image!)}`} aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" data-loop>
         {/* Phones get the 640px copy: a card there is under 400px wide. */}
         <source src={`/${getStripVideo(project.image)}`} media="(max-width: 599px)" type="video/mp4" />
         {/* A half-width card is at most 670px wide, so the 960px copy covers it on tablets, small laptops and standard-density screens. */}
-        {!full && <source src={`/${getPhoneVideo(project.image)}`} media="(max-width: 1199px), (max-resolution: 1.4dppx)" type="video/mp4" />}
-        <source src={`/${video}`} type="video/mp4" />
+        {!full && <source src={`/${getPhoneVideo(project.image)}`} media={compact ? undefined : '(max-width: 1199px), (max-resolution: 1.4dppx)'} type="video/mp4" />}
+        {/* A compact card is at most 430px wide, so the 960px copy is enough on every screen. */}
+        {!compact && <source src={`/${video}`} type="video/mp4" />}
       </video>
     ) : project.image ? (
       <img src={`/${project.image}`} alt={name} class="card-photo" width="380" height="214" loading="lazy" decoding="async" />
@@ -109,6 +112,30 @@ const name = project.label || project.title;
   .caption-meta {
     font-size: 0.8125rem;
     color: var(--color-fg-muted);
+  }
+
+  .card-compact .card-caption {
+    padding-top: 0.625rem;
+    gap: 0.1875rem;
+  }
+
+  .card-compact .caption-title {
+    font-size: clamp(0.9375rem, 1.35vw, 1.1875rem);
+  }
+
+  .card-compact .caption-meta {
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 599px) {
+    /* Two across on phones: the role and date line would wrap to three lines. */
+    .card-compact .caption-meta {
+      display: none;
+    }
+
+    .card-compact .caption-client {
+      font-size: 0.625rem;
+    }
   }
 
   @media (min-width: 768px) {

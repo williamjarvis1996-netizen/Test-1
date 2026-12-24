@@ -42,6 +42,27 @@ const homepageJsonLd: Record<string, unknown> = {
 const breadcrumbs = [
   { name: 'Home', url: siteUrl },
 ];
+
+/** Brands, in display order. `height` is each logo's display height in px, set by eye so they carry equal weight;
+ *  `width` follows from the file's own ratio. A brand with no `file` is set as text until its logo is added to
+ *  public/images/brands/. Crests keep their detail (greyscale) instead of being flattened to one colour. */
+const brands: { name: string; file?: string; width?: number; height?: number; crest?: boolean }[] = [
+  { name: 'Formula 1', file: 'f1', width: 88, height: 22 },
+  { name: 'Manchester City FC', file: 'mancity', width: 52, height: 52, crest: true },
+  { name: 'Chelsea FC', file: 'chelsea', width: 52, height: 52, crest: true },
+  { name: 'Booking.com', file: 'booking', width: 112, height: 19 },
+  { name: 'Hamilton Watches', file: 'hamilton', width: 128, height: 34 },
+  { name: 'Fora Travel' },
+  { name: 'DAMAC Properties', file: 'damac', width: 98, height: 13 },
+  { name: 'Walt Disney', file: 'disney', width: 178, height: 27 },
+  { name: 'Hilton Hotels', file: 'hilton', width: 66, height: 50 },
+  { name: 'Lonely Planet', file: 'lonelyplanet', width: 151, height: 21 },
+  { name: 'Netflix', file: 'netflix', width: 85, height: 23 },
+  { name: 'Culture Trip' },
+  { name: 'Amazon', file: 'amazon', width: 96, height: 29 },
+  { name: 'Cognizant', file: 'cognizant', width: 128, height: 23 },
+  { name: 'Ares Management' },
+];
 ---
 
 <Base title="Will Jarvis | Creative Producer & Scriptwriter" description="Creative Producer and Scriptwriter in London. Award-winning branded content for Hamilton Watches, Booking.com, Chelsea FC, Manchester City and Fora." keywords={['Will Jarvis', 'William Jarvis', 'Creative Producer', 'Creative Producer London', 'Branded Content Producer', 'Film Producer London', 'Commercial Producer London', 'Creative Producer & Writer', 'Hamilton Watches', 'Chelsea FC', 'Manchester City', 'Booking.com', 'Fora', 'Formula 1']} jsonLd={homepageJsonLd} breadcrumbs={breadcrumbs}>
@@ -118,44 +139,6 @@ const breadcrumbs = [
     </div>
   </section>
 
-  <section class="featured">
-    <div class="container">
-      <div class="featured-head">
-        <h2>Selected work</h2>
-        <a href="/work/" class="featured-all">All {projects.length} projects &rarr;</a>
-      </div>
-      <div class="project-grid">
-        {featured.slice(0, 5).map((p, i) => (
-          <ProjectCard project={p} full={i === 0} />
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <noscript><style>.reveal { opacity: 0.25 !important; transform: none !important; }</style></noscript>
-  <section class="clients">
-    <div class="container">
-      <h2 class="clients-label">Brands I've worked with</h2>
-      <ul class="clients-list" role="list">
-        <li class="reveal">Formula 1</li>
-        <li class="reveal">Manchester City FC</li>
-        <li class="reveal">Chelsea FC</li>
-        <li class="reveal">Booking.com</li>
-        <li class="reveal">Hamilton Watches</li>
-        <li class="reveal">Fora Travel</li>
-        <li class="reveal">DAMAC Properties</li>
-        <li class="reveal">Walt Disney</li>
-        <li class="reveal">Hilton Hotels</li>
-        <li class="reveal">Lonely Planet</li>
-        <li class="reveal">Netflix</li>
-        <li class="reveal">Culture Trip</li>
-        <li class="reveal">Amazon</li>
-        <li class="reveal">Cognizant</li>
-        <li class="reveal">Ares Management</li>
-      </ul>
-    </div>
-  </section>
-
   <section class="cta">
     <div class="container">
       <a href="/contact/" class="cta-link animate-in" style="--delay: 0s">
@@ -166,6 +149,45 @@ const breadcrumbs = [
         <span>A bit about me</span>
         <span class="cta-arrow">&rarr;</span>
       </a>
+    </div>
+  </section>
+
+  <noscript><style>.reveal { opacity: 0.25 !important; transform: none !important; }</style></noscript>
+  <section class="clients">
+    <div class="container">
+      <h2 class="clients-label">Brands I've worked with</h2>
+      <ul class="clients-list" role="list">
+        {brands.map((b) => (
+          <li class:list={['reveal', { 'brand-text': !b.file }]}>
+            {b.file ? (
+              <img
+                class:list={['brand', { 'brand-crest': b.crest }]}
+                src={`/images/brands/${b.file}.svg`}
+                alt={b.name}
+                width={b.width}
+                height={b.height}
+                style={`--h: ${b.height}px`}
+                loading="lazy"
+                decoding="async"
+              />
+            ) : b.name}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="container">
+      <div class="featured-head">
+        <h2>Selected work</h2>
+        <a href="/work/" class="featured-all">All {projects.length} projects &rarr;</a>
+      </div>
+      <div class="project-grid">
+        {featured.slice(0, 6).map((p) => (
+          <ProjectCard project={p} compact />
+        ))}
+      </div>
     </div>
   </section>
 </Base>
@@ -473,8 +495,21 @@ const breadcrumbs = [
   .featured-head h2 {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(1.75rem, 4vw, 3rem);
+    font-size: clamp(1.375rem, 2.6vw, 2rem);
     text-transform: uppercase;
+  }
+
+  /* Six small cards, three across: a taster below the brands, not the full list. */
+  .featured .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem var(--space-md);
+  }
+
+  @media (max-width: 899px) {
+    .featured .project-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem var(--space-sm);
+    }
   }
 
   .featured-all {
@@ -507,25 +542,42 @@ const breadcrumbs = [
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    align-items: baseline;
-    gap: 0;
-    max-width: 900px;
+    align-items: center;
+    gap: 2.25rem 3.25rem;
+    max-width: 1040px;
     margin: 0 auto;
     list-style: none;
   }
 
   .clients-list li {
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-fg);
-    padding: 0.625rem var(--space-sm);
+    display: flex;
+    align-items: center;
     transition: opacity 0.3s ease;
   }
 
   .clients-list li:hover {
     opacity: 1;
+  }
+
+  .brand {
+    display: block;
+    height: var(--h);
+    width: auto;
+    filter: var(--logo-filter);
+  }
+
+  /* A club crest flattened to one colour is just a disc, so these keep their drawing. */
+  .brand-crest {
+    filter: grayscale(1);
+  }
+
+  .brand-text {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-fg);
+    white-space: nowrap;
   }
 
   .reveal {
@@ -534,7 +586,7 @@ const breadcrumbs = [
   }
 
   .reveal.visible {
-    opacity: 0.35;
+    opacity: 0.6;
     transform: translateY(0);
     transition: opacity 0.4s ease, transform 0.4s ease;
   }
@@ -673,20 +725,19 @@ const breadcrumbs = [
     }
 
     .clients-label {
-      margin-bottom: var(--space-sm);
-      text-align: left;
+      margin-bottom: 1.5rem;
     }
 
     .clients-list {
-      justify-content: flex-start;
-      gap: 0;
-      /* Cancels the first name's side padding so the list lines up with its label. */
-      margin-left: -0.5rem;
+      gap: 1.5rem 1.75rem;
     }
 
-    .clients-list li {
-      font-size: 0.8125rem;
-      padding: 0.375rem 0.5rem;
+    .brand {
+      height: calc(var(--h) * 0.78);
+    }
+
+    .brand-text {
+      font-size: 0.75rem;
     }
 
     .cta {
