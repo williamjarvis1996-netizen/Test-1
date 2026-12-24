@@ -184,7 +184,7 @@ export const projects: Project[] = [
       { key: 'Location', value: 'Studio shoot, London' },
     ],
     keywords: ['Chelsea FC', 'DAMAC Properties', 'Chelsea Residences', 'Matchday in the Sky', 'Metaverse', 'Cole Palmer', 'Enzo Fernandez', 'Moises Caicedo', 'Wesley Fofana', 'Trevoh Chalobah', 'branded content', 'football', 'Premier League', 'FocusFrame', 'VFX', 'green screen', 'skydiving', 'VR', 'Dubai', 'RD Content', 'Will Jarvis'],
-    metaDescription: 'Three branded films for Chelsea FC x DAMAC Properties featuring Cole Palmer, Enzo Fernandez, and Moises Caicedo. Produced at RD Content.',
+    metaDescription: 'Three branded films for Chelsea FC x DAMAC Properties featuring Cole Palmer, Enzo Fernandez and Moises Caicedo. Produced at RD Content.',
     description: [
       'DAMAC Properties\' campaign for Chelsea Residences is three ads: the hero spot, "Matchday in the Sky", and two "Metaverse" comedy films. Between them they take in a floating pitch, skydiving and a VR locker room.',
       'Chelsea FC players Cole Palmer, Enzo Fernandez, Moises Caicedo, Wesley Fofana and Trevoh Chalobah feature, and each was available for 15 minutes. I produced the campaign at RD Content, running a two-day studio shoot with two units working at the same time. One built the Matchday platform sequences with body doubles who could really play football, while the other shot green screen for the Metaverse films.',
@@ -328,7 +328,7 @@ export const projects: Project[] = [
     num: '11',
     image: 'images/break-a-leg.gif',
     keywords: ['Break A Leg', 'dark comedy', 'thriller', 'TV series', 'TV development', 'Netflix', 'ITV', 'Hager Moss', 'GGG', 'Gary Got Got', 'SERIENCAMP', 'Soho', 'London', 'screenwriter', 'pilot script'],
-    metaDescription: 'Dark comedy thriller TV series created by Will Jarvis. 6 x 30 min. In development with Netflix, ITV, and Hager Moss.',
+    metaDescription: 'Dark comedy thriller TV series created by Will Jarvis. 6 x 30 min. In development with Netflix, ITV and Hager Moss.',
     description: [
       'A struggling acting student takes a job chopping up corpses, and her acting dramatically improves. "Break A Leg" is a 6 x 30 minute dark comedy thriller.',
       'It follows Riley across Soho, Tower Hamlets and Docklands as she rises through drama school and sinks deeper into her aunt\'s criminal operation. I created the series with Moritz Matzmorr and Naala Vanslembrouck as part of the writing collective GGG (Gary Got Got). It started as a German-language project, which I adapted into an English-language original. I wrote the full pilot script, outlined all six episodes and built the pitch deck.',
@@ -434,7 +434,7 @@ export const projects: Project[] = [
       { key: 'Format', value: 'GPS-triggered audio walking tours' },
     ],
     keywords: ['Vidi Guides', 'audio tours', 'walking tours', 'GPS', 'Walt Disney', 'Hilton Hotels', 'Lonely Planet', 'Culture Trip', 'London', 'Paris', 'New York', 'travel', 'content production', 'digital media'],
-    metaDescription: '100+ GPS-triggered audio tours across 17 cities. Clients included Walt Disney, Hilton Hotels, and Lonely Planet. Led by Will Jarvis.',
+    metaDescription: '100+ GPS-triggered audio tours across 17 cities. Clients included Walt Disney, Hilton Hotels and Lonely Planet. Led by Will Jarvis.',
     description: [
       'Vidi Guides makes GPS-triggered audio walking tours. Over four years there we produced more than 100 of them across 17 cities in 7 countries, including London, Paris, Cambridge, Oxford, Edinburgh, New York, Singapore, Rome and Venice.',
       'I led content and production. That covered the whole pipeline, from scripting and voice casting to location research and production management, with dozens of tours in progress at once.',

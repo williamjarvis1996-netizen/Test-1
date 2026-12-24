@@ -1,16 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import { personId, sameAs, siteUrl } from '../content/person';
 
-const siteUrl = 'https://willjarvis.co';
 const contactJsonLd: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
   "name": "Contact Will Jarvis",
-  "description": "Contact Will Jarvis for enquiries about branded content production, creative direction, scripted development, and freelance writing.",
+  "description": "Contact Will Jarvis for enquiries about branded content production, creative direction, scripted development and freelance writing.",
   "url": `${siteUrl}/contact/`,
+  "inLanguage": "en-GB",
   "mainEntity": {
     "@type": "Person",
-    "@id": `${siteUrl}/#person`,
+    "@id": personId,
     "name": "Will Jarvis",
     "email": "williamjarvis1996@gmail.com",
     "url": siteUrl,
@@ -25,11 +26,7 @@ const contactJsonLd: Record<string, unknown> = {
       "addressLocality": "Hackney, London",
       "addressCountry": "GB",
     },
-    "sameAs": [
-      "https://www.imdb.com/name/nm15210832/",
-      "https://www.linkedin.com/in/will-t-jarvis/",
-      "https://www.instagram.com/willjarvis.1996/",
-    ],
+    "sameAs": sameAs,
   },
 };
 

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { personId, siteUrl } from '../content/person';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects, getThumb, getStripVideo, getStripImage } from '../content/projects';
 
@@ -26,22 +27,20 @@ const featured = [...projects].sort((a, b) =>
   (slugIndex.get(a.slug) ?? 999) - (slugIndex.get(b.slug) ?? 999)
 );
 
-const siteUrl = 'https://willjarvis.co';
 
 const homepageJsonLd: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${siteUrl}/#website`,
   "name": "Will Jarvis",
+  "alternateName": ["Will Jarvis, Creative Producer and Scriptwriter", "willjarvis.co"],
   "url": siteUrl,
-  "description": "Will Jarvis is a Creative Producer and Scriptwriter based in London, producing branded content for Hamilton Watches, Chelsea FC, Manchester City, Booking.com, Fora, and Formula 1.",
-  "author": {
-    "@id": `${siteUrl}/#person`,
-  },
+  "inLanguage": "en-GB",
+  "description": "Will Jarvis is a Creative Producer and Scriptwriter based in London, producing branded content for Hamilton Watches, Chelsea FC, Manchester City, Booking.com, Fora and Formula 1.",
+  "about": { "@id": personId },
+  "author": { "@id": personId },
+  "publisher": { "@id": personId },
 };
-
-const breadcrumbs = [
-  { name: 'Home', url: siteUrl },
-];
 
 /** Brands, in display order. `height` is each logo's display height in px, set by eye so they carry equal weight;
  *  `width` follows from the file's own ratio. A brand with no `file` is set as text until its logo is added to
@@ -66,7 +65,7 @@ const brands: { name: string; file?: string; ext?: 'png'; width?: number; height
 ];
 ---
 
-<Base title="Will Jarvis | Creative Producer & Scriptwriter" description="Creative Producer and Scriptwriter in London. Award-winning branded content for Hamilton Watches, Booking.com, Chelsea FC, Manchester City and Fora." keywords={['Will Jarvis', 'William Jarvis', 'Creative Producer', 'Creative Producer London', 'Branded Content Producer', 'Film Producer London', 'Commercial Producer London', 'Creative Producer & Writer', 'Hamilton Watches', 'Chelsea FC', 'Manchester City', 'Booking.com', 'Fora', 'Formula 1']} jsonLd={homepageJsonLd} breadcrumbs={breadcrumbs}>
+<Base title="Will Jarvis | Creative Producer & Scriptwriter, London" description="Creative Producer and Scriptwriter in London. Award-winning branded content for Hamilton Watches, Booking.com, Chelsea FC, Manchester City and Fora." keywords={['Will Jarvis', 'William Jarvis', 'Creative Producer', 'Creative Producer London', 'Branded Content Producer', 'Film Producer London', 'Commercial Producer London', 'Creative Producer & Writer', 'Hamilton Watches', 'Chelsea FC', 'Manchester City', 'Booking.com', 'Fora', 'Formula 1']} jsonLd={homepageJsonLd}>
   <section class="hero">
     <div class="hero-label hero-label-top animate-in" style="--delay: 0.1s">
       <span class="label-text">Based in London</span>

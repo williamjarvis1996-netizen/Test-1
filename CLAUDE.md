@@ -17,6 +17,7 @@ Personal portfolio website for Will Jarvis, a Creative Producer and Scriptwriter
 src/
   components/ProjectCard.astro    # Reusable project card component
   content/projects.ts             # All project data (title, client, category, description, awards, images)
+  content/person.ts               # Who Will is, as search engines read it (schema.org Person, his profile links); used by every page
   layouts/Base.astro              # Site layout with header nav, footer, global styles
   pages/
     index.astro                   # Homepage: hero with image strip, CTA, brands, selected work
@@ -109,6 +110,7 @@ Every project has an image. In `projects.ts` an `image` ending in `.gif` is only
 - Nav links turn red on hover using `color: var(--color-accent)`.
 - The site has both light and dark theme support via `prefers-color-scheme` and `data-theme` attributes.
 - Google Analytics is loaded by one inline script in `Base.astro`. It is skipped when the browser sends Global Privacy Control or Do Not Track, or when the visitor has used the switch on the Privacy page (`localStorage` key `analytics` set to `off`). Advertising features are off. There is no consent banner.
+- Search: every indexable page has a unique title and description, a canonical address, a robots tag allowing large previews, and structured data. The Person data lives in `content/person.ts` (add a new public profile to `sameAs` there). Project pages are typed by what they are (`Movie` for films, `TVSeries`, `Play`, otherwise `CreativeWork`) and credit Will by his role: `author` if the role says writer or creator, `director`, `producer`, otherwise `contributor`. On branded work the client is the `sponsor` and RD Content a `producer`. Reviewed 24 December 2026.
 - Deploy workflow triggers on push to `main` only. `main` is the default branch.
 
 ## Adding a Project's Media

@@ -1,68 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-const siteUrl = 'https://willjarvis.co';
+import { person, siteUrl } from '../content/person';
 const aboutJsonLd: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  "mainEntity": {
-    "@type": "Person",
-    "@id": `${siteUrl}/#person`,
-    "name": "Will Jarvis",
-    "alternateName": "William Jarvis",
-    "url": siteUrl,
-    "image": `${siteUrl}/images/portrait.webp`,
-    "description": "Creative Producer and Scriptwriter based in London, producing branded content for global brands including Hamilton Watches, Chelsea FC, Manchester City, Booking.com, and Formula 1.",
-    "disambiguatingDescription": "London-based Creative Producer and Scriptwriter at RD Content, producing branded content, short films, and TV development.",
-    "jobTitle": "Creative Producer & Scriptwriter",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "RD Content",
-      "url": "https://www.rdcontent.com",
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "London",
-      "addressCountry": "GB",
-    },
-    "alumniOf": [
-      {
-        "@type": "EducationalOrganization",
-        "name": "Royal Central School of Speech and Drama",
-      },
-      {
-        "@type": "EducationalOrganization",
-        "name": "University of Exeter",
-      },
-    ],
-    "hasOccupation": [
-      {
-        "@type": "Occupation",
-        "name": "Creative Producer",
-        "occupationalCategory": "27-2012.00",
-        "description": "Produces branded content films, commercials, and short-form content for global brands.",
-      },
-      {
-        "@type": "Occupation",
-        "name": "Scriptwriter",
-        "occupationalCategory": "27-3043.00",
-        "description": "Writes scripts for branded content, short films, and TV development.",
-      },
-    ],
-    "knowsAbout": ["Branded Content Production", "Film Production", "Scriptwriting", "TV Development", "Commercial Production", "Creative Direction", "Theatre"],
-    "award": [
-      "Gold and Silver, Cannes Corporate Media & TV Awards 2026",
-      "Gold, EVCOM London Live and Film Awards 2026",
-      "Three Platinum and one Gold MUSE Creative Award 2026",
-      "Gold, US International Awards 2026",
-      "Silver, Creativepool Annual 2026",
-      "Jury Award for Best Performance, Rob Knox London Film Festival 2025",
-    ],
-    "sameAs": [
-      "https://www.imdb.com/name/nm15210832/",
-      "https://www.linkedin.com/in/will-t-jarvis/",
-      "https://www.instagram.com/willjarvis.1996/",
-    ],
-  },
+  "name": "About Will Jarvis",
+  "url": `${siteUrl}/about/`,
+  "inLanguage": "en-GB",
+  "mainEntity": person,
 };
 
 const breadcrumbs = [
@@ -71,7 +16,7 @@ const breadcrumbs = [
 ];
 ---
 
-<Base title="About Will Jarvis | Creative Producer & Scriptwriter, London" description="Creative Producer at RD Content and scriptwriter in London. Credits for Hamilton Watches, Chelsea FC, Manchester City, Booking.com and Fora." keywords={['Will Jarvis', 'William Jarvis', 'Creative Producer', 'Creative Producer London', 'Branded Content Producer', 'Scriptwriter London', 'RD Content', 'Hamilton Watches', 'Chelsea FC', 'Manchester City', 'Booking.com', 'Fora', 'Netflix', 'Film Producer London']} jsonLd={aboutJsonLd} breadcrumbs={breadcrumbs}>
+<Base title="About Will Jarvis | Creative Producer & Scriptwriter, London" description="Creative Producer at RD Content and scriptwriter in London. Credits for Hamilton Watches, Chelsea FC, Manchester City, Booking.com and Fora." keywords={['Will Jarvis', 'William Jarvis', 'Creative Producer', 'Creative Producer London', 'Branded Content Producer', 'Scriptwriter London', 'RD Content', 'Hamilton Watches', 'Chelsea FC', 'Manchester City', 'Booking.com', 'Fora', 'Netflix', 'Film Producer London']} type="profile" jsonLd={aboutJsonLd} breadcrumbs={breadcrumbs}>
   <section class="about-hero">
     <div class="hero-name-bg" aria-hidden="true">
       <span>Will</span>

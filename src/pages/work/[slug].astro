@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import { projects, categories, getVideo, getPhoneVideo, getStripVideo, getThumb, getYouTubeId, filmMeta, yearScore } from '../../content/projects';
 import type { Project } from '../../content/projects';
+import { personRef, rdContent, siteUrl } from '../../content/person';
 
 export function getStaticPaths() {
   return projects.map((project) => ({
@@ -15,7 +16,6 @@ interface Props {
   project: Project;
 }
 
-const siteUrl = 'https://willjarvis.co';
 const { project } = Astro.props;
 const sorted = [...projects].sort((a, b) => yearScore(b.year) - yearScore(a.year));
 const idx = sorted.findIndex((p) => p.slug === project.slug);
@@ -41,13 +41,35 @@ const categoryToGenre: Record<string, string> = {
 const baseKeywords = ['Will Jarvis', 'William Jarvis', 'Creative Producer', 'Creative Producer London', 'Scriptwriter', 'Film Producer London', 'Branded Content Producer', 'Commercial Producer London', 'TV', 'film', 'branded content'];
 const allKeywords = [...(project.keywords || []), ...baseKeywords.filter(k => !(project.keywords || []).includes(k))];
 
+// How search engines should read the piece: what kind of work it is, and what Will did on it.
+const schemaType =
+  project.category === 'film' ? 'Movie'
+  : project.category === 'tv' ? 'TVSeries'
+  : project.kind === 'Theatre' ? 'Play'
+  : 'CreativeWork';
+const wrote = /writer|creator/i.test(project.role);
+const directed = /director/i.test(project.role) && (schemaType === 'Movie' || schemaType === 'TVSeries');
+const produced = /producer/i.test(project.role);
+const clientOrgs = (project.client || '').split(' / ').filter(Boolean).map((name) => ({ "@type": "Organization", "name": name }));
+const isBranded = project.category === 'branded';
+// On branded work the client paid for it and RD Content made it. Elsewhere a named client is the company that made it.
+const producers = [
+  ...(produced ? [personRef] : []),
+  ...(isBranded ? [rdContent] : clientOrgs),
+];
+const singleYear = project.year.match(/^(?:\w+ )?(\d{4})$/);
+const pageUrl = `${siteUrl}/work/${project.slug}/`;
+
 const projectJsonLd: Record<string, unknown> = {
   "@context": "https://schema.org",
-  "@type": "CreativeWork",
+  "@type": schemaType,
   "name": project.title,
   "description": project.metaDescription || project.description.join(' '),
-  "genre": categoryToGenre[project.category] || project.category,
-  "url": `${siteUrl}/work/${project.slug}/`,
+  "genre": project.kind || categoryToGenre[project.category] || project.category,
+  "url": pageUrl,
+  "mainEntityOfPage": pageUrl,
+  "inLanguage": "en-GB",
+  ...(singleYear && { "dateCreated": singleYear[1] }),
   ...(project.label && { "alternateName": project.label }),
   ...(films.length > 0 && {
     "video": films.filter((f) => filmMeta[f.id]).map((f) => ({
@@ -62,27 +84,25 @@ const projectJsonLd: Record<string, unknown> = {
     })),
   }),
   ...(project.image && { "image": `${siteUrl}/${getThumb(project.image) || project.image}` }),
-  "creator": {
-    "@type": "Person",
-    "@id": `${siteUrl}/#person`,
-    "name": "Will Jarvis",
-    "url": siteUrl,
-    "jobTitle": project.role,
-  },
-  ...(project.client && { "producer": { "@type": "Organization", "name": project.client } }),
+  ...(wrote && { "author": personRef }),
+  ...(directed && { "director": personRef }),
+  ...(producers.length > 0 && { "producer": producers.length === 1 ? producers[0] : producers }),
+  ...(!wrote && !directed && !produced && { "contributor": personRef }),
+  ...(isBranded && clientOrgs.length > 0 && { "sponsor": clientOrgs.length === 1 ? clientOrgs[0] : clientOrgs }),
   ...(project.awards && project.awards.length > 0 && {
     "award": project.awards,
   }),
   ...(allKeywords.length > 0 && {
     "keywords": allKeywords.join(', '),
   }),
-  ...(project.details && project.details.length > 0 && {
-    "additionalProperty": project.details.map(d => ({
+  "additionalProperty": [
+    { "@type": "PropertyValue", "name": "Will Jarvis's role", "value": project.role },
+    ...(project.details || []).map(d => ({
       "@type": "PropertyValue",
       "name": d.key,
       "value": d.value,
     })),
-  }),
+  ],
 };
 
 const breadcrumbs = [

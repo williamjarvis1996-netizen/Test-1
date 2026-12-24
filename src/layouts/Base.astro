@@ -1,5 +1,6 @@
 ---
 import { ViewTransitions } from 'astro:transitions';
+import { person } from '../content/person';
 
 interface Breadcrumb {
   name: string;
@@ -10,7 +11,7 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
-  type?: 'website' | 'article';
+  type?: 'website' | 'article' | 'profile';
   jsonLd?: Record<string, unknown>;
   breadcrumbs?: Breadcrumb[];
   keywords?: string[];
@@ -55,13 +56,15 @@ function isActive(href: string): boolean {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="6jp6jyMTZRgg_rX8xJa9CQjIlT4lMh7X9IkthYCGLxI" />
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {noindex
+      ? <meta name="robots" content="noindex, nofollow" />
+      : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
     <meta name="author" content="Will Jarvis" />
     {keywords && keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
     <meta name="color-scheme" content="light dark" />
@@ -70,10 +73,16 @@ function isActive(href: string): boolean {
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
     <title>{title}</title>
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
     <!-- Open Graph -->
     <meta property="og:type" content={type} />
+    {type === 'profile' && (
+      <Fragment>
+        <meta property="profile:first_name" content="Will" />
+        <meta property="profile:last_name" content="Jarvis" />
+      </Fragment>
+    )}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -101,46 +110,7 @@ function isActive(href: string): boolean {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "@id": `${siteUrl}/#person`,
-      "name": "Will Jarvis",
-      "alternateName": "William Jarvis",
-      "url": siteUrl,
-      "image": `${siteUrl}/images/portrait.webp`,
-      "description": "Creative Producer and Scriptwriter based in London, producing branded content for global brands including Hamilton Watches, Chelsea FC, Manchester City, Booking.com, and Formula 1.",
-      "disambiguatingDescription": "London-based Creative Producer and Scriptwriter at RD Content, producing branded content, short films, and TV development.",
-      "jobTitle": "Creative Producer & Scriptwriter",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "RD Content",
-        "url": "https://www.rdcontent.com"
-      },
-      "address": { "@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB" },
-      "alumniOf": [
-        { "@type": "EducationalOrganization", "name": "Royal Central School of Speech and Drama" },
-        { "@type": "EducationalOrganization", "name": "University of Exeter" }
-      ],
-      "hasOccupation": [
-        { "@type": "Occupation", "name": "Creative Producer", "description": "Produces branded content films, commercials, and short-form content for global brands." },
-        { "@type": "Occupation", "name": "Scriptwriter", "description": "Writes scripts for branded content, short films, and TV development." }
-      ],
-      "knowsAbout": ["Branded Content Production", "Film Production", "Scriptwriting", "TV Development", "Commercial Production", "Creative Direction", "Theatre"],
-      "award": [
-        "Gold and Silver, Cannes Corporate Media & TV Awards 2026",
-        "Gold, EVCOM London Live and Film Awards 2026",
-        "Three Platinum and one Gold MUSE Creative Award 2026",
-        "Gold, US International Awards 2026",
-        "Silver, Creativepool Annual 2026",
-        "Jury Award for Best Performance, Rob Knox London Film Festival 2025"
-      ],
-      "sameAs": [
-        "https://www.imdb.com/name/nm15210832/",
-        "https://www.linkedin.com/in/will-t-jarvis/",
-        "https://www.instagram.com/willjarvis.1996/"
-      ]
-    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", ...person })} />
 
     {jsonLd && (
       <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
