@@ -111,9 +111,22 @@ Every project has an image. In `projects.ts` an `image` ending in `.gif` is only
 
 `scripts/generate-thumbs.sh` is from when clips were GIFs in `public/images/` and no longer matches the layout.
 
+## Checking the Site
+
+`scripts/checks/` holds the Playwright checks used after changes (run with `node`; each file says what it needs at the top):
+
+- `axe.cjs`: accessibility scan of the main pages in both themes, plus the homepage's first-load weight on a phone
+- `home-layout.cjs`: homepage section order, overflow, broken images, which clips the small cards load
+- `brands-grid.cjs`: the brands grid at five screen sizes
+- `home-weight.cjs`: what the live homepage downloads at three screen types
+
+Cloud sessions can only reach hosts on the environment's network list. The personal environment "Will Jarvis sites" (made 24 December 2026) allows willjarvis.co, the YouTube still host, Wikimedia and the eight award sites linked from About.
+
 ## Open Questions for Will (as of 24 December 2026)
 
 - Google Analytics sets cookies with no consent prompt. Will is undecided.
+- Lens Awards 2027: About says three projects are shortlisted. The Lens shortlist page showed the 2026 list on 24 December 2026, with none of them on it, so the link goes to the main Lens Awards page. Will to confirm the shortlisting, and the link can go back to the shortlist once the 2027 list is up.
+- Two About links could not be opened from a cloud session (both sites refuse automated visits): Creativepool Annual 2026 (`creativepool.com/annual/2026/`) and the London Library programme (a search suggests the page may be at `londonlibrary.co.uk/about-us/ll-emerging-writers`). Will to click both. The other six links were opened and are right.
 - Better footage: a 68.8 MB master of the Vidi Guides film is in Will's Drive (`Vidi Guides`, a .mov beside `STEAKS.mp4`), too large for the Drive connector's 10 MB limit. Will chose to skip it for now (23 December 2026); do not re-raise unless he asks. Drive has nothing better for Dinner, Diamonds and Death (its `DDD.mp4` is the same 848x480 clip), Chuggington (GIFs only), Break A Leg or The Clockwork Arms.
 
 Settled: the Chelsea film names are right as they are; Will wrote one of the Emoji Project plays; Brain Drain is "co-created" (Will, 24 December 2026), Break A Leg is "created" and dated 2024 (Will, 24 December 2026). The Vidi Guides GIF in the repo root is not used by the site; Will chose to keep it (24 December 2026), so leave it alone.
