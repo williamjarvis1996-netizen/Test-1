@@ -106,7 +106,7 @@ const credits = [
   ...(project.client ? [{ key: 'Client', value: project.client }] : []),
   { key: 'Role', value: project.role },
   { key: 'When', value: project.year },
-  { key: 'What', value: categories[project.category] },
+  { key: 'What', value: project.kind || categories[project.category] },
   ...(project.details || []),
 ];
 
@@ -135,7 +135,7 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
       </div>
       <div class="hero-text container">
         <a href="/work/" class="back-btn">&larr; All work</a>
-        <p class="hero-client">{project.client || categories[project.category]}</p>
+        <p class="hero-client">{project.client || project.kind || categories[project.category]}</p>
         <h1 class="animate-in" style="--delay: 0.15s">{project.title}</h1>
         {films.length > 0 && (
           <a href="#film" class="btn">

@@ -142,6 +142,11 @@ const brands: { name: string; file?: string; ext?: 'png'; width?: number; height
 
   <section class="cta">
     <div class="container">
+      <p class="cta-intro animate-in" style="--delay: 0s">
+        I produce branded films at RD Content for Hamilton Watches, Booking.com, Chelsea FC
+        and Manchester City, and I write for film and television. The work has won Gold at the
+        Cannes Corporate Media &amp; TV Awards and at the EVCOM London Live and Film Awards.
+      </p>
       <a href="/contact/" class="cta-link animate-in" style="--delay: 0s">
         <span>Get in touch</span>
         <span class="cta-arrow">&rarr;</span>
@@ -620,6 +625,15 @@ const brands: { name: string; file?: string; ext?: 'png'; width?: number; height
     gap: var(--space-xs);
   }
 
+  .cta-intro {
+    max-width: 46rem;
+    margin-bottom: var(--space-sm);
+    font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+    line-height: 1.45;
+    color: var(--color-fg);
+    text-wrap: pretty;
+  }
+
   .cta-link {
     display: inline-flex;
     align-items: baseline;
@@ -760,17 +774,23 @@ const brands: { name: string; file?: string; ext?: 'png'; width?: number; height
       font-size: 0.75rem;
     }
 
+    /* The two links stay on the first screen with the hero; the introduction follows them. */
     .cta {
       min-height: 25vh;
       min-height: 25dvh;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      padding: var(--space-sm) 0 var(--space-md);
     }
 
     .cta .container {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .cta-intro {
+      order: 1;
+      margin: var(--space-sm) 0 0;
     }
 
     /* Padding rather than margin between the two links, so each is a 44px tap target. */

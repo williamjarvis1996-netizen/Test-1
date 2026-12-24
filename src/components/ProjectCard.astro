@@ -33,7 +33,7 @@ const name = project.label || project.title;
     )}
   </div>
   <div class="card-caption">
-    <span class="caption-client">{project.client || categories[project.category]}</span>
+    <span class="caption-client">{project.client || project.kind || categories[project.category]}</span>
     <span class="caption-title">{project.title}</span>
     <span class="caption-meta">{project.role}, {project.year}</span>
   </div>

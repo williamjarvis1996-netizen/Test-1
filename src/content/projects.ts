@@ -12,6 +12,8 @@ export interface Project {
   seoTitle?: string;
   client?: string;
   category: 'branded' | 'film' | 'tv' | 'other';
+  /** What the piece is, where the category name says too little ("Theatre" on a play, not "Other Work"). Falls back to the category. */
+  kind?: string;
   year: string;
   role: string;
   description: string[];
@@ -30,7 +32,7 @@ export const categories = {
   branded: 'Branded Content',
   film: 'Film',
   tv: 'TV Development',
-  other: 'Other Work',
+  other: 'Theatre & Other Work',
 } as const;
 
 export const projects: Project[] = [
@@ -330,7 +332,7 @@ export const projects: Project[] = [
     description: [
       'A struggling acting student takes a job chopping up corpses, and her acting dramatically improves. "Break A Leg" is a 6 x 30 minute dark comedy thriller that follows Riley across Soho, Tower Hamlets and Docklands as she rises through drama school and sinks deeper into her aunt\'s criminal operation.',
       'I created the series with Moritz Matzmorr and Naala Vanslembrouck as part of the writing collective GGG (Gary Got Got). It started as a German-language project, which I adapted into an English-language original. I wrote the full pilot script, outlined all six episodes and built the pitch deck.',
-      'The series was presented at SERIENCAMP UK in January 2024 and is in development.',
+      'The series was presented at SERIENCAMP UK in January 2024 and is in development with Netflix, ITV and Hager Moss.',
     ],
     featured: true,
   },
@@ -357,6 +359,7 @@ export const projects: Project[] = [
     seoTitle: 'The Clockwork Arms | Play written and directed by Will Jarvis',
     title: 'The Clockwork Arms',
     category: 'other',
+    kind: 'Theatre',
     year: 'Autumn 2019',
     role: 'Writer / Director',
     num: '13',
@@ -374,6 +377,7 @@ export const projects: Project[] = [
     seoTitle: 'The Emoji Project | Camden Fringe | Will Jarvis',
     title: 'The Emoji Project',
     category: 'other',
+    kind: 'Theatre',
     year: 'Summer 2021',
     role: 'Writer / Creative Producer',
     num: '14',
@@ -392,6 +396,7 @@ export const projects: Project[] = [
     title: 'Chuggington',
     client: 'Ludorum',
     category: 'other',
+    kind: "Children's TV",
     year: '2018',
     role: 'Sales & Marketing Assistant',
     num: '15',
@@ -416,6 +421,7 @@ export const projects: Project[] = [
     seoTitle: 'Vidi Guides | GPS audio tours | Will Jarvis',
     title: 'Vidi Guides',
     category: 'other',
+    kind: 'Audio Tours',
     year: '2020-2024',
     role: 'Head of Content & Production',
     num: '16',
