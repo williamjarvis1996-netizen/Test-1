@@ -92,6 +92,13 @@ Every project has an image. In `projects.ts` an `image` ending in `.gif` is only
 - Still image (3): Brain Drain, The Clockwork Arms, The Emoji Project
 - Low-resolution source clips, shown in a frame rather than full width: Break A Leg, Chuggington, Vidi Guides, Dinner, Diamonds and Death (and The Clockwork Arms still). These need better footage from Will.
 
+## Copy and Voice
+
+- Page copy is in the first person ("I produced", "we shot"), matching "Brands I've worked with" and "Let's work together". This covers the project write-ups (`description` in `projects.ts`), About, Contact and the Work intro. Rewritten 24 December 2026 at Will's request.
+- Search and link-preview text stays in the third person and names Will: `seoTitle`, `metaDescription`, page `description` props and the structured data.
+- On a project page the first `description` paragraph is set large as the opening, so keep it to one or two sentences that say what the piece is. The second paragraph is what Will did; the third is the outcome. Do not add facts that Will has not given.
+- Every branded project names RD Content. No em dashes. No serial comma. Film and campaign titles go in double quotes inside running text.
+
 ## Key Implementation Details
 
 - Site uses root-relative paths (e.g. `/work/`, `/images/...`). No base path prefix needed. Internal page links end in a slash, matching the built URLs, so they do not redirect.

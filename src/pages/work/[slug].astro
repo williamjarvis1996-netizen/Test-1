@@ -45,7 +45,7 @@ const projectJsonLd: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
   "name": project.title,
-  "description": project.description.join(' '),
+  "description": project.metaDescription || project.description.join(' '),
   "genre": categoryToGenre[project.category] || project.category,
   "url": `${siteUrl}/work/${project.slug}/`,
   ...(project.label && { "alternateName": project.label }),

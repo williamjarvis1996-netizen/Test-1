@@ -55,9 +55,9 @@ export const projects: Project[] = [
     keywords: ['Hamilton Watches', 'festive campaign', 'Christmas', 'branded content', 'watch film', 'slow motion', 'match-cut transitions', 'Hertfordshire', 'high-speed cameras', 'luxury watches', 'Bailey Smith', 'James Parsons', 'RD Content', 'Will Jarvis'],
     metaDescription: 'Festive branded campaign for Hamilton Watches. Three Christmas Eve storylines shot on high-speed cameras. Produced by Will Jarvis at RD Content.',
     description: [
-      '"The Magic in the Mess": a festive campaign for Hamilton Watches built around the chaos of Christmas Eve. Three overlapping storylines, each anchored by a different watch, stitched together with match-cut transitions and shot on high-speed cameras for slow-motion hero moments.',
-      'Producing at RD Content, Will led the project from concept through delivery, collaborating with director Bailey Smith and DOP James Parsons. He ran a three-day shoot at a manor house in Hertfordshire with two camera units plus a social unit operating simultaneously, managing talent, locations, and the client relationship across multiple approval rounds.',
-      'Delivered five films with full motion graphics, sound design, and colour grade. The film builds on the top-down, locked-on-the-wrist visual language first introduced in "Power Up".',
+      '"The Magic in the Mess" is Hamilton Watches\' festive campaign, set in the chaos of Christmas Eve. Three storylines overlap, each built around a different watch, with match cuts carrying the film from one to the next.',
+      'I wrote and produced it at RD Content, taking it from concept to delivery with director Bailey Smith and DOP James Parsons. The shoot ran for three days at a manor house in Hertfordshire, with two camera units and a social unit working at the same time. We shot on high-speed cameras so the hero moments could play in slow motion. I also looked after talent, locations and the client relationship through several rounds of approvals.',
+      'We delivered five films, each with motion graphics, sound design and a colour grade. The top-down, locked-on-the-wrist look comes from "Power Up", the Hamilton film that introduced it.',
     ],
     featured: true,
   },
@@ -81,9 +81,9 @@ export const projects: Project[] = [
     keywords: ['Hamilton Watches', 'Power Reserve Mechanical 40mm', 'Khaki Field Titanium', 'Ron Mulvey', 'Will Newton', 'Cannes Corporate Media Awards', 'Lens Awards', 'branded content', 'watch film', 'power reserve', 'RD Content', 'Will Jarvis'],
     metaDescription: 'Launch film for the Hamilton Power Reserve Mechanical 40mm. Gold at the Cannes Corporate Media & TV Awards 2026. Produced at RD Content.',
     description: [
-      'Launch film for the Hamilton Power Reserve Mechanical 40mm, built around the watch\'s power reserve indicator shown directly on the dial. Introduced the top-down, locked-on-the-wrist visual language that became a signature of Hamilton Watches\' branded content.',
-      'Working as Creative Producer at RD Content, Will managed post-production, overseeing the edit, colour grade, sound design, and motion graphics pipeline. He worked with shooting producer Will Newton and director Ron Mulvey to build the film\'s energy metaphor around the power reserve concept.',
-      'Gold at the Cannes Corporate Media & TV Awards 2026 for Product and Launch Videos, and shortlisted for Best Creative Execution at the Lens Awards 2027. The visual language established here carried directly into the later festive campaign.',
+      '"Power Up" launched the Hamilton Power Reserve Mechanical 40mm, a watch that shows its power reserve on the dial. The film is built around that indicator. It also introduced the top-down, locked-on-the-wrist look that became a signature of Hamilton\'s branded content.',
+      'I ran post-production as Creative Producer at RD Content: the edit, colour grade, sound design and motion graphics. Shooting producer Will Newton, director Ron Mulvey and I built the film\'s energy metaphor around the power reserve.',
+      'The film won Gold at the Cannes Corporate Media & TV Awards 2026 for Product and Launch Videos, and it is shortlisted for Best Creative Execution at the Lens Awards 2027. Its look carried straight into the festive campaign that followed.',
     ],
     awards: [
       'Gold at the Cannes Corporate Media & TV Awards 2026 (Product and Launch Videos)',
@@ -115,9 +115,9 @@ export const projects: Project[] = [
     keywords: ['Hamilton Watches', 'Khaki Field Bronze', 'Khaki Field King', 'Khaki Field Power Reserve', 'Into the Wild', 'Ron Mulvey', 'Angus Steele', 'Wales', 'branded content', 'watch film', 'outdoor', 'adventure', 'RD Content', 'Will Jarvis'],
     metaDescription: 'Three-part branded series for Hamilton Watches Khaki Field collection. Shot across rural Wales. Produced by Will Jarvis at RD Content.',
     description: [
-      'Three-part branded series for three Hamilton Khaki Field watches, leaning into the brand\'s adventurous heritage and the Khaki Field\'s identity as an outdoor tool built for rough terrain. Shot across rural Wales with a visual language rooted in natural light and rugged countryside.',
-      'Producing at RD Content, Will led the series alongside director Ron Mulvey, managing a three-day location shoot across remote Welsh countryside. He worked closely with DOP Angus Steele to shape a visual approach that matched the Khaki Field\'s character.',
-      'Delivered as a three-film series to Hamilton with full post-production managed through to sign-off.',
+      '"Into the Wild" is a three-part series for three Hamilton Khaki Field watches. The Khaki Field is an outdoor tool built for rough terrain, and adventure runs through Hamilton\'s heritage, so we took the watches to rural Wales and shot in natural light against rugged countryside.',
+      'I produced the series at RD Content with director Ron Mulvey, running a three-day location shoot across remote Welsh countryside. DOP Angus Steele and I worked closely on a look that suited the Khaki Field\'s character.',
+      'We delivered three films to Hamilton, and I managed post-production through to sign-off.',
     ],
     featured: true,
   },
@@ -147,9 +147,9 @@ export const projects: Project[] = [
     keywords: ['Booking.com', 'Traveller Review Awards', 'TRA 2026', 'Where Hospitality Begins', 'Hoxton', 'hospitality', 'travel', 'branded content', 'real partners', 'hero film', 'spotlight film', 'social content', 'MUSE Awards', 'Cannes Corporate Media & TV Awards', 'EVCOM Awards', 'US International Awards', 'Creativepool Annual', 'Lens Awards', '1st AD', 'co-producer', 'RD Content', 'Will Jarvis'],
     metaDescription: 'Booking.com Traveller Review Awards 2026 campaign. Eight awards including EVCOM Gold, Cannes Corporate Silver and four MUSE Awards. Produced at RD Content.',
     description: [
-      'Booking.com\'s 14th annual Traveller Review Awards campaign, celebrating 1.81 million partners across 221 countries. The hero film, "Where Hospitality Begins," moved the campaign toward human storytelling with real award-winning partners rather than professional talent.',
-      'Working at RD Content, Will co-produced and served as 1st AD, managing the shoot schedule and floor on set across multiple locations with real contributors. He helped shape the campaign\'s channel strategy and deliverables.',
-      'Delivered a hero film, social-native content, a stills campaign, and owned-channel creative. The campaign has won eight awards, including Gold at the EVCOM London Live and Film Awards, Silver at the Cannes Corporate Media & TV Awards, and four MUSE Creative Awards including three Platinum. Shortlisted for the Lens Awards 2027.',
+      'Booking.com\'s 14th annual Traveller Review Awards celebrated 1.81 million partners across 221 countries. For the hero film, "Where Hospitality Begins", the campaign turned to human storytelling, with real award-winning partners on screen in place of professional talent.',
+      'I co-produced at RD Content and was 1st AD on set, running the schedule and the floor across several locations with real contributors. I also helped shape the campaign\'s channel strategy and deliverables.',
+      'We delivered a hero film, social content, a stills campaign and creative for Booking.com\'s own channels. The campaign has won eight awards, including Gold at the EVCOM London Live and Film Awards, Silver at the Cannes Corporate Media & TV Awards and four MUSE Creative Awards, three of them Platinum. It is also shortlisted for the Lens Awards 2027.',
     ],
     awards: [
       'Gold at the EVCOM London Live and Film Awards 2026 (Best Films in a Digital Campaign)',
@@ -184,9 +184,9 @@ export const projects: Project[] = [
     keywords: ['Chelsea FC', 'DAMAC Properties', 'Chelsea Residences', 'Matchday in the Sky', 'Metaverse', 'Cole Palmer', 'Enzo Fernandez', 'Moises Caicedo', 'Wesley Fofana', 'Trevoh Chalobah', 'branded content', 'football', 'Premier League', 'FocusFrame', 'VFX', 'green screen', 'skydiving', 'VR', 'Dubai', 'RD Content', 'Will Jarvis'],
     metaDescription: 'Three branded films for Chelsea FC x DAMAC Properties featuring Cole Palmer, Enzo Fernandez, and Moises Caicedo. Produced at RD Content.',
     description: [
-      'Three ads for Chelsea Residences by DAMAC Properties: the hero spot "Matchday in the Sky" and two "Metaverse" comedy films featuring Chelsea FC players Cole Palmer, Enzo Fernandez, Moises Caicedo, Wesley Fofana, and Trevoh Chalobah. A campaign built around a floating pitch concept, skydiving sequences, and VR locker room comedy.',
-      'Producing at RD Content, Will ran a two-day studio shoot with two units operating simultaneously. One built the Matchday platform sequences with football-talented body doubles while the other shot green-screen for the Metaverse films. He managed tight talent windows, with Chelsea FC players available for just 15 minutes each.',
-      'VFX coordinated with FocusFrame. Final campaign delivered to DAMAC across multiple formats.',
+      'DAMAC Properties\' campaign for Chelsea Residences is three ads: the hero spot, "Matchday in the Sky", and two "Metaverse" comedy films. Between them they take in a floating pitch, skydiving and a VR locker room.',
+      'Chelsea FC players Cole Palmer, Enzo Fernandez, Moises Caicedo, Wesley Fofana and Trevoh Chalobah feature, and each was available for 15 minutes. I produced the campaign at RD Content, running a two-day studio shoot with two units working at the same time. One built the Matchday platform sequences with body doubles who could really play football, while the other shot green screen for the Metaverse films.',
+      'I coordinated the VFX with FocusFrame, and we delivered the campaign to DAMAC in multiple formats.',
     ],
   },
   {
@@ -214,9 +214,9 @@ export const projects: Project[] = [
     keywords: ['Fora Travel', 'Fora at Five', 'fifth anniversary', 'Sam McMullen', 'Ewan Thomas', 'James Parsons', 'Ravi Chauhan', 'Palermo', 'Sicily', 'Villa Igiea', 'Teatro Massimo', 'Capo Market', 'travel advisor', 'branded content', 'London', 'RD Content', 'Will Jarvis'],
     metaDescription: 'Hero brand film for Fora Travel\'s fifth anniversary. Shot across London and Palermo, Sicily. Produced by Will Jarvis at RD Content.',
     description: [
-      'Hero brand film marking Fora Travel\'s fifth anniversary, telling the story of a family returning to Palermo for a 50th wedding anniversary curated by their Fora travel advisor. Shot across two countries at locations including Villa Igiea, Teatro Massimo, Capo Market, Piazza Bellini, and San Saverio church.',
-      'Producing at RD Content, Will led the film end to end, coordinating London studio shoots for the advisor sequences and three days of location work across Palermo in Sicily with a London and local crew. He worked with director Sam McMullen and DOP James Parsons.',
-      'Delivered to Fora as their hero brand film, with full post-production including a split-screen VFX sequence managed through to final delivery. Will has since produced further work for Fora, including their UK introductory film for new Fora advisors entering the British market.',
+      '"Fora at Five" is the hero brand film for Fora Travel\'s fifth anniversary. It follows a family returning to Palermo for a 50th wedding anniversary, a trip put together by their Fora travel advisor.',
+      'I produced the film from start to finish at RD Content, working with director Sam McMullen and DOP James Parsons. We shot in two countries. The advisor sequences were studio shoots in London. Palermo was three days of location work with a London and local crew, at locations including Villa Igiea, Teatro Massimo, Capo Market, Piazza Bellini and San Saverio church.',
+      'Post-production included a split-screen VFX sequence, and I managed it through to final delivery. I have since produced more work for Fora, including their UK introductory film for new advisors entering the British market.',
     ],
     awards: [
       'Shortlisted for the Lens Awards 2027, Best Use of Video from the Sport, Travel, Leisure and Tourism Sector (result February 2027)',
@@ -237,9 +237,9 @@ export const projects: Project[] = [
     keywords: ['Manchester City FC', 'Ohana', 'Yas Residences', 'Yas Island', 'Abu Dhabi', 'MCFC', 'branded content', '3D render', 'live action', 'football', 'Premier League', 'RD Content'],
     metaDescription: 'Launch film for Manchester City Yas Residences by Ohana. Live-action and 3D renders shot in Manchester and Abu Dhabi. Produced at RD Content.',
     description: [
-      'Launch film for Manchester City Yas Residences by Ohana, a $4.1 billion waterfront development in Abu Dhabi. Blends live-action footage of Manchester City players with 3D-rendered environments, inviting viewers to explore Ohana\'s new waterfront residences on Yas Island.',
-      'Producing at RD Content, Will led the project across three phases: location work at Manchester City\'s training facilities, live-action sequences in Abu Dhabi, and oversight of 3D-rendered assets. He coordinated player availability, crew across two countries, and the compositing of 3D renders into the final film.',
-      'The finished film positioned the development within the global Manchester City brand, bridging real and virtual environments for the launch campaign.',
+      'Manchester City Yas Residences by Ohana is a $4.1 billion waterfront development on Yas Island in Abu Dhabi. Its launch film mixes live-action footage of Manchester City players with 3D-rendered environments and invites viewers to explore the new residences.',
+      'I produced it at RD Content in three phases: location work at Manchester City\'s training facilities, live-action sequences in Abu Dhabi, and the 3D-rendered assets, which I oversaw. That meant coordinating player availability, crew in two countries and the compositing of the renders into the final film.',
+      'The finished film ties the development to the global Manchester City brand and moves between real and rendered environments throughout.',
     ],
   },
   {
@@ -258,9 +258,9 @@ export const projects: Project[] = [
     keywords: ['Aortic', 'short film', 'Macauley Keeper', 'Niamh Marie Smith', 'Rob Knox London Film Festival', 'Best Performance', 'drama', 'British film', 'London', 'screenwriter', 'London Library', 'Emerging Writers Programme', 'From the Silence of the Stacks'],
     metaDescription: 'Award-winning short film written by Will Jarvis. Winner of Best Performance at the Rob Knox London Film Festival 2025. Starring Macauley Keeper.',
     description: [
-      'Short film about a man who retreats to a hospital broom closet to leave a voice note to an old friend. A story about self-acceptance, the weight of time, and the courage to keep moving forwards.',
-      'Will wrote the screenplay and co-produced, bringing it to director Niamh Marie Smith. Shot in November 2023 with Macauley Keeper in the lead role as Jack.',
-      'World premiere at Picturehouse Central. Macauley Keeper won the Jury Award for Best Performance at the Rob Knox London Film Festival 2025. The screenplay is published in From the Silence of the Stacks, New Voices Rise, the London Library Emerging Writers Programme anthology.',
+      'A man shuts himself in a hospital broom closet to leave a voice note for an old friend. "Aortic" is a short film about self-acceptance, the weight of time and the courage to keep moving forwards.',
+      'I wrote the screenplay, took it to director Niamh Marie Smith and co-produced. We shot in November 2023 with Macauley Keeper in the lead role as Jack.',
+      'The film had its world premiere at Picturehouse Central. Macauley Keeper won the Jury Award for Best Performance at the Rob Knox London Film Festival 2025, and the screenplay is published in From the Silence of the Stacks, New Voices Rise, the London Library Emerging Writers Programme anthology.',
     ],
     awards: [
       'Jury Award for Best Performance (Macauley Keeper) at the Rob Knox London Film Festival 2025',
@@ -279,9 +279,9 @@ export const projects: Project[] = [
     keywords: ['Steaks', 'comedy short', 'short film', 'Abi Clark', 'Jake Bhardwaj', 'Ste Hinde', 'script editor', 'script supervisor', 'London', 'British film'],
     metaDescription: 'Comedy short film directed by Ste Hinde, starring Abi Clark and Jake Bhardwaj. Will Jarvis served as script editor and script supervisor.',
     description: [
-      'Comedy short starring Abi Clark and Jake Bhardwaj, directed by Ste Hinde, whose credits span branded content for Google, Apple, Pepsi, and Barclays, with comedy shorts screened at London Independent Film Festival and Barnes Film Festival.',
-      'Will served as script editor and script supervisor. He worked with Ste to tighten the comedy and sharpen the story structure, then tracked continuity on set across dialogue, props, and blocking.',
-      'Ste Hinde is the winner of a National RTS Award for his documentary Confido.',
+      '"Steaks" is a comedy short starring Abi Clark and Jake Bhardwaj and directed by Ste Hinde.',
+      'I was script editor and script supervisor. Before the shoot I worked with Ste to tighten the comedy and sharpen the story structure. On set I tracked continuity across dialogue, props and blocking.',
+      'Ste\'s credits include branded content for Google, Apple, Pepsi and Barclays, and his comedy shorts have screened at London Independent Film Festival and Barnes Film Festival. He won a National RTS Award for his documentary Confido.',
     ],
   },
   {
@@ -310,9 +310,9 @@ export const projects: Project[] = [
     keywords: ['Dinner Diamonds and Death', 'short film', 'psychological thriller', 'non-linear', 'London', 'crime', 'criminal underworld', 'Will Jarvis', 'Sean Nwachukwu', 'Adam Sorrell', 'Nina Agathou', 'Alice Motta', 'Duane C Tucker', 'Sam Mazlow', 'Harry Clarke', 'Helen Laurens', 'Christina Boleat', 'Zayd Choudhry', 'Gravesend', 'Chadwell Heath', 'British film'],
     metaDescription: 'Non-linear psychological thriller directed by Will Jarvis, starring Nina Agathou and Alice Motta. Currently in post-production.',
     description: [
-      'Non-linear psychological thriller set in London\'s criminal underworld, starring Nina Agathou, Alice Motta, Duane C Tucker, Sam Mazlow, Harry Clarke, Helen Laurens, and Benjy Abu. A fractured structure moves between timelines as the audience pieces together the puzzle alongside the characters, set behind closed doors where the danger follows you inside.',
-      'Will wrote the script with Sean Nwachukwu and Adam Sorrell, and directed, shooting across London, Gravesend, and Chadwell Heath. He conceived the film as a departure from the typical London skyline crime aesthetic, grounding the story in interiors rather than cityscapes. Produced by Sean Nwachukwu with Christina Boleat as executive producer and production designer.',
-      'Currently in post-production, with picture lock complete and the colour grade under way.',
+      '"Dinner, Diamonds and Death" is a non-linear psychological thriller set in London\'s criminal underworld. The story moves between timelines, and the audience pieces the puzzle together alongside the characters.',
+      'I directed, and wrote the script with Sean Nwachukwu and Adam Sorrell. I wanted to get away from the London skyline that crime films usually lean on, so the story stays behind closed doors, where the danger follows you inside. We shot across London, Gravesend and Chadwell Heath. Sean produced, and Christina Boleat was executive producer and production designer.',
+      'The cast is Nina Agathou, Alice Motta, Duane C Tucker, Sam Mazlow, Harry Clarke, Helen Laurens and Benjy Abu. The film is in post-production: picture is locked and the colour grade is under way.',
     ],
     featured: true,
   },
@@ -328,9 +328,9 @@ export const projects: Project[] = [
     keywords: ['Break A Leg', 'dark comedy', 'thriller', 'TV series', 'TV development', 'Netflix', 'ITV', 'Hager Moss', 'GGG', 'Gary Got Got', 'SERIENCAMP', 'Soho', 'London', 'screenwriter', 'pilot script'],
     metaDescription: 'Dark comedy thriller TV series created by Will Jarvis. 6 x 30 min. In development with Netflix, ITV, and Hager Moss.',
     description: [
-      '6 x 30 minute dark comedy thriller. When a struggling acting student takes a job chopping up corpses, her talent dramatically improves. The series follows Riley across Soho, Tower Hamlets, and Docklands as she rises through drama school while sinking deeper into her aunt\'s criminal operation.',
-      'Will created the series with Moritz Matzmorr and Naala Vanslembrouck as part of the writing collective GGG (Gary Got Got). He adapted it from a German-language project into an English-language original, wrote the full pilot script, outlined all six episodes, and built the pitch deck.',
-      'Presented at SERIENCAMP UK in January 2024. Currently in development.',
+      'A struggling acting student takes a job chopping up corpses, and her acting dramatically improves. "Break A Leg" is a 6 x 30 minute dark comedy thriller that follows Riley across Soho, Tower Hamlets and Docklands as she rises through drama school and sinks deeper into her aunt\'s criminal operation.',
+      'I created the series with Moritz Matzmorr and Naala Vanslembrouck as part of the writing collective GGG (Gary Got Got). It started as a German-language project, which I adapted into an English-language original. I wrote the full pilot script, outlined all six episodes and built the pitch deck.',
+      'The series was presented at SERIENCAMP UK in January 2024 and is in development.',
     ],
     featured: true,
   },
@@ -346,9 +346,9 @@ export const projects: Project[] = [
     keywords: ['Brain Drain', 'apocalyptic comedy', 'adventure comedy', 'TV series', 'TV development', 'Fandango Productions', 'GGG', 'Gary Got Got', 'Blackpool', 'political satire', 'screenwriter', 'optioned'],
     metaDescription: 'Apocalyptic adventure comedy TV series co-created by Will Jarvis. 6 x 25 min. Optioned by Fandango Productions.',
     description: [
-      '6 x 25 minute apocalyptic adventure comedy. Three government interns must navigate incompetent politicians and brain-controlling fungi to save the undead, and possibly the world. Set in a decrepit Home Office branch on the Blackpool seaside where disaster moves faster than government ever could.',
-      'Will co-created the series with Moritz Matzmorr and Naala Vanslembrouck as part of GGG (Gary Got Got). He built the world from scratch, blending political satire, workplace absurdism, and surreal institutional logic described in development as "Terry Gilliam\'s Brazil vibes."',
-      'Optioned by Fandango Productions.',
+      'Three government interns must get past incompetent politicians and brain-controlling fungi to save the undead, and possibly the world. "Brain Drain" is a 6 x 25 minute apocalyptic adventure comedy set in a decrepit Home Office branch on the Blackpool seaside, where disaster moves faster than government ever could.',
+      'I co-created the series with Moritz Matzmorr and Naala Vanslembrouck as part of GGG (Gary Got Got). I built the world from scratch, mixing political satire, workplace absurdism and surreal institutional logic. In development it was described as having "Terry Gilliam\'s Brazil vibes."',
+      'Fandango Productions optioned the series.',
     ],
     featured: true,
   },
@@ -364,9 +364,9 @@ export const projects: Project[] = [
     keywords: ['The Clockwork Arms', 'theatre', 'immersive', 'time travel', 'London history', 'sold out', 'playwright', 'Distracted Rat Productions', 'new writing', 'fringe theatre'],
     metaDescription: 'Time-travelling pub play written and directed by Will Jarvis. Sold out its run. Produced by Distracted Rat Productions.',
     description: [
-      'A group of friends stumble into a pub that travels through time. The Clockwork Arms pulls its inhabitants through five periods of London\'s history, forcing them to confront their past and decide what to do with their own time.',
-      'Will wrote and directed, guiding the cast through five distinct eras, each with its own London, its own language, and its own stakes. He used the time-travelling pub as a device for reckoning with the city\'s layered history, and with the characters\' own.',
-      'Sold out its run. Hana Jarrah as Maya, Joel Coussins as The Bartender. Produced by Laura Aiton and Adam Porrett.',
+      'A group of friends stumble into a pub that travels through time. The Clockwork Arms pulls them through five periods of London\'s history, and they have to confront their past and decide what to do with their own time.',
+      'I wrote and directed. Each of the five eras has its own London, its own language and its own stakes, and I guided the cast through all of them. The time-travelling pub was my way of reckoning with the city\'s layered history, and with the characters\' own.',
+      'The run sold out. Hana Jarrah played Maya and Joel Coussins played The Bartender. Laura Aiton and Adam Porrett produced.',
     ],
   },
   {
@@ -381,9 +381,9 @@ export const projects: Project[] = [
     keywords: ['The Emoji Project', 'Camden Fringe', 'anthology', 'new writing', 'theatre', 'sold out', 'Hen and Chickens Theatre', 'Distracted Rat Productions', 'intergenerational', 'short plays'],
     metaDescription: 'Intergenerational anthology of new writing for Camden Fringe. Sold out its run. Created and produced by Will Jarvis.',
     description: [
-      'Anthology of new writing for Camden Fringe under Distracted Rat Productions. An intergenerational collection of short plays, each written in response to a single emoji, with contributors ranging in age from 11 to 75.',
-      'Will created the format, wrote one of the plays, and produced the run, commissioning writers including sean wai keung, Tilney Brune, James Aldred, Jalice Corral, and Alastair Gibbons. He managed production across three nights at the Hen and Chickens Theatre in August 2021.',
-      'Sold out its run. Reviewers described it as making "you giggle and think in the same breath." Directed by Susie MacDonald, Gabriel Harris, and Annys Whyatt.',
+      '"The Emoji Project" is an anthology of short plays, each written in response to a single emoji. The contributors ranged in age from 11 to 75, and we staged it at Camden Fringe as Distracted Rat Productions.',
+      'I created the format, wrote one of the plays and produced the run. I commissioned writers including sean wai keung, Tilney Brune, James Aldred, Jalice Corral and Alastair Gibbons, and managed production across three nights at the Hen and Chickens Theatre in August 2021.',
+      'The run sold out. Reviewers described it as making "you giggle and think in the same breath." Susie MacDonald, Gabriel Harris and Annys Whyatt directed.',
     ],
   },
   {
@@ -406,9 +406,9 @@ export const projects: Project[] = [
     keywords: ['Chuggington', 'Ludorum', "children's TV", 'animation', 'marketing', 'CBeebies', 'BBC', 'Disney Channel', 'sales', 'London', 'Sarah Ball'],
     metaDescription: "Sales and marketing at Ludorum, the studio behind Chuggington. 174 episodes across CBeebies, Disney Channel, and international broadcasters.",
     description: [
-      "Sales and marketing assistant at Ludorum plc, the British studio behind Chuggington, an animated children's TV series created by Sarah Ball. First broadcast on CBeebies in 2008, the show ran for six series and 174 episodes, airing internationally on Disney Channel, Super RTL, TF1, ABC Australia, and Fuji TV.",
-      "Will joined Ludorum straight out of university as his first industry role, reporting to the Managing Director. He supported the creation of sales materials and collation of data from multiple departments, maintained social media activity, and assisted the Head of Marketing with localised marketing plans and presentations for international broadcast partners.",
-      "Ludorum was founded in 2005 by former HIT Entertainment executives. Chuggington was the studio's flagship property, with a global licensing and merchandising programme spanning toys, publishing, and live events. The franchise was later acquired by Herschend Studios.",
+      'My first job in the industry was at Ludorum plc, the British studio behind Chuggington, the animated children\'s TV series created by Sarah Ball.',
+      'I joined straight out of university as sales and marketing assistant, reporting to the Managing Director. I helped create sales materials, collated data from several departments and kept the social media running. I also helped the Head of Marketing with localised marketing plans and presentations for international broadcast partners.',
+      'Chuggington first aired on CBeebies in 2008 and ran for six series and 174 episodes, with international broadcasts on Disney Channel, Super RTL, TF1, ABC Australia and Fuji TV. It was the flagship property of Ludorum, which former HIT Entertainment executives founded in 2005, and it had a global licensing and merchandising programme covering toys, publishing and live events. The franchise was later acquired by Herschend Studios.',
     ],
   },
   {
@@ -430,9 +430,9 @@ export const projects: Project[] = [
     keywords: ['Vidi Guides', 'audio tours', 'walking tours', 'GPS', 'Walt Disney', 'Hilton Hotels', 'Lonely Planet', 'Culture Trip', 'London', 'Paris', 'New York', 'travel', 'content production', 'digital media'],
     metaDescription: '100+ GPS-triggered audio tours across 17 cities. Clients included Walt Disney, Hilton Hotels, and Lonely Planet. Led by Will Jarvis.',
     description: [
-      '100+ GPS-triggered audio walking tours across 17 cities and 7 countries, produced over four years at Vidi Guides. Cities included London, Paris, Cambridge, Oxford, Edinburgh, New York, Singapore, Rome, and Venice.',
-      'Will led content and production, managing the full pipeline from scripting and voice casting to location research and production management across dozens of simultaneous tours.',
-      'Clients included Walt Disney, Hilton Hotels, Lonely Planet, and Culture Trip.',
+      'Vidi Guides makes GPS-triggered audio walking tours. Over four years there we produced more than 100 of them across 17 cities in 7 countries, including London, Paris, Cambridge, Oxford, Edinburgh, New York, Singapore, Rome and Venice.',
+      'I led content and production. That covered the whole pipeline, from scripting and voice casting to location research and production management, with dozens of tours in progress at once.',
+      'Clients included Walt Disney, Hilton Hotels, Lonely Planet and Culture Trip.',
     ],
   },
 ];
