@@ -70,7 +70,7 @@ public/
 2. **Image strip carousel**: Horizontally scrolling project thumbnails (380px wide, 200px on phones, 16:9 aspect ratio), in `carouselOrder`. Most are looping clips, played from `video/strip/`. CSS animation with duplicated items for infinite scroll. Supports drag-to-scroll and wheel-to-scroll.
 3. **Discipline text**: "Creative Producer & Scriptwriter" right-aligned below the strip
 4. **CTA**: "Get in touch" and "A bit about me" links
-5. **Brands**: "Brands I've worked with" label above a centred, wrapping row of brand logos (the `brands` list at the top of `index.astro`; files in `public/images/brands/`). Logos are shown in one colour through the `--logo-filter` token; the two club crests are greyscale instead. A brand with no logo file is set as text: Culture Trip stays as text, Will's choice on 24 December 2026, as no good logo file could be found (the Fora wordmark is a PNG, from the brand files in Will's Drive). Scroll-triggered reveal animation.
+5. **Brands**: "Brands I've worked with" label above an even grid of the fifteen brands, five across (three across on tablets and phones), each logo centred in its cell (the `brands` list at the top of `index.astro`; files in `public/images/brands/`). Logos are shown in one colour through the `--logo-filter` token; the two club crests are greyscale instead. A brand with no logo file is set as text: Culture Trip stays as text, Will's choice on 24 December 2026, as no good logo file could be found (the Fora wordmark is a PNG, from the brand files in Will's Drive). Scroll-triggered reveal animation.
 6. **Selected work**: six small project cards (`compact`, three across; two across on tablets and phones), from the top of `carouselOrder`, linking to all work
 
 ## Project Categories
