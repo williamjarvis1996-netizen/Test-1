@@ -342,7 +342,7 @@ export const projects: Project[] = [
     title: 'Brain Drain',
     category: 'tv',
     year: 'Spring 2023',
-    role: 'Writer',
+    role: 'Co-Creator / Writer',
     num: '12',
     image: 'images/brain-drain.webp',
     keywords: ['Brain Drain', 'apocalyptic comedy', 'adventure comedy', 'TV series', 'TV development', 'Fandango Productions', 'GGG', 'Gary Got Got', 'Blackpool', 'political satire', 'screenwriter', 'optioned'],
