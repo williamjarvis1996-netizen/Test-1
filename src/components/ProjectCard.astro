@@ -20,7 +20,7 @@ const name = project.label || project.title;
     {video ? (
       <video class="card-photo" poster={`/${getThumb(project.image!)}`} aria-hidden="true" tabindex="-1" muted loop playsinline preload="none" data-loop>
         {/* Phones get the 640px copy: a card there is under 400px wide. */}
-        <source src={`/${getStripVideo(project.image)}`} media="(max-width: 599px)" type="video/mp4" />
+        <source src={`/${getStripVideo(project.image)}`} media={compact ? '(max-width: 599px), (max-resolution: 1.4dppx)' : '(max-width: 599px)'} type="video/mp4" />
         {/* A half-width card is at most 670px wide, so the 960px copy covers it on tablets, small laptops and standard-density screens. */}
         {!full && <source src={`/${getPhoneVideo(project.image)}`} media={compact ? undefined : '(max-width: 1199px), (max-resolution: 1.4dppx)'} type="video/mp4" />}
         {/* A compact card is at most 430px wide, so the 960px copy is enough on every screen. */}

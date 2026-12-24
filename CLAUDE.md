@@ -19,7 +19,7 @@ src/
   content/projects.ts             # All project data (title, client, category, description, awards, images)
   layouts/Base.astro              # Site layout with header nav, footer, global styles
   pages/
-    index.astro                   # Homepage: hero, image strip carousel, clients, CTA
+    index.astro                   # Homepage: hero with image strip, CTA, brands, selected work
     about.astro                   # About page
     contact.astro                 # Contact page
     privacy.astro                 # Privacy page
@@ -36,7 +36,7 @@ public/
     share/                        # 1200x630 JPG link-preview card per project, named by slug
     brands/                       # Brand logos for the homepage (SVG from Wikimedia Commons; Fora is a PNG)
   video/                          # Looping project clips (.mp4), full size
-    strip/                        # 640px copies: homepage strip, and project cards on phones
+    strip/                        # 640px copies: homepage strip, project cards on phones, and the small homepage cards on standard-density screens
     phone/                        # 960px copies: project page hero on phones; half-width project cards on tablets, small laptops and standard-density screens
 ```
 
