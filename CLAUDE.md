@@ -34,7 +34,7 @@ public/
     thumbs/                       # Poster still for each looping clip
     strip/                        # 760px copies of stills and posters, for the homepage strip
     share/                        # 1200x630 JPG link-preview card per project, named by slug
-    brands/                       # Brand logos (SVG) for the homepage, from Wikimedia Commons
+    brands/                       # Brand logos for the homepage (SVG from Wikimedia Commons; Fora is a PNG)
   video/                          # Looping project clips (.mp4), full size
     strip/                        # 640px copies: homepage strip, and project cards on phones
     phone/                        # 960px copies: project page hero on phones; half-width project cards on tablets, small laptops and standard-density screens
@@ -70,7 +70,7 @@ public/
 2. **Image strip carousel**: Horizontally scrolling project thumbnails (380px wide, 200px on phones, 16:9 aspect ratio), in `carouselOrder`. Most are looping clips, played from `video/strip/`. CSS animation with duplicated items for infinite scroll. Supports drag-to-scroll and wheel-to-scroll.
 3. **Discipline text**: "Creative Producer & Scriptwriter" right-aligned below the strip
 4. **CTA**: "Get in touch" and "A bit about me" links
-5. **Brands**: "Brands I've worked with" label above a centred, wrapping row of brand logos (the `brands` list at the top of `index.astro`; files in `public/images/brands/`). Logos are shown in one colour through the `--logo-filter` token; the two club crests are greyscale instead. A brand with no logo file is set as text: Fora Travel and Culture Trip still need logo files. Scroll-triggered reveal animation.
+5. **Brands**: "Brands I've worked with" label above a centred, wrapping row of brand logos (the `brands` list at the top of `index.astro`; files in `public/images/brands/`). Logos are shown in one colour through the `--logo-filter` token; the two club crests are greyscale instead. A brand with no logo file is set as text: Culture Trip still needs a logo file (the Fora wordmark is a PNG, from the brand files in Will's Drive). Scroll-triggered reveal animation.
 6. **Selected work**: six small project cards (`compact`, three across; two across on tablets and phones), from the top of `carouselOrder`, linking to all work
 
 ## Project Categories

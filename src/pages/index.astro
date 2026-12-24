@@ -46,13 +46,13 @@ const breadcrumbs = [
 /** Brands, in display order. `height` is each logo's display height in px, set by eye so they carry equal weight;
  *  `width` follows from the file's own ratio. A brand with no `file` is set as text until its logo is added to
  *  public/images/brands/. Crests keep their detail (greyscale) instead of being flattened to one colour. */
-const brands: { name: string; file?: string; width?: number; height?: number; crest?: boolean }[] = [
+const brands: { name: string; file?: string; ext?: 'png'; width?: number; height?: number; crest?: boolean }[] = [
   { name: 'Formula 1', file: 'f1', width: 88, height: 22 },
   { name: 'Manchester City FC', file: 'mancity', width: 52, height: 52, crest: true },
   { name: 'Chelsea FC', file: 'chelsea', width: 52, height: 52, crest: true },
   { name: 'Booking.com', file: 'booking', width: 112, height: 19 },
   { name: 'Hamilton Watches', file: 'hamilton', width: 128, height: 34 },
-  { name: 'Fora Travel' },
+  { name: 'Fora Travel', file: 'fora', ext: 'png', width: 78, height: 24 },
   { name: 'DAMAC Properties', file: 'damac', width: 98, height: 13 },
   { name: 'Walt Disney', file: 'disney', width: 178, height: 27 },
   { name: 'Hilton Hotels', file: 'hilton', width: 66, height: 50 },
@@ -162,7 +162,7 @@ const brands: { name: string; file?: string; width?: number; height?: number; cr
             {b.file ? (
               <img
                 class:list={['brand', { 'brand-crest': b.crest }]}
-                src={`/images/brands/${b.file}.svg`}
+                src={`/images/brands/${b.file}.${b.ext ?? 'svg'}`}
                 alt={b.name}
                 width={b.width}
                 height={b.height}
