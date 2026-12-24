@@ -152,12 +152,24 @@ function isActive(href: string): boolean {
 
     <script is:inline>try{const t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch{}</script>
 
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-CBEFPXH6LV"></script>
+    <!-- Analytics. Not loaded when the browser sends Global Privacy Control or Do Not Track,
+         or when the visitor has turned it off on the Privacy page. Advertising features stay off. -->
     <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-CBEFPXH6LV');
+      (function () {
+        var id = 'G-CBEFPXH6LV';
+        var off = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
+        try { if (localStorage.getItem('analytics') === 'off') off = true; } catch (e) {}
+        if (off) { window['ga-disable-' + id] = true; return; }
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+        gtag('js', new Date());
+        gtag('config', id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+        document.head.appendChild(s);
+      })();
     </script>
   </head>
   <body>
