@@ -25,6 +25,7 @@ src/
     contact.astro                 # Contact page
     privacy.astro                 # Privacy page
     404.astro                     # Not-found page
+    llms.txt.ts                   # Plain-text summary of the site for AI assistants, built from projects.ts and person.ts
     ddd.astro                     # Standalone colour grading deck for Dinner, Diamonds and Death (own styles and fonts, noindex)
     work/index.astro              # Work listing page (filterable by category)
     work/[slug].astro             # Individual project detail pages (full-width clip hero; small or odd-shaped media listed in `framed` sit in a frame)
@@ -110,7 +111,8 @@ Every project has an image. In `projects.ts` an `image` ending in `.gif` is only
 - Nav links turn red on hover using `color: var(--color-accent)`.
 - The site has both light and dark theme support via `prefers-color-scheme` and `data-theme` attributes.
 - Google Analytics is loaded by one inline script in `Base.astro`. It is skipped when the browser sends Global Privacy Control or Do Not Track, or when the visitor has used the switch on the Privacy page (`localStorage` key `analytics` set to `off`). Advertising features are off. There is no consent banner.
-- Search: every indexable page has a unique title and description, a canonical address, a robots tag allowing large previews, and structured data. The Person data lives in `content/person.ts` (add a new public profile to `sameAs` there). Project pages are typed by what they are (`Movie` for films, `TVSeries`, `Play`, otherwise `CreativeWork`) and credit Will by his role: `author` if the role says writer or creator, `director`, `producer`, otherwise `contributor`. On branded work the client is the `sponsor` and RD Content a `producer`. Reviewed 24 December 2026.
+- Search: every indexable page has a unique title and description, a canonical address, a robots tag allowing large previews, and structured data. The Person data lives in `content/person.ts` (add a new public profile to `sameAs` there). Project pages are typed by what they are (`Movie` for films, `TVSeries`, `Play`, otherwise `CreativeWork`) and credit Will by his role: `author` if the role says writer or creator, `director`, `producer`, otherwise `contributor`. On branded work the client is the `sponsor` and RD Content a `producer`. Reviewed 24 December 2026 (Lighthouse on a phone: SEO 100, accessibility 100, performance 97 to 100).
+- Icons: `public/favicon.ico` and `public/apple-touch-icon.png` are "WJ" in Archivo Black, made by `scripts/make-icons.mjs`. `favicon.svg` is the version browsers use, and follows light and dark.
 - Deploy workflow triggers on push to `main` only. `main` is the default branch.
 
 ## Adding a Project's Media

@@ -409,7 +409,7 @@ export const projects: Project[] = [
       { key: 'Duration', value: 'Feb 2018 to Oct 2018' },
     ],
     keywords: ['Chuggington', 'Ludorum', "children's TV", 'animation', 'marketing', 'CBeebies', 'BBC', 'Disney Channel', 'sales', 'London', 'Sarah Ball'],
-    metaDescription: "Sales and marketing at Ludorum, the studio behind Chuggington. 174 episodes across CBeebies, Disney Channel, and international broadcasters.",
+    metaDescription: "Sales and marketing at Ludorum, the studio behind Chuggington. 174 episodes across CBeebies, Disney Channel and international broadcasters.",
     description: [
       'My first job in the industry was at Ludorum plc, the British studio behind Chuggington, the animated children\'s TV series created by Sarah Ball.',
       'I joined straight out of university as sales and marketing assistant, reporting to the Managing Director. I helped create sales materials, collated data from several departments and kept the social media running. I also helped the Head of Marketing with localised marketing plans and presentations for international broadcast partners.',
