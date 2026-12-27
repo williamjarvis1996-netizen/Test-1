@@ -227,7 +227,7 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
             <img src={`/images/photos/${photo.src}`} alt={photo.alt} width={photo.width} height={photo.height} style={`--ratio: ${(photo.width / photo.height).toFixed(4)}`} loading="lazy" decoding="async" />
           ))}
         </div>
-        <p class="photo-credit">Photographs by {project.photos.by}</p>
+        <p class="photo-credit">{project.photos.items.length > 1 ? 'Photographs' : 'Photograph'} by {project.photos.by}</p>
       </section>
     )}
 

@@ -137,6 +137,10 @@ export const projects: Project[] = [
     num: '04',
     wide: true,
     image: 'images/booking-traveller-review-awards.gif',
+    photos: {
+      by: 'Makiyo Lio',
+      items: [{ src: 'booking-palm-springs.webp', alt: 'A host greets a family arriving by taxi in Palm Springs, a blue Booking.com award propped on their suitcases', width: 2000, height: 1307 }],
+    },
     links: [
       { url: 'https://www.youtube.com/watch?v=A6IfbTf06PU', label: 'Watch Hero Film' },
       { url: 'https://www.youtube.com/watch?v=RVkZrQ3n7Jw', label: 'Watch Hoxton Spotlight' },
@@ -175,6 +179,10 @@ export const projects: Project[] = [
     role: 'Lead Producer',
     num: '05',
     image: 'images/chelsea-damac.gif',
+    photos: {
+      by: 'Joshua Bratt',
+      items: [{ src: 'chelsea-caicedo.webp', alt: 'Moises Caicedo in Chelsea kit, smiling and holding out a blue Chelsea Residences by DAMAC box', width: 1200, height: 1521 }],
+    },
     links: [
       { url: 'https://www.youtube.com/watch?v=5o_azlXU-xc', label: 'Watch Blue Wave' },
       { url: 'https://www.youtube.com/watch?v=SgZhpGc-M1Y', label: 'Watch Cole Palmer in VR' },
