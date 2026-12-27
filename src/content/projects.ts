@@ -50,6 +50,20 @@ export const projects: Project[] = [
     num: '01',
     wide: true,
     image: 'images/hamilton-in-the-midst-of-it.gif',
+    photos: {
+      by: 'Makiyo Lio',
+      items: [
+        { src: 'hamilton-presents.webp', alt: 'A woman kneels by a Christmas tree with an armful of wrapped presents, a Hamilton watch on her wrist', width: 1001, height: 1500 },
+        { src: 'hamilton-popcorn.webp', alt: 'Two hands wearing Hamilton watches reach into a bowl of popcorn', width: 1800, height: 1201 },
+        { src: 'hamilton-box.webp', alt: 'Hands hold a Hamilton box over wrapping paper', width: 1001, height: 1500 },
+        { src: 'hamilton-baking.webp', alt: 'A hand wearing a Hamilton watch presses cookie dough on a floured board', width: 1001, height: 1500 },
+        { src: 'hamilton-ribbon.webp', alt: 'Hands tie red ribbon around a Hamilton box', width: 1800, height: 1201 },
+        { src: 'hamilton-hug.webp', alt: 'A woman laughs as she hugs a stack of presents', width: 1001, height: 1500 },
+        { src: 'hamilton-oven.webp', alt: 'A man covered in flour takes a tray of biscuits out of the oven, a Hamilton watch on his wrist', width: 1001, height: 1500 },
+        { src: 'hamilton-sofa.webp', alt: 'A man in a festive knitted vest asleep on the sofa under a shelf of Christmas stockings', width: 1800, height: 1201 },
+        { src: 'hamilton-popcorn-bowl.webp', alt: 'A hand wearing a blue-dialled Hamilton watch takes a handful of popcorn', width: 1001, height: 1500 },
+      ],
+    },
     links: [{ url: 'https://www.youtube.com/watch?v=I3nuBTHuRHA', label: 'Watch' }],
     details: [
       { key: 'Director', value: 'Bailey Smith' },
@@ -139,7 +153,15 @@ export const projects: Project[] = [
     image: 'images/booking-traveller-review-awards.gif',
     photos: {
       by: 'Makiyo Lio',
-      items: [{ src: 'booking-palm-springs.webp', alt: 'A host greets a family arriving by taxi in Palm Springs, a blue Booking.com award propped on their suitcases', width: 2000, height: 1307 }],
+      items: [
+        { src: 'booking-palm-springs.webp', alt: 'A host greets a family arriving by taxi in Palm Springs, a blue Booking.com award propped on their suitcases', width: 2000, height: 1307 },
+        { src: 'booking-pool.webp', alt: 'A guest throws his arms wide as he sits down at the edge of a pool, with a host behind the garden bar', width: 1001, height: 1500 },
+        { src: 'booking-bedroom.webp', alt: 'A child smiles from behind a pink telephone while a host makes the bed', width: 1800, height: 1201 },
+        { src: 'booking-hosts.webp', alt: 'A family of hosts in their garden, holding their Booking.com award', width: 1800, height: 1201 },
+        { src: 'booking-trophy.webp', alt: 'Four girls in blue football kit celebrate with a trophy under a red evening sky', width: 1800, height: 1201 },
+        { src: 'booking-workshop.webp', alt: 'Three people at work by lamplight in a crowded workshop', width: 1800, height: 1201 },
+        { src: 'booking-hoxton.webp', alt: 'The team at The Hoxton, Downtown LA on the roof terrace with their Booking.com award', width: 1800, height: 1201 },
+      ],
     },
     links: [
       { url: 'https://www.youtube.com/watch?v=A6IfbTf06PU', label: 'Watch Hero Film' },
