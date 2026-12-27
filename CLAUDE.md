@@ -27,7 +27,7 @@ src/
     404.astro                     # Not-found page
     llms.txt.ts                   # Plain-text summary of the site for AI assistants, built from projects.ts and person.ts
     ddd.astro                     # Standalone colour grading deck for Dinner, Diamonds and Death (own styles and fonts, noindex)
-    work/index.astro              # Work listing page (filterable by category)
+    work/index.astro              # Work listing page (projects grouped by category)
     work/[slug].astro             # Individual project detail pages (full-width clip hero; small or odd-shaped media listed in `framed` sit in a frame)
   styles/global.css               # CSS custom properties, resets, typography
 public/
@@ -105,6 +105,7 @@ Every project has an image. In `projects.ts` an `image` ending in `.gif` is only
 
 - Site uses root-relative paths (e.g. `/work/`, `/images/...`). No base path prefix needed. Internal page links end in a slash, matching the built URLs, so they do not redirect.
 - Clips are chosen by screen size with `<source media="(max-width: 599px)">`: phones get the small copies, larger screens the full clip. A new clip needs all three sizes (`video/`, `video/strip/`, `video/phone/`) plus posters in `images/thumbs/` and `images/strip/`.
+- Clips play only while on screen (script at the end of `Base.astro`). WebKit can freeze a clip near its first frame after a quick scroll past it, so a check once a second reloads any clip on screen that says it is playing but has not moved. Chromium and Firefox never need it.
 - Film players on project pages show a YouTube still (`maxresdefault`); per-film exceptions (`posterZoom`, `poster`) live in `filmMeta` in `projects.ts`.
 - Link previews: project pages use `images/share/<slug>.jpg` (still plus title in the site type; made by `scripts/make-share-cards.mjs`, not at build time) and fall back to the project's still when that file is missing. Every other page uses `images/share-card.png`.
 - The strip carousel duplicates all items in the track for seamless infinite scrolling via CSS `translateX(-50%)`.
@@ -132,6 +133,7 @@ Every project has an image. In `projects.ts` an `image` ending in `.gif` is only
 - `brands-grid.cjs`: the brands grid at five screen sizes
 - `home-weight.cjs`: what the live homepage downloads at three screen types
 - `analytics.cjs`: the analytics switch (loads by default, off and on from the Privacy page, off when the browser sends a privacy signal)
+- `webkit-clips.py` (Python): whether every clip plays in WebKit, Safari's engine, after a quick scroll. 97 of 97 on 27 December 2026
 
 Cloud sessions can only reach hosts on the environment's network list. The personal environment "Will Jarvis sites" (made 24 December 2026) allows willjarvis.co, the YouTube still host, Wikimedia and the eight award sites linked from About.
 

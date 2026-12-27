@@ -569,13 +569,33 @@ function isActive(href: string): boolean {
   // Looping clips: play only while on screen; stay on the poster if the visitor prefers reduced motion.
   const loops = document.querySelectorAll<HTMLVideoElement>('video[data-loop]');
   if (loops.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const onScreen = new Map<HTMLVideoElement, { at: number; tries: number }>();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const v = entry.target as HTMLVideoElement;
-        if (entry.isIntersecting) v.play().catch(() => {});
-        else v.pause();
+        if (entry.isIntersecting) {
+          onScreen.set(v, { at: -1, tries: 3 });
+          v.play().catch(() => {});
+        } else {
+          onScreen.delete(v);
+          v.pause();
+        }
       });
     }, { rootMargin: '100px' });
     loops.forEach((v) => io.observe(v));
+
+    // WebKit (Safari's engine) can freeze a clip near its first frame after a quick scroll past it: it says it is
+    // playing, and has its data, but does not move. Once a second, reload any clip on screen in that state.
+    setInterval(() => {
+      if (document.hidden) return;
+      onScreen.forEach((state, v) => {
+        const frozen = !v.paused && v.readyState >= 3 && v.currentTime === state.at;
+        state.at = v.currentTime;
+        if (!frozen || !state.tries) return;
+        state.tries -= 1;
+        v.load();
+        v.play().catch(() => {});
+      });
+    }, 1000);
   }
 </script>
