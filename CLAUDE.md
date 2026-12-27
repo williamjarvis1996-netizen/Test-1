@@ -36,7 +36,7 @@ public/
     thumbs/                       # Poster still for each looping clip
     strip/                        # 760px copies of stills and posters, for the homepage strip
     share/                        # 1200x630 JPG link-preview card per project, named by slug
-    photos/                       # Campaign photography shown on project pages
+    photos/                       # Campaign photography shown on project pages; small/ holds the 800px copies
     brands/                       # Brand logos for the homepage (SVG from Wikimedia Commons; Fora is a PNG)
   video/                          # Looping project clips (.mp4), full size
     strip/                        # 640px copies: homepage strip, project cards on phones, and the small homepage cards on standard-density screens
@@ -120,7 +120,7 @@ Every project has an image. In `projects.ts` an `image` ending in `.gif` is only
 ## Adding a Project's Media
 
 1. Put the full-size clip in `public/video/<name>.mp4` and its poster still in `public/images/thumbs/<name>.webp` (or, for a project with no clip, a still in `public/images/<name>.webp`). Set `image` in `projects.ts` to `images/<name>.gif` for a clip, `images/<name>.webp` for a still.
-2. Run `./scripts/make-clip-sizes.sh` (needs ffmpeg). It makes any missing 640px and 960px clip copies and 760px strip posters, and leaves existing ones alone.
+2. Run `./scripts/make-clip-sizes.sh` (needs ffmpeg). It makes any missing 640px and 960px clip copies, 760px strip posters and 800px copies of campaign photographs, and leaves existing ones alone.
 3. Run `node scripts/make-share-cards.mjs <slug>` (needs Playwright and ffmpeg) for the link-preview card. Look at the result: stills that are title artwork, or that need a different frame, are listed at the top of that script.
 
 `scripts/generate-thumbs.sh` is from when clips were GIFs in `public/images/` and no longer matches the layout.
@@ -134,6 +134,7 @@ Every project has an image. In `projects.ts` an `image` ending in `.gif` is only
 - `brands-grid.cjs`: the brands grid at five screen sizes
 - `home-weight.cjs`: what the live homepage downloads at three screen types
 - `analytics.cjs`: the analytics switch (loads by default, off and on from the Privacy page, off when the browser sends a privacy signal)
+- `photos.cjs`: the Photography rows on project pages at thirteen widths. The order of `photos` decides how the rows fill, so run it after changing a set and look for a lone oversized picture
 - `webkit-clips.py` (Python): whether every clip plays in WebKit, Safari's engine, after a quick scroll. 97 of 97 on 27 December 2026
 
 Cloud sessions can only reach hosts on the environment's network list. The personal environment "Will Jarvis sites" (made 24 December 2026) allows willjarvis.co, the YouTube still host, Wikimedia, the eight award sites linked from About and Google Drive downloads.

@@ -3,6 +3,7 @@
 #   public/video/strip/<name>.mp4    640px  homepage strip, project cards on phones
 #   public/video/phone/<name>.mp4    960px  project hero on phones, half-width cards on mid-size screens
 #   public/images/strip/<name>.webp  760px  homepage strip poster or still
+#   public/images/photos/small/<name>.webp  800px  campaign photographs on phones and in narrow columns
 # Existing copies are left alone, so run it after adding public/video/<name>.mp4 and its poster
 # (public/images/thumbs/<name>.webp), or a new still in public/images/.
 # Usage: ./scripts/make-clip-sizes.sh
@@ -32,4 +33,12 @@ for still in public/images/thumbs/*.webp public/images/*.webp; do
   ffmpeg -v error -y -i "$still" -vf "scale='min(760,iw)':-2:flags=lanczos" -c:v libwebp -quality 80 "$out" </dev/null
   if [ "$(stat -c%s "$out")" -ge "$(stat -c%s "$still")" ]; then cp "$still" "$out"; fi
   echo "poster $name"
+done
+
+mkdir -p public/images/photos/small
+for photo in public/images/photos/*.webp; do
+  out="public/images/photos/small/$(basename "$photo")"
+  [ -f "$out" ] && continue
+  ffmpeg -v error -y -i "$photo" -vf "scale='min(800,iw)':-2:flags=lanczos" -c:v libwebp -quality 78 "$out" </dev/null
+  echo "photo  $(basename "$photo")"
 done

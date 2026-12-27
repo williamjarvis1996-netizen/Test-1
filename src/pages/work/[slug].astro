@@ -60,6 +60,18 @@ const producers = [
 const singleYear = project.year.match(/^(?:\w+ )?(\d{4})$/);
 const pageUrl = `${siteUrl}/work/${project.slug}/`;
 
+// Campaign photographs, credited to the photographer.
+const stillUrl = project.image && `${siteUrl}/${getThumb(project.image) || project.image}`;
+const photoObjects = (project.photos?.items || []).map((photo) => ({
+  "@type": "ImageObject",
+  "contentUrl": `${siteUrl}/images/photos/${photo.src}`,
+  "caption": photo.alt,
+  "width": photo.width,
+  "height": photo.height,
+  "creator": { "@type": "Person", "name": project.photos!.by },
+  "creditText": project.photos!.by,
+}));
+
 const projectJsonLd: Record<string, unknown> = {
   "@context": "https://schema.org",
   "@type": schemaType,
@@ -83,7 +95,7 @@ const projectJsonLd: Record<string, unknown> = {
       "contentUrl": f.url,
     })),
   }),
-  ...(project.image && { "image": `${siteUrl}/${getThumb(project.image) || project.image}` }),
+  ...(project.image && { "image": photoObjects.length ? [stillUrl, ...photoObjects] : stillUrl }),
   ...(wrote && { "author": personRef }),
   ...(directed && { "director": personRef }),
   ...(producers.length > 0 && { "producer": producers.length === 1 ? producers[0] : producers }),
@@ -224,7 +236,11 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
         <h2 id="photography">Photography</h2>
         <div class="photo-rows">
           {project.photos.items.map((photo) => (
-            <img src={`/images/photos/${photo.src}`} alt={photo.alt} width={photo.width} height={photo.height} style={`--ratio: ${(photo.width / photo.height).toFixed(4)}`} loading="lazy" decoding="async" />
+            <picture>
+              {/* 800px is over twice the width of a phone's column: sharp enough, at half the weight. */}
+              <source media="(max-width: 599px)" srcset={`/images/photos/small/${photo.src}`} />
+              <img src={`/images/photos/${photo.src}`} srcset={`/images/photos/small/${photo.src} 800w, /images/photos/${photo.src} ${photo.width}w`} sizes={`auto, ${Math.round(photo.width / photo.height * 29)}rem`} alt={photo.alt} width={photo.width} height={photo.height} style={`--ratio: ${(photo.width / photo.height).toFixed(4)}`} loading="lazy" decoding="async" />
+            </picture>
           ))}
         </div>
         <p class="photo-credit">{project.photos.items.length > 1 ? 'Photographs' : 'Photograph'} by {project.photos.by}</p>
@@ -548,6 +564,15 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
     gap: 0.75rem;
   }
 
+  .photo-rows picture {
+    display: contents;
+  }
+
+  /* Without this the source counts as an empty item in the row and adds a gap. */
+  .photo-rows source {
+    display: none;
+  }
+
   .photo-rows img {
     flex: calc(var(--ratio) * 100) 1 calc(var(--ratio) * var(--photo-row, 19rem));
     min-width: 0;
@@ -557,7 +582,7 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
     background: var(--color-bg-muted);
   }
 
-  .photo-rows img:only-child {
+  .photo-rows picture:only-child img {
     max-width: calc(var(--ratio) * 46rem);
   }
 
@@ -565,6 +590,12 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
     padding-top: 0.625rem;
     font-size: 0.8125rem;
     color: var(--color-fg-muted);
+  }
+
+  @media (max-width: 999px) {
+    .photo-rows {
+      --photo-row: 14rem;
+    }
   }
 
   @media (max-width: 599px) {
