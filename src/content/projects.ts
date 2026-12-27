@@ -22,6 +22,8 @@ export interface Project {
   keywords?: string[];
   metaDescription?: string;
   image?: string;
+  /** Campaign stills, shown below the film. Files go in public/images/photos/. */
+  photos?: { by: string; items: { src: string; alt: string; width: number; height: number }[] };
   links?: ProjectLink[];
   featured?: boolean;
   wide?: boolean;

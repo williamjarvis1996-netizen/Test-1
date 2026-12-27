@@ -219,6 +219,18 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
       </section>
     )}
 
+    {project.photos && (
+      <section class="photos container" aria-labelledby="photography">
+        <h2 id="photography">Photography</h2>
+        <div class="photo-rows">
+          {project.photos.items.map((photo) => (
+            <img src={`/images/photos/${photo.src}`} alt={photo.alt} width={photo.width} height={photo.height} style={`--ratio: ${(photo.width / photo.height).toFixed(4)}`} loading="lazy" decoding="async" />
+          ))}
+        </div>
+        <p class="photo-credit">Photographs by {project.photos.by}</p>
+      </section>
+    )}
+
     <a href={`/work/${next.slug}/`} class="next" aria-label={`Next project: ${next.title}`}>
       {nextVideo ? (
         <video class="next-media" poster={nextPoster} muted loop playsinline preload="none" data-loop aria-hidden="true">
@@ -469,7 +481,8 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
   }
 
   .credit dt,
-  .awards h2 {
+  .awards h2,
+  .photos h2 {
     font-family: var(--font-body);
     font-size: 0.6875rem;
     font-weight: 600;
@@ -493,7 +506,8 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
     padding-bottom: var(--space-lg);
   }
 
-  .awards h2 {
+  .awards h2,
+  .photos h2 {
     margin-bottom: 0.75rem;
   }
 
@@ -521,6 +535,43 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
     flex-shrink: 0;
     position: relative;
     top: -2px;
+  }
+
+  .photos {
+    padding-bottom: var(--space-lg);
+  }
+
+  /* Rows of equal height: each picture grows in proportion to its shape. */
+  .photo-rows {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .photo-rows img {
+    flex: calc(var(--ratio) * 100) 1 calc(var(--ratio) * var(--photo-row, 19rem));
+    min-width: 0;
+    height: auto;
+    aspect-ratio: var(--ratio);
+    object-fit: cover;
+    background: var(--color-bg-muted);
+  }
+
+  .photo-rows img:only-child {
+    max-width: calc(var(--ratio) * 46rem);
+  }
+
+  .photo-credit {
+    padding-top: 0.625rem;
+    font-size: 0.8125rem;
+    color: var(--color-fg-muted);
+  }
+
+  @media (max-width: 599px) {
+    .photo-rows {
+      --photo-row: 12rem;
+      gap: 0.5rem;
+    }
   }
 
   .films {
