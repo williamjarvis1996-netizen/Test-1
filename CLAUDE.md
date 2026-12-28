@@ -22,6 +22,7 @@ src/
   pages/
     index.astro                   # Homepage: hero with image strip, CTA, brands, selected work
     about.astro                   # About page
+    writing.astro                 # Writing page: the Hamilton festive film plus the opening of Aortic. Will left Break A Leg pages out (28 December 2026)
     contact.astro                 # Contact page
     privacy.astro                 # Privacy page
     404.astro                     # Not-found page

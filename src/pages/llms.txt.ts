@@ -18,6 +18,7 @@ export const GET: APIRoute = () => {
     '',
     `- [About](${siteUrl}/about/): background, experience, training and recognition`,
     `- [Work](${siteUrl}/work/): all ${projects.length} projects`,
+    `- [Writing](${siteUrl}/writing/): a brand film and a script extract`,
     `- [Contact](${siteUrl}/contact/): how to get in touch about branded content production, creative direction and writing`,
     '',
     '## Recognition',

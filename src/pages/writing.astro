@@ -1,0 +1,262 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../content/projects';
+import { personRef, siteUrl } from '../content/person';
+
+const project = (slug: string) => {
+  const found = projects.find((p) => p.slug === slug);
+  if (!found) throw new Error(`No project called ${slug}`);
+  return found;
+};
+
+/** Script lines as [kind, text]: scene heading, action, character cue, direction in brackets, dialogue. */
+type Line = ['scene' | 'action' | 'cue' | 'paren' | 'speech', string];
+
+const aortic: Line[] = [
+  ['scene', 'INT. BROOM CUPBOARD - NIGHT'],
+  ['action', 'JACK sits on the floor of a broom cupboard in darkness. He’s breathing heavily. The sound of a TICK overwhelms him.'],
+  ['action', 'Tick tick tick tick tick.'],
+  ['action', 'Jack opens his phone, the white light of the screen illuminates his face. He scrolls down his messages to find one particular contact. He stares at his phone for some time.'],
+  ['action', 'Finally, he calms his body down and takes one last deep breath. The tick quiets as Jack voicenotes the contact.'],
+  ['cue', 'JACK'],
+  ['speech', 'You will never guess where I am right now. A small room, lots of buckets and brooms, kinda damp.'],
+  ['paren', '(laughs)'],
+  ['speech', 'Last time I was stuffed in one of these, we were staying at your Nan’s. Still have no idea how you persuaded me to sleep next to a washing machine.'],
+  ['action', 'The tick continues, faint. Jack stands up, distracting himself as his frustration of the tick quietly grows.'],
+  ['cue', 'JACK (CONT’D)'],
+  ['speech', 'Anyway... Hello! How’s it going? You’re probably asleep right now. It’s early.'],
+  ['paren', '(tick)'],
+  ['speech', 'What is that noise!'],
+  ['action', 'Jack searches around the room.'],
+  ['cue', 'JACK (CONT’D)'],
+  ['speech', 'Sorry, there’s this fucking -'],
+  ['action', 'Jack flicks on a light switch on the wall. A bulb hums on, lighting up the cupboard warm orange. The light calms Jack down as he soaks it in.'],
+  ['cue', 'JACK (CONT’D)'],
+  ['speech', 'You woke me up early that morning, didn’t you? Next to the washing machine. Made me creep out your Nan’s to go watch the sun rise.'],
+  ['action', 'Jack stares up at the bulb, the light overwhelming his vision. Closing his eyes, Jack takes a deep breath.'],
+  ['scene', 'EXT. PEAK DISTRICT - DAWN'],
+  ['action', 'Jack stands on top of a hill in Derbyshire. The warm orange light has transformed into a beautiful golden sunrise. The ticking has gone.'],
+];
+
+const samples = [
+  {
+    slug: 'aortic',
+    kind: 'Short film',
+    title: 'Aortic',
+    intro: 'A man shuts himself in a hospital broom closet to leave a voice note for an old friend. These are the opening pages.',
+    lines: aortic,
+    link: { url: 'https://www.amazon.co.uk/Silence-Stacks-New-Voices-Rise-ebook/dp/B0G2M56CNY/', label: 'Read the full script in the London Library anthology' },
+  },
+];
+
+const more = ['brain-drain', 'dinner-diamonds-and-death', 'the-clockwork-arms'].map(project);
+
+const jsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  'name': 'Writing by Will Jarvis',
+  'url': `${siteUrl}/writing/`,
+  'inLanguage': 'en-GB',
+  'author': personRef,
+};
+const breadcrumbs = [
+  { name: 'Home', url: siteUrl },
+  { name: 'Writing', url: `${siteUrl}/writing/` },
+];
+---
+
+<Base title="Writing | Will Jarvis, Scriptwriter, London" description="Scripts by Will Jarvis: Hamilton Watches' festive film and the short film Aortic, with pages to read." keywords={['Will Jarvis', 'Scriptwriter London', 'Brand film scriptwriter', 'Screenwriter', 'Aortic', 'Hamilton Watches']} jsonLd={jsonLd} breadcrumbs={breadcrumbs}>
+  <div class="writing container">
+    <header class="writing-header">
+      <h1 class="animate-in" style="--delay: 0.1s">Writing</h1>
+      <p class="intro">I write for brands, film and television. Here's a film to watch and a script to read.</p>
+    </header>
+
+    <section class="piece" aria-labelledby="brand-film">
+      <h2 class="kind" id="brand-film">Brand film</h2>
+      <ProjectCard project={project('hamilton-in-the-midst-of-it')} full />
+      <p class="note">I wrote and produced Hamilton Watches' festive film at RD Content. Three Christmas Eve stories overlap, each built around a different watch, with match cuts carrying the film from one to the next.</p>
+    </section>
+
+    {samples.map((s) => (
+      <section class="piece sample" aria-labelledby={s.slug}>
+        <div class="about">
+          <p class="kind">{s.kind}</p>
+          <h2 id={s.slug}>{s.title}</h2>
+          <p>{s.intro}</p>
+          <ul role="list">
+            <li><a href={`/work/${s.slug}/`}>About the project &rarr;</a></li>
+            {s.link && <li><a href={s.link.url} target="_blank" rel="noopener noreferrer">{s.link.label} &nearr;</a></li>}
+          </ul>
+        </div>
+        <div class="script" role="group" aria-label={`Script extract from ${s.title}`}>
+          {s.lines.map(([type, text]) => <p class={type}>{text}</p>)}
+        </div>
+      </section>
+    ))}
+
+    <section class="piece" aria-labelledby="more">
+      <h2 class="kind" id="more">More writing</h2>
+      <div class="project-grid more-grid">
+        {more.map((p) => <ProjectCard project={p} compact />)}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .writing {
+    padding-top: calc(var(--header-height) + var(--space-lg));
+    padding-bottom: var(--space-lg);
+  }
+
+  .intro {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--color-fg-muted);
+    max-width: 30rem;
+    margin-top: var(--space-sm);
+  }
+
+  .piece {
+    padding-top: var(--space-lg);
+  }
+
+  .kind {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    color: var(--color-fg-muted);
+    margin-bottom: var(--space-md);
+  }
+
+  .note {
+    max-width: 40rem;
+    line-height: 1.6;
+    margin-top: var(--space-sm);
+  }
+
+  .sample {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--space-md) var(--space-lg);
+    align-items: start;
+  }
+
+  .about {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-md));
+    line-height: 1.6;
+  }
+
+  .about h2 {
+    margin-bottom: var(--space-sm);
+  }
+
+  .about ul {
+    list-style: none;
+    margin-top: var(--space-sm);
+  }
+
+  .about a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .about a:hover {
+    color: var(--color-accent);
+  }
+
+  .script {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.6;
+    background: var(--color-bg-muted);
+    padding: var(--space-lg);
+  }
+
+  .script p {
+    max-width: 60ch;
+    margin: 0 auto 1.6em;
+  }
+
+  .script .scene {
+    font-weight: 700;
+  }
+
+  .script .action + .scene,
+  .script .speech + .scene {
+    margin-top: 3.2em;
+  }
+
+  .script .cue,
+  .script .paren,
+  .script .speech {
+    max-width: 36ch;
+  }
+
+  .script .cue,
+  .script .paren {
+    margin-bottom: 0;
+  }
+
+  .script .cue {
+    text-align: center;
+  }
+
+  .script .paren {
+    padding-left: 4ch;
+  }
+
+  .script .speech:has(+ .paren) {
+    margin-bottom: 0;
+  }
+
+  .script p:last-child {
+    margin-bottom: 0;
+  }
+
+  .more-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: 899px) {
+    .writing {
+      padding-top: calc(var(--header-height) + var(--space-md));
+    }
+
+    .sample {
+      grid-template-columns: 1fr;
+    }
+
+    .about {
+      position: static;
+    }
+
+    .script {
+      padding: var(--space-md) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    .script .cue,
+    .script .paren,
+    .script .speech {
+      max-width: 30ch;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .more-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

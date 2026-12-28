@@ -5,7 +5,7 @@ const axeSrc = require('fs').readFileSync(require.resolve('axe-core/axe.min.js')
 (async () => {
   const b = await chromium.launch();
   const base = process.env.BASE || 'https://willjarvis.co';
-  const pages = ['/', '/work/', '/about/', '/contact/', '/privacy/', '/work/booking-traveller-review-awards/', '/work/dinner-diamonds-and-death/', '/work/brain-drain/', '/404.html'];
+  const pages = ['/', '/work/', '/about/', '/writing/', '/contact/', '/privacy/', '/work/booking-traveller-review-awards/', '/work/dinner-diamonds-and-death/', '/work/brain-drain/', '/404.html'];
   const tally = {};
   for (const scheme of ['light', 'dark']) for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     const ctx = await b.newContext({ viewport: vp, colorScheme: scheme, reducedMotion: 'reduce' });
