@@ -286,13 +286,14 @@ export const projects: Project[] = [
     num: '08',
     image: 'images/aortic.gif',
     links: [
+      { url: '/writing/#aortic', label: 'Read the Opening Pages' },
       { url: 'https://www.imdb.com/title/tt28815002/', label: 'View on IMDb' },
-      { url: 'https://www.amazon.co.uk/Silence-Stacks-New-Voices-Rise-ebook/dp/B0G2M56CNY/', label: 'Read the Script' },
+      { url: 'https://www.amazon.co.uk/Silence-Stacks-New-Voices-Rise-ebook/dp/B0G2M56CNY/', label: 'Read the Full Script' },
     ],
     keywords: ['Aortic', 'short film', 'Macauley Keeper', 'Niamh Marie Smith', 'Rob Knox London Film Festival', 'Best Performance', 'drama', 'British film', 'London', 'screenwriter', 'London Library', 'Emerging Writers Programme', 'From the Silence of the Stacks'],
     metaDescription: 'Award-winning short film written by Will Jarvis. Winner of Best Performance at the Rob Knox London Film Festival 2025. Starring Macauley Keeper.',
     description: [
-      'A man shuts himself in a hospital broom closet to leave a voice note for an old friend. "Aortic" is a short film about self-acceptance, the weight of time and the courage to keep moving forwards.',
+      'A man shuts himself in a hospital broom cupboard to leave a voice note for an old friend. "Aortic" is a short film about self-acceptance, the weight of time and the courage to keep moving forwards.',
       'I wrote the screenplay, took it to director Niamh Marie Smith and co-produced. We shot in November 2023 with Macauley Keeper in the lead role as Jack.',
       'The film had its world premiere at Picturehouse Central. Macauley Keeper won the Jury Award for Best Performance at the Rob Knox London Film Festival 2025, and the screenplay is published in From the Silence of the Stacks, New Voices Rise, the London Library Emerging Writers Programme anthology.',
     ],

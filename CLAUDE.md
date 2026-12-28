@@ -136,6 +136,7 @@ Every project has an image. In `projects.ts` an `image` ending in `.gif` is only
 - `home-weight.cjs`: what the live homepage downloads at three screen types
 - `analytics.cjs`: the analytics switch (loads by default, off and on from the Privacy page, off when the browser sends a privacy signal)
 - `photos.cjs`: the Photography rows on project pages at thirteen widths. The order of `photos` decides how the rows fill, so run it after changing a set and look for a lone oversized picture
+- `links.cjs`: every internal link on every page in the sitemap, including jumps to part of a page, and that the structured data is valid
 - `webkit-clips.py` (Python): whether every clip plays in WebKit, Safari's engine, after a quick scroll. 97 of 97 on 27 December 2026
 
 Cloud sessions can only reach hosts on the environment's network list. The personal environment "Will Jarvis sites" (made 24 December 2026) allows willjarvis.co, the YouTube still host, Wikimedia, the eight award sites linked from About and Google Drive downloads.
