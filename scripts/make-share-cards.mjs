@@ -15,7 +15,7 @@ const { chromium } = require('playwright');
 
 // Stills that are title artwork sit in a frame, so the card's own title does not collide with theirs.
 // Stills under 900px wide are framed automatically, because they are too small to fill the card.
-const FRAMED = ['break-a-leg', 'steaks', 'the-clockwork-arms', 'brain-drain'];
+const FRAMED = ['break-a-leg', 'steaks', 'the-clockwork-arms', 'brain-drain', 'vidi-guides'];
 // Projects whose poster still does not suit the card: take the frame at this many seconds into the clip instead.
 // (Manchester City: every frame has a burnt-in subtitle, and on the poster it sits under the title.)
 const FRAME_AT = { 'mcfc-ohana': 3.4 };
