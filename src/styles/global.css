@@ -142,6 +142,15 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* A short fade between pages, done by the browser. Each page still loads in full, so every script starts fresh.
+   Do not bring back Astro's ClientRouter/ViewTransitions: it swaps pages without re-running the scripts, which
+   left the menu, theme switch and clips dead after the first click (15 to 30 December 2026). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 body {
   font-family: var(--font-body);
   background-color: var(--color-bg);

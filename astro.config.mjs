@@ -21,4 +21,6 @@ export default defineConfig({
     },
   })],
   site: 'https://willjarvis.co',
+  // Fetches a page when the visitor points at its link, so page changes feel quick.
+  prefetch: { prefetchAll: true },
 });

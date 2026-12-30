@@ -145,6 +145,10 @@ const credits = [
 const hasAwards = !!project.awards && project.awards.length > 0;
 
 const nextVideo = getVideo(next.image);
+// Pictures with words in them clash with the title on the next-project banner. Where the still has words it is blurred;
+// where only the moving clip does, the banner keeps to the still.
+const nextBlurred = ['break-a-leg', 'steaks', 'brain-drain', 'chelsea-damac', 'vidi-guides', 'the-clockwork-arms'].includes(next.slug);
+const nextStill = nextBlurred || ['booking-traveller-review-awards', 'hamilton-into-the-wild'].includes(next.slug);
 const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undefined;
 ---
 
@@ -250,13 +254,13 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
     )}
 
     <a href={`/work/${next.slug}/`} class="next" aria-label={`Next project: ${next.title}`}>
-      {nextVideo ? (
+      {nextVideo && !nextStill ? (
         <video class="next-media" poster={nextPoster} muted loop playsinline preload="none" data-loop aria-hidden="true">
           <source src={`/${getStripVideo(next.image)}`} media="(max-width: 599px)" type="video/mp4" />
           <source src={`/${nextVideo}`} type="video/mp4" />
         </video>
       ) : nextPoster ? (
-        <img class="next-media" src={nextPoster} alt="" loading="lazy" decoding="async" />
+        <img class:list={['next-media', { 'next-blurred': nextBlurred }]} src={nextPoster} alt="" loading="lazy" decoding="async" />
       ) : null}
       <span class="next-text container">
         <span class="next-label">Next project</span>
@@ -730,9 +734,19 @@ const nextPoster = next.image ? `/${getThumb(next.image) || next.image}` : undef
     transition: opacity 0.4s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  /* Slightly oversized, so the soft edge of the blur stays outside the banner. */
+  .next-blurred {
+    filter: blur(20px);
+    transform: scale(1.12);
+  }
+
   .next:hover .next-media {
     opacity: 0.7;
     transform: scale(1.03);
+  }
+
+  .next:hover .next-blurred {
+    transform: scale(1.15);
   }
 
   .next-text {

@@ -1,5 +1,4 @@
 ---
-import { ViewTransitions } from 'astro:transitions';
 import { person } from '../content/person';
 
 interface Breadcrumb {
@@ -106,7 +105,6 @@ function isActive(href: string): boolean {
     <link rel="dns-prefetch" href="https://i.ytimg.com" />
     <link rel="preload" href="/fonts/archivo-black-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <ViewTransitions />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -178,7 +176,7 @@ function isActive(href: string): boolean {
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-left">
-          <p class="footer-text">&copy; {new Date().getFullYear()} Will Jarvis</p>
+          <p class="footer-text">&copy; <span data-year>{new Date().getFullYear()}</span> Will Jarvis</p>
           <span class="footer-coord" aria-hidden="true">51.5° N // 0.1° W</span>
         </div>
         <div class="footer-meta">
@@ -505,6 +503,12 @@ function isActive(href: string): boolean {
 </style>
 
 <script>
+  // The year is written when the site is published, so move it on if a new year has started since.
+  const year = new Date().getFullYear();
+  document.querySelectorAll('[data-year]').forEach((el) => {
+    if (year > Number(el.textContent)) el.textContent = String(year);
+  });
+
   const toggle = document.querySelector('.nav-toggle');
   const links = document.querySelector('.nav-links');
   if (toggle && links) {

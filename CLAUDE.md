@@ -110,6 +110,10 @@ Every project has an image. In `projects.ts` an `image` ending in `.gif` is only
 - Clips play only while on screen (script at the end of `Base.astro`). WebKit can freeze a clip near its first frame after a quick scroll past it, so a check once a second reloads any clip on screen that says it is playing but has not moved. Chromium and Firefox never need it.
 - Film players on project pages show a YouTube still (`maxresdefault`); per-film exceptions (`posterZoom`, `poster`) live in `filmMeta` in `projects.ts`.
 - Link previews: project pages use `images/share/<slug>.jpg` (still plus title in the site type; made by `scripts/make-share-cards.mjs`, not at build time) and fall back to the project's still when that file is missing. Every other page uses `images/share-card.png`.
+- Moving between pages is an ordinary page load with a short fade done by the browser (`@view-transition` in `global.css`). Do not bring back Astro's `ClientRouter`/`ViewTransitions`: it swaps pages without re-running the scripts, and from 15 to 30 December 2026 the phone menu, theme switch and clips stopped working after a visitor's first click. Test by clicking through (`navigation.cjs`), as opening each page directly does not show it.
+- The "Next project" banner blurs the picture for projects whose still has words in it (`nextBlurred` in `work/[slug].astro`), and keeps to the still where only the moving clip has words (`nextStill`), so they do not clash with the title.
+- The Booking.com clip starts at the photographer's close-up, not at the empty sky the film opens on (loop re-ordered at its hard cut, 7.04 seconds, on 30 December 2026).
+- The copyright year is written at build time and moved on in the browser once a new year starts (`data-year`).
 - The strip carousel duplicates all items in the track for seamless infinite scrolling via CSS `translateX(-50%)`.
 - Nav links turn red on hover using `color: var(--color-accent)`.
 - The site has both light and dark theme support via `prefers-color-scheme` and `data-theme` attributes.
@@ -136,6 +140,7 @@ Every project has an image. In `projects.ts` an `image` ending in `.gif` is only
 - `home-weight.cjs`: what the live homepage downloads at three screen types
 - `analytics.cjs`: the analytics switch (loads by default, off and on from the Privacy page, off when the browser sends a privacy signal)
 - `photos.cjs`: the Photography rows on project pages at thirteen widths. The order of `photos` decides how the rows fill, so run it after changing a set and look for a lone oversized picture
+- `navigation.cjs`: clicks from page to page on phone and desktop, and checks the menu, theme switch, clips, strip, film player and back button still work after each click. Run it after any change to scripts or `Base.astro`
 - `links.cjs`: every internal link on every page in the sitemap, including jumps to part of a page, and that the structured data is valid
 - `webkit-clips.py` (Python): whether every clip plays in WebKit, Safari's engine, after a quick scroll. 97 of 97 on 27 December 2026
 

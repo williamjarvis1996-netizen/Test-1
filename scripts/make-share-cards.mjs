@@ -19,6 +19,8 @@ const FRAMED = ['break-a-leg', 'steaks', 'the-clockwork-arms', 'brain-drain', 'v
 // Projects whose poster still does not suit the card: take the frame at this many seconds into the clip instead.
 // (Manchester City: every frame has a burnt-in subtitle, and on the poster it sits under the title.)
 const FRAME_AT = { 'mcfc-ohana': 3.4 };
+// Stills with a logo in the top corner, under the card's own name: enlarge from the bottom edge by this much to lose it.
+const ZOOM = { 'booking-traveller-review-awards': 1.2 };
 
 const categories = { branded: 'Branded Content', film: 'Film', tv: 'TV Development', other: 'Other Work' };
 const source = fs.readFileSync(path.join(root, 'src/content/projects.ts'), 'utf8');
@@ -71,7 +73,7 @@ body.framed .shade{background:linear-gradient(to top,rgba(0,0,0,.8) 0%,rgba(0,0,
 h1{font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:-.02em;font-size:104px;text-wrap:balance}
 body.framed h1{max-width:1072px}
 </style><body>
-<img class="bg" src="file://${still}"><img class="inset" src="file://${still}"><div class="shade"></div>
+<img class="bg" style="${ZOOM[project.slug] ? `transform:scale(${ZOOM[project.slug]});transform-origin:50% 100%` : ''}" src="file://${still}"><img class="inset" src="file://${still}"><div class="shade"></div>
 <div class="top"><span class="wj">Will Jarvis</span><span class="url">willjarvis.co</span></div>
 <div class="text"><div class="label"></div><h1></h1></div></body>`;
   const file = path.join(tmp, 'card.html');
